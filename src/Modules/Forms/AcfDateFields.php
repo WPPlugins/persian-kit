@@ -46,14 +46,33 @@ class AcfDateFields
             add_action('acf/init', [$this, 'replaceRenderers']);
         }
 
-        // Fields loaded later, such as in ACF blocks, need the picker too.
-        add_action('acf/input/admin_enqueue_scripts', [DatePicker::class, 'enqueue']);
+        // render() loads the picker for the fields it prints. Some fields
+        // arrive later over AJAX, after the page's scripts are printed.
+        add_action('acf/input/admin_enqueue_scripts', [$this, 'enqueueForLaterFields']);
 
         if ($this->jalaliValues) {
             foreach (array_keys(self::TYPES) as $type) {
                 add_filter("acf/format_value/type={$type}", [$this, 'startJalaliValue'], 9, 3);
                 add_filter("acf/format_value/type={$type}", [$this, 'stopJalaliValue'], 11);
             }
+        }
+    }
+
+    /**
+     * Loads the picker ahead where ACF adds fields after the page loads:
+     * ACF blocks in the block editor, field groups ACF fetches on edit
+     * screens when the template, category or format changes, and
+     * attachment fields in the media library.
+     */
+    public function enqueueForLaterFields(): void
+    {
+        $screen = function_exists('get_current_screen') ? get_current_screen() : null;
+        if ($screen === null || !ContentLanguage::displaysPersian()) {
+            return;
+        }
+
+        if ($screen->is_block_editor() || in_array($screen->base, ['post', 'upload'], true)) {
+            DatePicker::enqueue();
         }
     }
 

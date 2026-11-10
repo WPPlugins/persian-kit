@@ -68,6 +68,9 @@ class AdminPage
 
     public const REPO_URL = 'https://github.com/eramhq/persian-kit';
     public const SUPPORT_URL = 'https://wordpress.org/support/plugin/persian-kit/';
+    public const HOMEPAGE_URL = 'https://eram.dev/fa/projects/persian-kit/';
+    public const DOCS_URL = 'https://eram.dev/fa/docs/persian-kit/';
+    public const ERAM_URL = 'https://eram.dev/fa/';
 
     private SettingsManager $settings;
     private ConflictDetector $conflicts;
@@ -94,6 +97,7 @@ class AdminPage
         add_action('admin_post_persian_kit_dismiss_welcome', [$this, 'handleDismissWelcome']);
         add_action('wp_ajax_persian_kit_seen_integrations', [$this, 'handleSeenIntegrations']);
         add_filter('plugin_action_links_' . plugin_basename(PERSIAN_KIT_MAIN_FILE), [$this, 'addSettingsLink']);
+        add_filter('plugin_row_meta', [$this, 'addDocsLink'], 10, 2);
     }
 
     /**
@@ -115,6 +119,26 @@ class AdminPage
         ], $links);
     }
 
+    /**
+     * @param array<int|string, string> $meta
+     * @return array<int|string, string>
+     */
+    public function addDocsLink(array $meta, string $file): array
+    {
+        if ($file !== plugin_basename(PERSIAN_KIT_MAIN_FILE)) {
+            return $meta;
+        }
+
+        $meta['docs'] = sprintf(
+            '<a href="%s" target="_blank" rel="noopener noreferrer">%s<span class="screen-reader-text"> %s</span></a>',
+            esc_url(self::DOCS_URL . 'overview/'),
+            esc_html__('Docs', 'persian-kit'),
+            esc_html__('(opens in a new tab)', 'persian-kit')
+        );
+
+        return $meta;
+    }
+
     public function addMenu(): void
     {
         $hook = add_menu_page(
@@ -128,6 +152,7 @@ class AdminPage
         );
 
         add_action('load-' . $hook, [$this, 'hideWordPressFooter']);
+        add_action('load-' . $hook, [$this, 'hideOtherNotices']);
 
         // Remove the auto-created duplicate submenu
         remove_submenu_page(self::MENU_SLUG, self::MENU_SLUG);
@@ -142,6 +167,48 @@ class AdminPage
         add_filter('admin_footer_text', '__return_empty_string');
         // After core_update_footer(), which runs at the default priority.
         add_filter('update_footer', '__return_empty_string', 11);
+    }
+
+    /**
+     * Notices from WordPress and other plugins are left out on this page, so
+     * they don't crowd the header. Every other admin page still shows them.
+     * Persian Kit's own notices stay.
+     */
+    public function hideOtherNotices(): void
+    {
+        // After the notices are hooked, before they print.
+        add_action('in_admin_header', [$this, 'removeOtherNotices'], PHP_INT_MAX);
+    }
+
+    public function removeOtherNotices(): void
+    {
+        global $wp_filter;
+
+        foreach (['admin_notices', 'all_admin_notices', 'user_admin_notices', 'network_admin_notices'] as $hookName) {
+            if (!isset($wp_filter[$hookName])) {
+                continue;
+            }
+
+            foreach ($wp_filter[$hookName]->callbacks as $priority => $callbacks) {
+                foreach ($callbacks as $callback) {
+                    if (!self::isOwnCallback($callback['function'])) {
+                        remove_action($hookName, $callback['function'], $priority);
+                    }
+                }
+            }
+        }
+    }
+
+    /** Whether a hooked callback is a method of a Persian Kit class. */
+    private static function isOwnCallback(mixed $function): bool
+    {
+        if (!is_array($function) || !isset($function[0])) {
+            return false;
+        }
+
+        $class = is_object($function[0]) ? get_class($function[0]) : (string) $function[0];
+
+        return str_starts_with($class, 'PersianKit\\');
     }
 
     public function render(): void
