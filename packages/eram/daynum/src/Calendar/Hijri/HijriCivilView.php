@@ -19,11 +19,6 @@ use PersianKit\Dependencies\Eram\Daynum\Calendar\AbstractCalendarView;
  */
 final class HijriCivilView extends AbstractCalendarView
 {
-    public function calendar(): Calendar
-    {
-        return HijriCivilCalendar::instance();
-    }
-
     protected static function calendarInstance(): Calendar
     {
         return HijriCivilCalendar::instance();

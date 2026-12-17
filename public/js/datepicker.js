@@ -1,5 +1,5 @@
 /*!
- * Includes intl-datepicker 0.4.1 (https://github.com/eramhq/intl-datepicker)
+ * Includes intl-datepicker 0.6.0 (https://github.com/eramhq/intl-datepicker)
  * Copyright (c) 2026 Navid Kashani. MIT License; see public/licenses/intl-datepicker.txt.
  *
  * Includes @internationalized/date (https://github.com/adobe/react-spectrum)
@@ -1113,60 +1113,64 @@
       this.identifier = "persian";
     }
   }
-  const t$1 = /* @__PURE__ */ new Map([["gregory", () => new $93635573935797de$export$80ee6245ec4f29ec()]]);
-  function r$1(n2, r2) {
-    t$1.set(n2, r2);
-  }
+  const t$2 = /* @__PURE__ */ new Map([["gregory", () => new $93635573935797de$export$80ee6245ec4f29ec()]]), r$1 = /* @__PURE__ */ new Set();
   function e$1(n2) {
-    return t$1.has(n2);
+    r$1.add(n2);
   }
-  const a$2 = /* @__PURE__ */ new Map();
-  function o$1(r2) {
-    const e2 = a$2.get(r2);
+  function o$1(n2, e2) {
+    t$2.set(n2, e2), c.delete(n2);
+    for (const t2 of r$1) t2(n2);
+  }
+  function a$1(n2) {
+    return t$2.has(n2);
+  }
+  const c = /* @__PURE__ */ new Map();
+  function u(r2) {
+    const e2 = c.get(r2);
     if (e2) return e2;
-    const o2 = t$1.get(r2);
+    const o2 = t$2.get(r2);
     if (!o2) {
       console.warn(`Calendar "${r2}" not registered. Import 'intl-datepicker/calendars/${r2}' to enable it.`);
       const t2 = new $93635573935797de$export$80ee6245ec4f29ec();
-      return a$2.set(r2, t2), t2;
+      return c.set(r2, t2), t2;
     }
-    const c2 = o2();
-    return a$2.set(r2, c2), c2;
+    const a2 = o2();
+    return c.set(r2, a2), a2;
   }
-  const c = /* @__PURE__ */ new Set(["ar", "fa", "he", "ur", "ps", "sd", "ckb", "yi", "arc", "dv", "ku"]);
-  function u(n2) {
+  const i$1 = /* @__PURE__ */ new Set(["ar", "fa", "he", "ur", "ps", "sd", "ckb", "yi", "arc", "dv", "ku"]);
+  function s$1(n2) {
     try {
       const t2 = new Intl.Locale(n2);
-      return "function" == typeof t2.getTextInfo ? "rtl" === t2.getTextInfo().direction : t2.textInfo ? "rtl" === t2.textInfo.direction : c.has(t2.language);
+      return "function" == typeof t2.getTextInfo ? "rtl" === t2.getTextInfo().direction : t2.textInfo ? "rtl" === t2.textInfo.direction : i$1.has(t2.language);
     } catch {
       return false;
     }
   }
-  const i = { fa: 6, ps: 6, "ar-SA": 6, "ar-AE": 6, "ar-BH": 6, "ar-DZ": 6, "ar-EG": 6, "ar-IQ": 6, "ar-JO": 6, "ar-KW": 6, "ar-LY": 6, "ar-OM": 6, "ar-QA": 6, "ar-SY": 6, "ar-YE": 6, "en-US": 7, "en-CA": 7, ja: 7, ko: 7, zh: 7, he: 7, hi: 7, "pt-BR": 7 };
-  function s(n2, t2) {
+  const f = { fa: 6, ps: 6, "ar-SA": 6, "ar-AE": 6, "ar-BH": 6, "ar-DZ": 6, "ar-EG": 6, "ar-IQ": 6, "ar-JO": 6, "ar-KW": 6, "ar-LY": 6, "ar-OM": 6, "ar-QA": 6, "ar-SY": 6, "ar-YE": 6, "en-US": 7, "en-CA": 7, ja: 7, ko: 7, zh: 7, he: 7, hi: 7, "pt-BR": 7 };
+  function l(n2, t2) {
     try {
       const r2 = new Intl.Locale(n2), e2 = "function" == typeof r2.getWeekInfo ? r2.getWeekInfo() : r2.weekInfo;
       if (e2) return e2[t2];
     } catch {
     }
   }
-  const f = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
-  function l(n2) {
+  const d = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+  function y(n2) {
     const t2 = String(n2).trim().toLowerCase();
-    return /^[0-6]$/.test(t2) ? +t2 : f.indexOf(t2);
+    return /^[0-6]$/.test(t2) ? +t2 : d.indexOf(t2);
   }
-  function d(n2, t2) {
-    const r2 = null == n2 ? -1 : l(n2);
-    return f[r2 >= 0 ? r2 : (function(n3) {
-      const t3 = s(n3, "firstDay");
+  function p(n2, t2) {
+    const r2 = null == n2 ? -1 : y(n2);
+    return d[r2 >= 0 ? r2 : (function(n3) {
+      const t3 = l(n3, "firstDay");
       if (null != t3) return t3;
-      if (void 0 !== i[n3]) return i[n3];
+      if (void 0 !== f[n3]) return f[n3];
       const r3 = n3.split("-")[0];
-      return void 0 !== i[r3] ? i[r3] : 1;
+      return void 0 !== f[r3] ? f[r3] : 1;
     })(t2) % 7];
   }
-  function y(n2) {
-    const t2 = s(n2, "minimalDays");
+  function w(n2) {
+    const t2 = l(n2, "minimalDays");
     if (t2) return t2;
     try {
       const t3 = new Intl.Locale(n2).maximize().region;
@@ -1175,7 +1179,7 @@
       return 4;
     }
   }
-  function p(n2, t2) {
+  function I$1(n2, t2) {
     if (!t2) return n2;
     try {
       return new Intl.Locale(n2, { numberingSystem: t2 }).toString();
@@ -1183,60 +1187,70 @@
       return n2;
     }
   }
-  function I$1(n2) {
+  function S$1(n2) {
     return n2 || ("undefined" != typeof document && document.documentElement.lang ? document.documentElement.lang : "undefined" != typeof navigator ? navigator.language : "en-US");
   }
-  function w(n2, t2 = "short", r2 = null, e2 = d(null, n2)) {
-    const a2 = new Intl.DateTimeFormat(p(n2, r2), { weekday: t2 }), o2 = f.indexOf(e2);
-    return Array.from({ length: 7 }, (n3, t3) => a2.format(new Date(2024, 0, 7 + o2 + t3)));
+  function h(n2, t2 = "short", r2 = null, e2 = p(null, n2)) {
+    const o2 = new Intl.DateTimeFormat(I$1(n2, r2), { weekday: t2 }), a2 = d.indexOf(e2);
+    return Array.from({ length: 7 }, (n3, t3) => o2.format(new Date(2024, 0, 7 + a2 + t3)));
   }
-  const e = Object.freeze({ today: "Today", clear: "Clear", clearDate: "Clear date", datePicker: "Date picker", rangePresets: "Date range presets", calendarNavigation: "Calendar navigation", monthSelection: "Month selection", yearSelection: "Year selection", previousMonth: "Previous month", nextMonth: "Next month", previousDecade: "Previous 20 years", nextDecade: "Next 20 years", selectMonth: "Select month", selectYear: "Select year", weekNumber: "Week number", selected: "selected", rangeStart: "range start", rangeEnd: "range end", rangeSelected: "{start} to {end}", formatHint: "Format: {format}", invalidDate: "Enter a date like {example}", dateUnavailable: "This date is not available", pleaseSelectDate: "Please select a date", dateTooEarly: "Date must be {date} or later", dateTooLate: "Date must be {date} or earlier", rangeTooShort: "Choose at least {nights}", rangeTooLong: "Choose at most {nights}", rangeUnavailable: "The range includes unavailable dates", rangeIncomplete: "Select an end date", minNightsHint: "Minimum stay: {nights}", maxNightsHint: "Maximum: {nights}", nights: { one: "{n} night", other: "{n} nights" } }), t = /* @__PURE__ */ new Map();
-  function a$1(e2, a2) {
-    t.set(e2, Object.freeze({ ...a2 }));
+  const e = Object.freeze({ today: "Today", clear: "Clear", clearDate: "Clear date", now: "Now", done: "Done", time: "Time", hour: "Hour", minute: "Minute", second: "Second", dayPeriod: "AM/PM", datePicker: "Date picker", rangePresets: "Date range presets", calendarNavigation: "Calendar navigation", monthSelection: "Month selection", yearSelection: "Year selection", previousMonth: "Previous month", nextMonth: "Next month", previousDecade: "Previous 20 years", nextDecade: "Next 20 years", selectMonth: "Select month", selectYear: "Select year", weekNumber: "Week number", selected: "selected", rangeStart: "range start", rangeEnd: "range end", rangeSelected: "{start} to {end}", formatHint: "Format: {format}", invalidDate: "Enter a date like {example}", dateUnavailable: "This date is not available", pleaseSelectDate: "Please select a date", dateTooEarly: "Date must be {date} or later", dateTooLate: "Date must be {date} or earlier", rangeTooShort: "Choose at least {nights}", rangeTooLong: "Choose at most {nights}", rangeUnavailable: "The range includes unavailable dates", rangeIncomplete: "Select an end date", minNightsHint: "Minimum stay: {nights}", maxNightsHint: "Maximum: {nights}", nights: { one: "{n} night", other: "{n} nights" } }), t$1 = /* @__PURE__ */ new Map(), a = /* @__PURE__ */ new Set();
+  function n(e2) {
+    a.add(e2);
   }
-  function n(a2, n2) {
-    const o2 = (a2 || "en").toLowerCase().split("-")[0], r2 = "en" === o2 ? e : t.get(o2), i2 = { ...e };
+  function o(e2, n2) {
+    t$1.set(e2, Object.freeze({ ...n2 }));
+    for (const t2 of a) t2(e2);
+  }
+  function r(a2, n2) {
+    const o2 = (a2 || "en").toLowerCase().split("-")[0], r2 = "en" === o2 ? e : t$1.get(o2), i2 = { ...e };
     if (r2 && Object.assign(i2, r2), n2 && "object" == typeof n2) for (const [t2, a3] of Object.entries(n2)) ("string" == typeof a3 && a3.length > 0 || "string" == typeof a3?.other && "object" == typeof e[t2]) && (i2[t2] = a3);
     return i2;
   }
-  function o(e2, t2, a2) {
-    return r("string" == typeof e2 ? e2 : e2[a2.plural.select(t2)] ?? e2.other, { n: a2.number.format(t2) });
+  function i(e2, t2, a2) {
+    return s("string" == typeof e2 ? e2 : e2[a2.plural.select(t2)] ?? e2.other, { n: a2.number.format(t2) });
   }
-  function r(e2, t2) {
+  function s(e2, t2) {
     return e2.replace(/\{(\w+)\}/g, (e3, a2) => a2 in t2 ? t2[a2] : e3);
   }
-  const _ = `:host{--idp-font-family: system-ui, -apple-system, sans-serif;--idp-primary: #2563eb;--idp-bg: #ffffff;--idp-text: #1f2937;--idp-border: #d1d5db;--idp-hover: #f3f4f6;--idp-selected-bg: var(--idp-primary);--idp-selected-text: #ffffff;--idp-today-border: var(--idp-primary);--idp-disabled: #9ca3af;--idp-radius: 8px;--idp-day-size: 40px;--idp-font-size: 14px;--idp-range-bg: #dbeafe;--idp-range-text: var(--idp-text);--idp-muted: #6b7280;--idp-error: #dc2626;--idp-z-index: 1000;--idp-input-min-width: 200px;--idp-calendar-min-width: 300px;display:inline-block;font-family:var(--idp-font-family);font-size:var(--idp-font-size);color:var(--idp-text);position:relative}@media(prefers-color-scheme:dark){:host{--idp-bg: #1f2937;--idp-text: #f9fafb;--idp-border: #4b5563;--idp-hover: #374151;--idp-range-bg: #1e3a5f;--idp-muted: #9ca3af}}[hidden]{display:none!important}.idp-nav-btn,.idp-clear-btn,.idp-header-btn,.idp-year-cell,.idp-month-cell,.idp-day,.idp-footer-btn,.idp-preset-btn{background:none;border:none;cursor:pointer;color:var(--idp-text);font:inherit;transition:background .15s}.idp-nav-btn:hover,.idp-header-btn:hover,.idp-year-cell:hover,.idp-month-cell:hover,.idp-footer-btn:hover,.idp-preset-btn:hover,.idp-day:hover:not([aria-disabled=true]){background:var(--idp-hover)}.idp-nav-btn:focus-visible,.idp-clear-btn:focus-visible,.idp-header-btn:focus-visible,.idp-year-cell:focus-visible,.idp-month-cell:focus-visible,.idp-footer-btn:focus-visible,.idp-preset-btn:focus-visible,.idp-day:focus-visible,.idp-dropdown:focus-visible{outline:2px solid var(--idp-primary);outline-offset:2px}.idp-day:focus-visible{z-index:1}.idp-input-wrapper{display:flex;align-items:center;gap:8px;border:1px solid var(--idp-border);border-radius:var(--idp-radius);padding:8px 12px;background:var(--idp-bg);cursor:pointer;min-width:var(--idp-input-min-width);transition:border-color .15s}.idp-input-wrapper:focus-within{border-color:var(--idp-primary);outline:2px solid color-mix(in srgb,var(--idp-primary) 25%,transparent);outline-offset:-1px}.idp-input-wrapper:has(.idp-input[aria-invalid=true]){border-color:var(--idp-error);outline:2px solid color-mix(in srgb,var(--idp-error) 25%,transparent)}.idp-hint,.idp-error,.idp-range-hint,.idp-alternate{font-size:12px;margin-top:4px;color:var(--idp-muted)}.idp-range-hint,.idp-alternate{text-align:center}.idp-error{color:var(--idp-error)}:host(:disabled) .idp-input-wrapper,:host([disabled]) .idp-input-wrapper{opacity:.5;cursor:not-allowed;pointer-events:none}.idp-input{border:none;background:transparent;color:var(--idp-text);font:inherit;outline:none;flex:1;min-width:0;cursor:pointer}.idp-input::placeholder{color:var(--idp-muted);opacity:1}.idp-calendar-icon{flex-shrink:0;width:20px;height:20px;color:var(--idp-muted)}.idp-clear-btn{flex-shrink:0;min-width:24px;min-height:24px;padding:2px;color:var(--idp-muted);border-radius:50%;display:flex;align-items:center;justify-content:center;line-height:1}.idp-clear-btn:hover{color:var(--idp-text);background:var(--idp-hover)}.idp-calendar{position:fixed;inset:-9999px auto auto -9999px;margin:0;color:var(--idp-text);font:inherit;background:var(--idp-bg);border:1px solid var(--idp-border);border-radius:var(--idp-radius);box-shadow:0 10px 25px #0000001a,0 4px 10px #0000000d;padding:16px;width:max-content;min-width:var(--idp-calendar-min-width);z-index:var(--idp-z-index);overflow-y:auto}:host([inline]) .idp-calendar{position:static;box-shadow:none;overflow-y:visible}.idp-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:4px}.idp-nav-btn{border:1px solid transparent;border-radius:var(--idp-radius);padding:6px;display:flex;align-items:center;justify-content:center;min-width:36px;min-height:36px}.idp-nav-btn[aria-disabled=true]{opacity:.35;cursor:not-allowed;background:none}.idp-header-title{font-weight:600;font-size:15px;text-align:center;flex:1;display:flex;align-items:center;justify-content:center;gap:4px}.idp-header-btn{padding:4px 8px;border-radius:4px}.idp-header-dropdowns{gap:6px}.idp-dropdown{font:inherit;color:var(--idp-text);background:var(--idp-bg);border:1px solid var(--idp-border);border-radius:4px;padding:4px 24px 4px 8px;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 6px center}:host([dir="rtl"]) .idp-dropdown{padding:4px 8px 4px 24px;background-position:left 6px center}.idp-dropdown:hover{border-color:var(--idp-primary)}.idp-year-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px 0}.idp-year-cell{padding:8px 4px;text-align:center;border-radius:var(--idp-radius)}.idp-year-cell.selected,.idp-month-cell.selected{background:var(--idp-selected-bg);color:var(--idp-selected-text)}.idp-year-cell[aria-disabled=true],.idp-month-cell[aria-disabled=true]{color:var(--idp-disabled);cursor:not-allowed;opacity:.4}.idp-year-cell[aria-disabled=true]:hover,.idp-month-cell[aria-disabled=true]:hover{background:none}.idp-month-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:8px 0}.idp-month-cell{padding:10px 4px;text-align:center;border-radius:var(--idp-radius)}.idp-grid{min-width:100%;border-collapse:separate;border-spacing:0 1px}.idp-grid th,.idp-grid td{padding:0;text-align:center}.idp-weekday{font-size:12px;font-weight:500;color:var(--idp-muted);padding:4px 0 8px;user-select:none}.idp-day{display:flex;align-items:center;justify-content:center;width:max(24px,var(--idp-day-size));height:max(24px,var(--idp-day-size));border-radius:50%;position:relative;user-select:none;margin:0 auto;transition:background .15s,color .15s}.idp-day.outside{color:var(--idp-muted);opacity:.4}.idp-day.today{border:2px solid var(--idp-today-border)}.idp-day.selected{background:var(--idp-selected-bg);color:var(--idp-selected-text);font-weight:600;opacity:1}.idp-day.selected.today{border-color:var(--idp-selected-text)}.idp-day[aria-disabled=true]{color:var(--idp-disabled);cursor:not-allowed;opacity:.4}.idp-day.in-range{background:var(--idp-range-bg);color:var(--idp-range-text);border-radius:0;opacity:1}.idp-day.range-start,.idp-day.range-end{background:var(--idp-selected-bg);color:var(--idp-selected-text);opacity:1}.idp-day.range-start{border-start-start-radius:50%;border-end-start-radius:50%;border-start-end-radius:0;border-end-end-radius:0}.idp-day.range-end{border-start-end-radius:50%;border-end-end-radius:50%;border-start-start-radius:0;border-end-start-radius:0}.idp-day.range-start.range-end{border-radius:50%}.idp-day.checkout-only:not(.range-end){color:var(--idp-muted)}.idp-footer{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid var(--idp-border);gap:8px}.idp-footer-btn{border:1px solid var(--idp-border);border-radius:var(--idp-radius);padding:6px 12px;font-size:13px}.idp-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}:host([dir="rtl"]){direction:rtl}.idp-has-presets{display:flex;gap:0}.idp-presets{display:flex;flex-direction:column;gap:2px;padding:8px;border-inline-end:1px solid var(--idp-border);min-width:120px;max-width:160px}.idp-calendar-main{flex:1;min-width:0}.idp-preset-btn{border:1px solid transparent;border-radius:var(--idp-radius);padding:6px 10px;font-size:13px;text-align:start;white-space:nowrap}.idp-preset-btn.active{background:var(--idp-primary);color:var(--idp-selected-text)}@media(max-width:500px){.idp-has-presets{flex-direction:column}.idp-presets{flex-direction:row;overflow-x:auto;border-inline-end:none;border-block-end:1px solid var(--idp-border);max-width:none;min-width:0}}.idp-grid .idp-week-number,.idp-week-number-header{font-size:11px;font-weight:400;color:var(--idp-muted);opacity:.6;user-select:none}.idp-months-container{display:flex;gap:16px}.idp-month-panel{flex:1;min-width:280px}@media(max-width:600px){.idp-months-container{flex-direction:column}}@media(max-width:400px){.idp-calendar{min-width:unset;width:100%;padding:12px}.idp-day{--idp-day-size: 36px}}@media(forced-colors:active){.idp-day.selected,.idp-day.range-start,.idp-day.range-end,.idp-year-cell.selected,.idp-month-cell.selected,.idp-preset-btn.active{outline:2px solid Highlight;outline-offset:-2px}.idp-day.today{border:2px solid CanvasText}.idp-day.in-range{border:1px dashed Highlight}.idp-day[aria-disabled=true]{color:GrayText}.idp-day:focus-visible,.idp-nav-btn:focus-visible,.idp-header-btn:focus-visible,.idp-footer-btn:focus-visible,.idp-preset-btn:focus-visible,.idp-year-cell:focus-visible,.idp-month-cell:focus-visible{outline:3px solid CanvasText;outline-offset:2px}.idp-calendar{border:2px solid ButtonText}}@keyframes idp-open{0%{opacity:0;transform:scale(.95) translateY(-4px)}to{opacity:1;transform:scale(1) translateY(0)}}@keyframes idp-open-from-top{0%{opacity:0;transform:scale(.95) translateY(4px)}to{opacity:1;transform:scale(1) translateY(0)}}.idp-calendar.idp-animating-in{animation:idp-open .15s ease-out forwards}.idp-calendar[data-placement=top].idp-animating-in{animation-name:idp-open-from-top}.idp-calendar.idp-animating-out{animation:idp-open .15s ease-out reverse forwards}.idp-calendar[data-placement=top].idp-animating-out{animation-name:idp-open-from-top}@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:0s!important;animation-duration:0s!important}}@media(pointer:coarse){.idp-day{--idp-day-size: 44px}.idp-nav-btn{min-width:44px;min-height:44px}}`;
-  let M = null, S = false;
-  const E = '<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 4L6 8L10 12"/></svg>', C = '<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 4L10 8L6 12"/></svg>', O = '<svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 4.5L6 7.5L9 4.5"/></svg>';
-  function Y(e2) {
-    const i2 = $d07e34cce18680fd$export$b4a036af3fc0b032(e2, o$1("gregory"));
+  const S = `:host{--idp-font-family: system-ui, -apple-system, sans-serif;--idp-primary: #2563eb;--idp-bg: #ffffff;--idp-text: #1f2937;--idp-border: #d1d5db;--idp-hover: #f3f4f6;--idp-selected-bg: var(--idp-primary);--idp-selected-text: #ffffff;--idp-today-border: var(--idp-primary);--idp-disabled: #9ca3af;--idp-radius: 8px;--idp-day-size: 40px;--idp-font-size: 14px;--idp-range-bg: #dbeafe;--idp-range-text: var(--idp-text);--idp-muted: #6b7280;--idp-error: #dc2626;--idp-z-index: 1000;--idp-input-min-width: 200px;--idp-calendar-min-width: 300px;display:inline-block;font-family:var(--idp-font-family);font-size:var(--idp-font-size);color:var(--idp-text);position:relative}@supports (color: light-dark(white,black)){:host{--idp-bg: light-dark(#ffffff, #1f2937);--idp-text: light-dark(#1f2937, #f9fafb);--idp-border: light-dark(#d1d5db, #4b5563);--idp-hover: light-dark(#f3f4f6, #374151);--idp-range-bg: light-dark(#dbeafe, #1e3a5f);--idp-muted: light-dark(#6b7280, #9ca3af)}}@supports not (color: light-dark(white,black)){:host([theme="dark"]){--idp-bg: #1f2937;--idp-text: #f9fafb;--idp-border: #4b5563;--idp-hover: #374151;--idp-range-bg: #1e3a5f;--idp-muted: #9ca3af}}:host([theme="light"]){color-scheme:light}:host([theme="dark"]){color-scheme:dark}:host([theme="auto"]){color-scheme:light dark}[hidden]{display:none!important}.idp-nav-btn,.idp-clear-btn,.idp-header-btn,.idp-year-cell,.idp-month-cell,.idp-day,.idp-footer-btn,.idp-preset-btn{background:none;border:none;cursor:pointer;color:var(--idp-text);font:inherit;transition:background .15s}.idp-nav-btn:hover,.idp-header-btn:hover,.idp-year-cell:hover,.idp-month-cell:hover,.idp-footer-btn:hover,.idp-preset-btn:hover,.idp-day:hover:not([aria-disabled=true]){background:var(--idp-hover)}.idp-nav-btn:focus-visible,.idp-clear-btn:focus-visible,.idp-header-btn:focus-visible,.idp-year-cell:focus-visible,.idp-month-cell:focus-visible,.idp-footer-btn:focus-visible,.idp-preset-btn:focus-visible,.idp-day:focus-visible,.idp-dropdown:focus-visible{outline:2px solid var(--idp-primary);outline-offset:2px}.idp-day:focus-visible{z-index:1}.idp-input-wrapper{display:flex;align-items:center;gap:8px;border:1px solid var(--idp-border);border-radius:var(--idp-radius);padding:8px 12px;background:var(--idp-bg);cursor:pointer;min-width:var(--idp-input-min-width);transition:border-color .15s}.idp-input-wrapper:focus-within{border-color:var(--idp-primary);outline:2px solid color-mix(in srgb,var(--idp-primary) 25%,transparent);outline-offset:-1px}.idp-input-wrapper:has(.idp-input[aria-invalid=true]){border-color:var(--idp-error);outline:2px solid color-mix(in srgb,var(--idp-error) 25%,transparent)}.idp-hint,.idp-error,.idp-range-hint,.idp-alternate{font-size:12px;margin-top:4px;color:var(--idp-muted)}.idp-range-hint,.idp-alternate{text-align:center}.idp-error{color:var(--idp-error)}:host(:disabled) .idp-input-wrapper,:host([disabled]) .idp-input-wrapper{opacity:.5;cursor:not-allowed;pointer-events:none}:host([readonly]) .idp-input-wrapper,:host([readonly]) .idp-input{cursor:default}.idp-input{border:none;background:transparent;color:var(--idp-text);font:inherit;outline:none;flex:1;min-width:0;cursor:pointer}.idp-input::placeholder{color:var(--idp-muted);opacity:1}.idp-calendar-icon{flex-shrink:0;width:20px;height:20px;color:var(--idp-muted)}.idp-clear-btn{flex-shrink:0;min-width:24px;min-height:24px;padding:2px;color:var(--idp-muted);border-radius:50%;display:flex;align-items:center;justify-content:center;line-height:1}.idp-clear-btn:hover{color:var(--idp-text);background:var(--idp-hover)}.idp-calendar{position:fixed;inset:-9999px auto auto -9999px;margin:0;color:var(--idp-text);font:inherit;background:var(--idp-bg);border:1px solid var(--idp-border);border-radius:var(--idp-radius);box-shadow:0 10px 25px #0000001a,0 4px 10px #0000000d;padding:16px;width:max-content;min-width:var(--idp-calendar-min-width);z-index:var(--idp-z-index);overflow-y:auto}:host([inline]) .idp-calendar{position:static;box-shadow:none;overflow-y:visible}.idp-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:4px}.idp-nav-btn{border:1px solid transparent;border-radius:var(--idp-radius);padding:6px;display:flex;align-items:center;justify-content:center;min-width:36px;min-height:36px}.idp-nav-btn[aria-disabled=true],.idp-footer-btn[aria-disabled=true]{opacity:.35;cursor:not-allowed;background:none}.idp-header-title{font-weight:600;font-size:15px;text-align:center;flex:1;display:flex;align-items:center;justify-content:center;gap:4px}.idp-header-btn{padding:4px 8px;border-radius:4px}.idp-header-dropdowns{gap:6px}.idp-dropdown{font:inherit;color:var(--idp-text);background:var(--idp-bg);border:1px solid var(--idp-border);border-radius:4px;padding:4px 24px 4px 8px;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 6px center}:host([dir="rtl"]) .idp-dropdown{padding:4px 8px 4px 24px;background-position:left 6px center}.idp-dropdown:hover{border-color:var(--idp-primary)}.idp-year-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px 0}.idp-year-cell{padding:8px 4px;text-align:center;border-radius:var(--idp-radius)}.idp-year-cell.selected,.idp-month-cell.selected{background:var(--idp-selected-bg);color:var(--idp-selected-text)}.idp-year-cell[aria-disabled=true],.idp-month-cell[aria-disabled=true]{color:var(--idp-disabled);cursor:not-allowed;opacity:.4}.idp-year-cell[aria-disabled=true]:hover,.idp-month-cell[aria-disabled=true]:hover{background:none}.idp-month-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:8px 0}.idp-month-cell{padding:10px 4px;text-align:center;border-radius:var(--idp-radius)}.idp-grid{min-width:100%;border-collapse:separate;border-spacing:0 1px}.idp-grid th,.idp-grid td{padding:0;text-align:center}.idp-weekday{font-size:12px;font-weight:500;color:var(--idp-muted);padding:4px 0 8px;user-select:none}.idp-day{display:flex;align-items:center;justify-content:center;width:max(24px,var(--idp-day-size));height:max(24px,var(--idp-day-size));border-radius:50%;position:relative;user-select:none;margin:0 auto;transition:background .15s,color .15s}.idp-day.outside{color:var(--idp-muted);opacity:.4}.idp-day.today{border:2px solid var(--idp-today-border)}.idp-day.selected{background:var(--idp-selected-bg);color:var(--idp-selected-text);font-weight:600;opacity:1}.idp-day.selected.today{border-color:var(--idp-selected-text)}.idp-day[aria-disabled=true]{color:var(--idp-disabled);cursor:not-allowed;opacity:.4}.idp-day.in-range{background:var(--idp-range-bg);color:var(--idp-range-text);border-radius:0;opacity:1}.idp-day.range-start,.idp-day.range-end{background:var(--idp-selected-bg);color:var(--idp-selected-text);opacity:1}.idp-day.range-start{border-start-start-radius:50%;border-end-start-radius:50%;border-start-end-radius:0;border-end-end-radius:0}.idp-day.range-end{border-start-end-radius:50%;border-end-end-radius:50%;border-start-start-radius:0;border-end-start-radius:0}.idp-day.range-start.range-end{border-radius:50%}.idp-day.checkout-only:not(.range-end){color:var(--idp-muted)}.idp-footer{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid var(--idp-border);gap:8px}.idp-footer-btn{border:1px solid var(--idp-border);border-radius:var(--idp-radius);padding:6px 12px;font-size:13px}.idp-footer-btn[data-action=today]{margin-inline-end:auto}.idp-done-btn{background:var(--idp-primary);border-color:var(--idp-primary);color:var(--idp-selected-text);font-weight:600}.idp-done-btn:hover{background:color-mix(in srgb,var(--idp-primary) 85%,black)}.idp-time{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px}.idp-time-fields{display:inline-flex;align-items:center;gap:4px}.idp-time-select{font-variant-numeric:tabular-nums}.idp-time-sep{font-weight:600}.idp-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}:host([dir="rtl"]){direction:rtl}.idp-has-presets{display:flex;gap:0}.idp-presets{display:flex;flex-direction:column;gap:2px;padding:8px;border-inline-end:1px solid var(--idp-border);min-width:120px;max-width:160px}.idp-calendar-main{flex:1;min-width:0}.idp-preset-btn{border:1px solid transparent;border-radius:var(--idp-radius);padding:6px 10px;font-size:13px;text-align:start;white-space:nowrap}.idp-preset-btn.active{background:var(--idp-primary);color:var(--idp-selected-text)}@media(max-width:500px){.idp-has-presets{flex-direction:column}.idp-presets{flex-direction:row;overflow-x:auto;border-inline-end:none;border-block-end:1px solid var(--idp-border);max-width:none;min-width:0}}.idp-grid .idp-week-number,.idp-week-number-header{font-size:11px;font-weight:400;color:var(--idp-muted);opacity:.6;user-select:none}.idp-months-container{display:flex;gap:16px}.idp-month-panel{flex:1;min-width:280px}@media(max-width:600px){.idp-months-container{flex-direction:column}}@media(max-width:400px){.idp-calendar{min-width:unset;width:100%;padding:12px}.idp-day{--idp-day-size: 36px}}@media(forced-colors:active){.idp-day.selected,.idp-day.range-start,.idp-day.range-end,.idp-year-cell.selected,.idp-month-cell.selected,.idp-preset-btn.active{outline:2px solid Highlight;outline-offset:-2px}.idp-day.today{border:2px solid CanvasText}.idp-day.in-range{border:1px dashed Highlight}.idp-day[aria-disabled=true]{color:GrayText}.idp-day:focus-visible,.idp-nav-btn:focus-visible,.idp-header-btn:focus-visible,.idp-footer-btn:focus-visible,.idp-preset-btn:focus-visible,.idp-year-cell:focus-visible,.idp-month-cell:focus-visible,.idp-dropdown:focus-visible{outline:3px solid CanvasText;outline-offset:2px}.idp-calendar{border:2px solid ButtonText}}@keyframes idp-open{0%{opacity:0;transform:scale(.95) translateY(-4px)}to{opacity:1;transform:scale(1) translateY(0)}}@keyframes idp-open-from-top{0%{opacity:0;transform:scale(.95) translateY(4px)}to{opacity:1;transform:scale(1) translateY(0)}}.idp-calendar.idp-animating-in{animation:idp-open .15s ease-out forwards}.idp-calendar[data-placement=top].idp-animating-in{animation-name:idp-open-from-top}.idp-calendar.idp-animating-out{animation:idp-open .15s ease-out reverse forwards}.idp-calendar[data-placement=top].idp-animating-out{animation-name:idp-open-from-top}@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:0s!important;animation-duration:0s!important}}@media(pointer:coarse){.idp-day{--idp-day-size: 44px}.idp-nav-btn{min-width:44px;min-height:44px}.idp-time-select,.idp-time~.idp-footer .idp-footer-btn{min-height:44px;font-size:16px}}`;
+  let T = null, E = false;
+  const C = '<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 4L6 8L10 12"/></svg>', O = '<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 4L10 8L6 12"/></svg>', Y = '<svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 4.5L6 7.5L9 4.5"/></svg>';
+  function I(e2) {
+    const i2 = $d07e34cce18680fd$export$b4a036af3fc0b032(e2, u("gregory"));
     return new Date(i2.year, i2.month - 1, i2.day);
   }
-  function A(t2) {
+  function L(t2) {
     return "islamic" === t2 ? "islamic-umalqura" : t2;
   }
-  let L = null;
-  function T(e2) {
+  let A = null;
+  function W(e2) {
     return $d07e34cce18680fd$export$b4a036af3fc0b032($ad063034c8620db8$export$d0bdf45af03a6ea3((function() {
-      if (L) return L;
+      if (A) return A;
       try {
-        L = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        A = Intl.DateTimeFormat().resolvedOptions().timeZone;
       } catch {
-        L = "UTC";
+        A = "UTC";
       }
-      return L;
+      return A;
     })()), e2);
   }
-  const I = { today: (t2) => t2, monthStart: $ad063034c8620db8$export$a5a3b454ada2268e, startOfMonth: $ad063034c8620db8$export$a5a3b454ada2268e, monthEnd: $ad063034c8620db8$export$a2258d9c4118825c, endOfMonth: $ad063034c8620db8$export$a2258d9c4118825c, prevMonthStart: (t2) => $ad063034c8620db8$export$a5a3b454ada2268e(t2.subtract({ months: 1 })), prevMonthEnd: (t2) => $ad063034c8620db8$export$a5a3b454ada2268e(t2).subtract({ days: 1 }), yearStart: $ad063034c8620db8$export$f91e89d3d0406102, startOfYear: $ad063034c8620db8$export$f91e89d3d0406102, yearEnd: $ad063034c8620db8$export$8b7aa55c66d5569e, endOfYear: $ad063034c8620db8$export$8b7aa55c66d5569e };
-  function W(e2, i2, n2, s2) {
-    const a2 = T(i2), o2 = e2.match(/^[+-]\d+(?=d$)/), d2 = e2.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-    let l2 = Object.hasOwn(I, e2) ? I[e2](a2) : o2 ? a2.add({ days: +o2[0] }) : d2 ? $d07e34cce18680fd$export$b4a036af3fc0b032(new $2aaf608024c21ca1$export$99faa760c7908e4f(+d2[1], +d2[2], +d2[3]), i2) : null;
+  const z = { today: (t2) => t2, monthStart: $ad063034c8620db8$export$a5a3b454ada2268e, startOfMonth: $ad063034c8620db8$export$a5a3b454ada2268e, monthEnd: $ad063034c8620db8$export$a2258d9c4118825c, endOfMonth: $ad063034c8620db8$export$a2258d9c4118825c, prevMonthStart: (t2) => $ad063034c8620db8$export$a5a3b454ada2268e(t2.subtract({ months: 1 })), prevMonthEnd: (t2) => $ad063034c8620db8$export$a5a3b454ada2268e(t2).subtract({ days: 1 }), yearStart: $ad063034c8620db8$export$f91e89d3d0406102, startOfYear: $ad063034c8620db8$export$f91e89d3d0406102, yearEnd: $ad063034c8620db8$export$8b7aa55c66d5569e, endOfYear: $ad063034c8620db8$export$8b7aa55c66d5569e };
+  function F(e2, i2, n2, s2) {
+    const a2 = W(i2), o2 = e2.match(/^[+-]\d+(?=d$)/), d2 = e2.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    let l2 = null;
+    if (Object.hasOwn(z, e2)) l2 = z[e2](a2);
+    else if (o2) l2 = a2.add({ days: +o2[0] });
+    else if (d2) {
+      const e3 = +d2[1], n3 = +d2[2], s3 = +d2[3], a3 = new $2aaf608024c21ca1$export$99faa760c7908e4f(e3, n3, s3);
+      a3.year === e3 && a3.month === n3 && a3.day === s3 && (l2 = $d07e34cce18680fd$export$b4a036af3fc0b032(a3, i2));
+    }
     return l2 ? (n2 && l2.compare(n2) < 0 && (l2 = n2), s2 && l2.compare(s2) > 0 && (l2 = s2), l2) : null;
   }
-  function z(t2) {
+  function N(t2) {
     return (t2 || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
   }
-  function F(t2, e2) {
+  function R(t2, e2) {
     if (!t2) return null;
     try {
       const i2 = JSON.parse(t2);
@@ -1245,33 +1259,44 @@
       return null;
     }
   }
-  function N(t2, e2, i2 = null, n2) {
-    const s2 = p(t2, i2), r2 = (t3, i3 = A(e2)) => new Intl.DateTimeFormat(s2, { ...t3, calendar: i3 });
-    return { short: r2({ year: "numeric", month: "2-digit", day: "2-digit" }), monthYear: r2({ year: "numeric", month: "long" }), month: r2({ month: "long" }), year: r2({ year: "numeric" }), dayLabel: r2({ weekday: "long", year: "numeric", month: "long", day: "numeric" }), gregorian: r2({ year: "numeric", month: "short", day: "numeric" }, "gregory"), number: new Intl.NumberFormat(s2, { useGrouping: false }), plural: new Intl.PluralRules(t2), weekdaysNarrow: w(t2, "narrow", i2, n2), weekdaysLong: w(t2, "long", i2, n2) };
+  const P = { year: "numeric", month: "2-digit", day: "2-digit" }, B = { weekday: "long", year: "numeric", month: "long", day: "numeric" }, j = /* @__PURE__ */ new Map();
+  function V(t2, e2, i2 = null, n2, s2 = null) {
+    const r2 = `${t2}|${e2}|${i2 || ""}|${n2 || ""}|${s2 ? `${s2.timeMode}:${s2.hourCycle}` : ""}`, a2 = j.get(r2);
+    if (a2) return a2;
+    const o2 = I$1(t2, i2), d2 = (t3, i3 = L(e2)) => new Intl.DateTimeFormat(o2, { ...t3, calendar: i3 }), l2 = s2 && { hour: "numeric", minute: "2-digit", second: "second" === s2.timeMode ? "2-digit" : void 0, hourCycle: 12 === s2.hourCycle ? "h12" : "h23" }, h$1 = l2 && d2(l2), c2 = { ...l2 && { time: h$1, timeLayout: H(h$1), dateTime: d2({ ...P, ...l2 }), dateTimeLong: d2({ ...B, ...l2 }), pad2: new Intl.NumberFormat(o2, { minimumIntegerDigits: 2, useGrouping: false }) }, short: d2(P), monthYear: d2({ year: "numeric", month: "long" }), month: d2({ month: "long" }), year: d2({ year: "numeric" }), dayLabel: d2(B), gregorian: d2({ year: "numeric", month: "short", day: "numeric" }, "gregory"), number: new Intl.NumberFormat(o2, { useGrouping: false }), plural: new Intl.PluralRules(t2), weekdaysNarrow: h(t2, "narrow", i2, n2), weekdaysLong: h(t2, "long", i2, n2) };
+    return j.size >= 64 && j.delete(j.keys().next().value), j.set(r2, c2), c2;
   }
-  function R(t2, e2) {
-    return t2 ? e2.short.format(Y(t2)) : "";
+  function H(t2) {
+    const e2 = (e3) => t2.formatToParts(new Date(2e3, 0, 1, e3, 30)), i2 = e2(21), n2 = i2.map((t3) => t3.type), s2 = (t3) => t3.find((t4) => "dayPeriod" === t4.type)?.value || "", r2 = n2.indexOf("dayPeriod");
+    return { periodFirst: r2 >= 0 && r2 < n2.indexOf("hour"), sep: i2[n2.indexOf("hour") + 1]?.value.trim() || ":", am: s2(e2(9)), pm: s2(i2) };
   }
-  function B(t2, e2) {
-    return e2.monthYear.format(Y(t2));
+  function q(t2, e2) {
+    return t2 ? e2.short.format(I(t2)) : "";
   }
-  const P = (t2) => {
+  function U(t2, e2, i2, n2 = i2.dateTime) {
+    const s2 = I(t2);
+    return s2.setHours(e2.hour, e2.minute, e2.second), n2.format(s2);
+  }
+  function G(t2, e2) {
+    return e2.monthYear.format(I(t2));
+  }
+  const K = (t2) => {
     const e2 = parseInt(t2);
     return e2 >= 0 ? e2 : null;
   };
-  function j(t2, e2) {
-    const { type: n2, locale: r2, firstDayOfWeek: a2, t: o2, i: h } = t2, c2 = "week" === n2, u2 = c2 ? $ad063034c8620db8$export$42c81a444fbfb5d4(e2, r2, a2) : "month" === n2 ? $ad063034c8620db8$export$a5a3b454ada2268e(e2) : "year" === n2 ? $ad063034c8620db8$export$f91e89d3d0406102(e2) : e2, p2 = c2 ? $ad063034c8620db8$export$ef8b6d9133084f4e(e2, r2, a2) : u2, f2 = t2.disablePast && (!o2 || u2.compare(o2) > 0) ? u2 : o2, b = t2.disableFuture && (!h || p2.compare(h) < 0) ? p2 : h;
-    return { ...t2, today: e2, min: f2, max: b };
+  function J(t2, e2) {
+    const { type: n2, locale: r2, firstDayOfWeek: a2, t: o2, i: h2 } = t2, c2 = "week" === n2, u2 = c2 ? $ad063034c8620db8$export$42c81a444fbfb5d4(e2, r2, a2) : "month" === n2 ? $ad063034c8620db8$export$a5a3b454ada2268e(e2) : "year" === n2 ? $ad063034c8620db8$export$f91e89d3d0406102(e2) : e2, p2 = c2 ? $ad063034c8620db8$export$ef8b6d9133084f4e(e2, r2, a2) : u2, f2 = t2.disablePast && (!o2 || u2.compare(o2) > 0) ? u2 : o2, m = t2.disableFuture && (!h2 || p2.compare(h2) < 0) ? p2 : h2;
+    return { ...t2, today: e2, min: f2, max: m, minTime: f2 === o2 ? t2.o : null, maxTime: m === h2 ? t2.l : null };
   }
-  function V(t2) {
+  function X(t2) {
     return { viewEra: t2.era, viewYear: t2.year, viewMonth: t2.month };
   }
-  function H(t2, e2 = 0) {
+  function Q(t2, e2 = 0) {
     const { calendar: i2, viewEra: n2, viewYear: s2, viewMonth: a2 } = t2, o2 = n2 ? new $2aaf608024c21ca1$export$99faa760c7908e4f(i2, n2, s2, a2, 1) : new $2aaf608024c21ca1$export$99faa760c7908e4f(i2, s2, a2, 1);
     return e2 ? o2.add({ months: e2 }) : o2;
   }
-  function q(t2) {
-    const e2 = (t3) => ot(t3, o$1("gregory")), i2 = [];
+  function Z(t2) {
+    const e2 = (t3) => mt(t3, u("gregory")), i2 = [];
     for (const n3 of Array.isArray(t2) ? t2 : []) {
       const [t3, s2 = t3, r2] = "string" == typeof n3 ? n3.split("/") : [];
       void 0 === r2 && e2(t3) && e2(s2) && i2.push(t3 <= s2 ? [t3, s2] : [s2, t3]);
@@ -1284,59 +1309,59 @@
     }
     return n2.length ? n2 : null;
   }
-  function U(t2, e2) {
+  function tt(t2, e2) {
     return { ...t2, ...e2 };
   }
-  const G = (t2, e2) => t2.compare(e2) <= 0 ? [t2, e2] : [e2, t2];
-  function K(t2, e2) {
+  const et = (t2, e2) => t2.compare(e2) <= 0 ? [t2, e2] : [e2, t2];
+  function it(t2, e2) {
     if ("range" === t2.type) {
       const i2 = t2.rangeStart;
-      if (Q(t2)) {
-        if (J(t2, i2, e2)) return $ad063034c8620db8$export$ea39ec197993aef0(e2, i2) ? U(t2, { rangeStart: null, focusedDate: e2 }) : t2;
-        const [n2, s2] = G(i2, e2);
-        return U(t2, { rangeStart: n2, rangeEnd: s2, focusedDate: e2 });
+      if (st(t2)) {
+        if (nt(t2, i2, e2)) return $ad063034c8620db8$export$ea39ec197993aef0(e2, i2) ? tt(t2, { rangeStart: null, focusedDate: e2 }) : t2;
+        const [n2, s2] = et(i2, e2);
+        return tt(t2, { rangeStart: n2, rangeEnd: s2, focusedDate: e2 });
       }
-      return tt(t2, e2) ? t2 : U(t2, { rangeStart: e2, rangeEnd: null, focusedDate: e2, selectedDate: null });
+      return ot(t2, e2) ? t2 : tt(t2, { rangeStart: e2, rangeEnd: null, focusedDate: e2, selectedDate: null });
     }
-    if ("multiple" !== t2.type && tt(t2, e2)) return t2;
-    if ("week" === t2.type) return U(t2, { rangeStart: $ad063034c8620db8$export$42c81a444fbfb5d4(e2, t2.locale, t2.firstDayOfWeek), rangeEnd: $ad063034c8620db8$export$ef8b6d9133084f4e(e2, t2.locale, t2.firstDayOfWeek), focusedDate: e2 });
+    if ("multiple" !== t2.type && ot(t2, e2)) return t2;
+    if ("week" === t2.type) return tt(t2, { rangeStart: $ad063034c8620db8$export$42c81a444fbfb5d4(e2, t2.locale, t2.firstDayOfWeek), rangeEnd: $ad063034c8620db8$export$ef8b6d9133084f4e(e2, t2.locale, t2.firstDayOfWeek), focusedDate: e2 });
     if ("multiple" === t2.type) {
       const i2 = t2.selectedDates || [], n2 = i2.findIndex((t3) => $ad063034c8620db8$export$ea39ec197993aef0(t3, e2));
       let s2;
       if (n2 >= 0) s2 = [...i2.slice(0, n2), ...i2.slice(n2 + 1)];
       else {
-        if (tt(t2, e2)) return t2;
+        if (ot(t2, e2)) return t2;
         if (t2.maxDates && i2.length >= t2.maxDates) return t2;
         s2 = [...i2, e2];
       }
-      return t2.sortDates && s2.sort((t3, e3) => t3.compare(e3)), U(t2, { selectedDates: s2, focusedDate: e2 });
+      return t2.sortDates && s2.sort((t3, e3) => t3.compare(e3)), tt(t2, { selectedDates: s2, focusedDate: e2 });
     }
-    return U(t2, { selectedDate: e2, focusedDate: e2 });
+    return tt(t2, { selectedDate: e2, focusedDate: e2 });
   }
-  function J(t2, e2, i2) {
-    const [n2, s2] = G(e2, i2), r2 = t2.excludeDisabled;
-    if (tt(t2, n2) || ("nights" === r2 ? Z(t2, s2) : tt(t2, s2))) return "unavailable";
+  function nt(t2, e2, i2) {
+    const [n2, s2] = et(e2, i2), r2 = t2.excludeDisabled;
+    if (ot(t2, n2) || ("nights" === r2 ? at(t2, s2) : ot(t2, s2))) return "unavailable";
     if (r2) {
-      for (let e3 = n2.add({ days: 1 }); e3.compare(s2) < 0; e3 = e3.add({ days: 1 })) if (tt(t2, e3)) return "unavailable";
+      for (let e3 = n2.add({ days: 1 }); e3.compare(s2) < 0; e3 = e3.add({ days: 1 })) if (ot(t2, e3)) return "unavailable";
     }
     const a2 = s2.compare(n2);
     return a2 < t2.minNights ? "short" : null != t2.maxNights && a2 > t2.maxNights ? "long" : null;
   }
-  function Q(t2) {
-    return "range" === t2.type && !!t2.rangeStart && !t2.rangeEnd && !tt(t2, t2.rangeStart);
+  function st(t2) {
+    return "range" === t2.type && !!t2.rangeStart && !t2.rangeEnd && !ot(t2, t2.rangeStart);
   }
-  function X(t2, e2, i2) {
+  function rt(t2, e2, i2) {
     if (!i2) return false;
     const n2 = Math.abs(e2.compare(t2.rangeStart));
     return n2 > 0 && (n2 < t2.minNights || !!(i2.lo && e2.compare(i2.lo) < 0) || !!(i2.hi && e2.compare(i2.hi) > 0));
   }
-  function Z(t2, e2) {
+  function at(t2, e2) {
     return !!(t2.min && e2.compare(t2.min) < 0 || t2.max && e2.compare(t2.max) > 0);
   }
-  function tt(t2, e2) {
-    if (Z(t2, e2)) return true;
-    const { o: i2, l: n2, disabledDatesFilter: s2 } = t2, r2 = i2 || s2 ? at(e2) : "";
-    if (i2 && (function(t3, e3) {
+  function ot(t2, e2, i2, n2) {
+    if (at(t2, e2)) return true;
+    const { h: s2, u: r2, disabledDatesFilter: a2 } = t2, o2 = s2 || a2 ? i2 ?? ft(e2) : "";
+    if (s2 && (function(t3, e3) {
       let i3 = 0, n3 = t3.length - 1;
       for (; i3 <= n3; ) {
         const s3 = i3 + n3 >> 1;
@@ -1347,22 +1372,22 @@
         }
       }
       return false;
-    })(i2, r2)) return true;
-    if (!n2 && !s2) return false;
-    const a2 = (function(t3) {
-      return Y(t3).getDay();
+    })(s2, o2)) return true;
+    if (!r2 && !a2) return false;
+    const d2 = n2 ?? (function(t3) {
+      return I(t3).getDay();
     })(e2);
-    if (n2 && n2.includes(a2)) return true;
-    if (s2) try {
-      return !!s2({ year: e2.year, month: e2.month, day: e2.day, dayOfWeek: a2, iso: r2 });
+    if (r2 && r2.includes(d2)) return true;
+    if (a2) try {
+      return !!a2({ year: e2.year, month: e2.month, day: e2.day, dayOfWeek: d2, iso: o2 });
     } catch {
     }
     return false;
   }
-  function et(t2) {
+  function dt(t2) {
     return "week" !== t2.type || !t2.hoveredDate || t2.rangeStart ? null : { start: $ad063034c8620db8$export$42c81a444fbfb5d4(t2.hoveredDate, t2.locale, t2.firstDayOfWeek), end: $ad063034c8620db8$export$ef8b6d9133084f4e(t2.hoveredDate, t2.locale, t2.firstDayOfWeek) };
   }
-  function it(t2, e2, i2) {
+  function lt(t2, e2, i2) {
     if ("range" !== t2.type && "week" !== t2.type) return false;
     if (i2) return e2.compare(i2.start) >= 0 && e2.compare(i2.end) <= 0;
     const n2 = t2.rangeStart, s2 = t2.rangeEnd || t2.hoveredDate;
@@ -1370,41 +1395,77 @@
     const r2 = n2.compare(s2) <= 0 ? n2 : s2, a2 = n2.compare(s2) <= 0 ? s2 : n2;
     return e2.compare(r2) >= 0 && e2.compare(a2) <= 0;
   }
-  function nt(t2, e2, i2) {
+  function ht(t2, e2, i2) {
     if ("range" !== t2.type && "week" !== t2.type) return { isStart: false, isEnd: false };
     if (i2) return { isStart: $ad063034c8620db8$export$ea39ec197993aef0(e2, i2.start), isEnd: $ad063034c8620db8$export$ea39ec197993aef0(e2, i2.end) };
     const n2 = t2.rangeEnd || t2.hoveredDate;
     return { isStart: t2.rangeStart && $ad063034c8620db8$export$ea39ec197993aef0(e2, t2.rangeStart), isEnd: n2 && $ad063034c8620db8$export$ea39ec197993aef0(e2, n2) };
   }
-  function st(t2, e2) {
+  function ct(t2, e2) {
     let i2 = t2.focusedDate.add(e2);
-    return t2.min && i2.compare(t2.min) < 0 && (i2 = t2.min), t2.max && i2.compare(t2.max) > 0 && (i2 = t2.max), U(t2, { focusedDate: i2, ...V(i2) });
+    return t2.min && i2.compare(t2.min) < 0 && (i2 = t2.min), t2.max && i2.compare(t2.max) > 0 && (i2 = t2.max), tt(t2, { focusedDate: i2, ...X(i2) });
   }
-  function rt(t2, e2 = 1) {
-    const i2 = H(t2), n2 = i2.add({ months: e2 - 1 });
+  function ut(t2, e2 = 1) {
+    const i2 = Q(t2), n2 = i2.add({ months: e2 - 1 });
     return { prev: !!t2.min && i2.compare($ad063034c8620db8$export$a5a3b454ada2268e(t2.min)) <= 0, next: !!t2.max && n2.compare($ad063034c8620db8$export$a5a3b454ada2268e(t2.max)) >= 0 };
   }
-  function at(e2) {
-    if (!e2) return "";
-    const i2 = $d07e34cce18680fd$export$b4a036af3fc0b032(e2, o$1("gregory"));
-    return `${lt(i2.year, 4)}-${lt(i2.month, 2)}-${lt(i2.day, 2)}`;
+  function pt(t2) {
+    return `${yt(t2.year, 4)}-${yt(t2.month, 2)}-${yt(t2.day, 2)}`;
   }
-  function ot(e2, i2) {
+  function ft(e2) {
+    return e2 ? pt($d07e34cce18680fd$export$b4a036af3fc0b032(e2, u("gregory"))) : "";
+  }
+  function mt(e2, i2) {
     if (!e2) return null;
     const n2 = e2.match(/^(\d{4})-(\d{2})-(\d{2})$/);
     if (!n2) return null;
     const [, s2, a2, o2] = n2.map(Number), d2 = new $2aaf608024c21ca1$export$99faa760c7908e4f(s2, a2, o2);
     return d2.year !== s2 || d2.month !== a2 || d2.day !== o2 ? null : $d07e34cce18680fd$export$b4a036af3fc0b032(d2, i2);
   }
-  const dt = /^(\d{4}-\d{2}-\d{2})(?:\[u-ca=[a-z0-9-]+\])?$/, lt = (t2, e2) => String(t2).padStart(e2, "0");
-  function ht(e2, n2, a2) {
+  const bt = /^(\d{4}-\d{2}-\d{2})(?:\[u-ca=[a-z0-9-]+\])?$/, yt = (t2, e2) => String(t2).padStart(e2, "0"), gt = Object.freeze({ hour: 0, minute: 0, second: 0 }), vt = (t2, e2, i2 = 0) => t2 < 24 && e2 < 60 && i2 < 60 ? { hour: t2, minute: e2, second: i2 } : null, wt = (t2) => 3600 * t2.hour + 60 * t2.minute + t2.second, xt = (t2) => ({ hour: Math.floor(t2 / 3600), minute: Math.floor(t2 / 60) % 60, second: t2 % 60 });
+  function kt(t2) {
+    const e2 = String(t2 ?? "").match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
+    return e2 && vt(+e2[1], +e2[2], +(e2[3] || 0));
+  }
+  function $t(t2, e2) {
+    const i2 = String(t2 ?? "").match(/^(\d{4}-\d{2}-\d{2})(?:T(\d{2}):(\d{2})(?::(\d{2}))?)?$/), n2 = i2 && mt(i2[1], e2);
+    if (!n2) return null;
+    if (!i2[2]) return { date: n2, time: null };
+    const s2 = vt(+i2[2], +i2[3], +(i2[4] || 0));
+    return s2 && { date: n2, time: s2 };
+  }
+  function Dt(t2, e2) {
+    if (12 == e2 || 24 == e2) return +e2;
+    try {
+      const e3 = new Intl.DateTimeFormat(t2, { hour: "numeric" }).resolvedOptions().hourCycle;
+      return "h11" === e3 || "h12" === e3 ? 12 : 24;
+    } catch {
+      return 24;
+    }
+  }
+  function _t(t2, e2, i2 = /* @__PURE__ */ new Date()) {
+    const { min: n2, max: s2, minTime: r2, maxTime: a2 } = t2;
+    let o2 = r2 && e2 && !e2.compare(n2) ? wt(r2) : 0, d2 = a2 && e2 && !e2.compare(s2) ? wt(a2) : 86399;
+    if (t2.timeMode && e2 && !e2.compare(t2.today)) {
+      const e3 = 3600 * i2.getHours() + 60 * i2.getMinutes() + i2.getSeconds(), n3 = "second" === t2.timeMode ? 1 : 60 * t2.minuteStep;
+      t2.disablePast && (o2 = Math.max(o2, Math.ceil(e3 / n3) * n3)), t2.disableFuture && (d2 = Math.min(d2, e3));
+    }
+    return [o2, d2];
+  }
+  function Mt(t2, e2, i2) {
+    let [n2, s2] = _t(t2, e2);
+    "second" !== t2.timeMode && (n2 = 60 * Math.ceil(n2 / 60), s2 = 60 * Math.floor(s2 / 60));
+    const r2 = wt(i2);
+    return n2 > s2 ? i2 : r2 < n2 ? xt(n2) : r2 > s2 ? xt(s2) : i2;
+  }
+  function St(e2, n2, a2) {
     if (!e2) return null;
     if ("week" === n2) {
       const i2 = e2.match(/^(\d{4})-W(\d{2})$/);
       return i2 ? (function(e3, i3, n3) {
         if (i3 < 1 || i3 > 53) return null;
         const s2 = $ad063034c8620db8$export$42c81a444fbfb5d4(new $2aaf608024c21ca1$export$99faa760c7908e4f(e3, 1, 4), "en", "mon").add({ weeks: i3 - 1 });
-        return n3 ? $d07e34cce18680fd$export$b4a036af3fc0b032(s2, n3) : s2;
+        return s2.add({ days: 3 }).year !== e3 ? null : n3 ? $d07e34cce18680fd$export$b4a036af3fc0b032(s2, n3) : s2;
       })(parseInt(i2[1]), parseInt(i2[2]), a2) : null;
     }
     if ("month" === n2 || "year" === n2) {
@@ -1412,210 +1473,207 @@
       const o2 = e2.match("month" === n2 ? /^(\d{4})-(\d{2})$/ : /^(\d{4})$/);
       if (o2) {
         if (a2 && "gregory" !== a2.identifier) return null;
-        r2 = ot(`${o2[1]}-${o2[2] || "01"}-01`, o$1("gregory"));
+        r2 = mt(`${o2[1]}-${o2[2] || "01"}-01`, u("gregory"));
       } else {
-        const t2 = e2.match(dt);
-        r2 = t2 && ot(t2[1], o$1("gregory"));
+        const t2 = e2.match(bt);
+        r2 = t2 && mt(t2[1], u("gregory"));
       }
       if (!r2) return null;
       const d2 = a2 ? $d07e34cce18680fd$export$b4a036af3fc0b032(r2, a2) : r2;
       return "month" === n2 ? $ad063034c8620db8$export$a5a3b454ada2268e(d2) : $ad063034c8620db8$export$f91e89d3d0406102(d2);
     }
-    return ot(e2, a2);
+    return mt(e2, a2);
   }
-  function ct(t2, e2, i2, n2, s2, r2) {
+  function Tt(t2, e2, i2, n2, s2, r2) {
     if (!t2) return null;
-    if ("week" !== e2) return ht(t2, e2, i2);
-    const a2 = t2.includes("W") && ut(t2, e2, i2, n2, s2);
-    return a2 ? a2[r2 ? "rangeEnd" : "rangeStart"] : ot(t2, i2);
+    if ("week" !== e2) return St(t2, e2, i2);
+    const a2 = t2.includes("W") && Et(t2, e2, i2, n2, s2);
+    return a2 ? a2[r2 ? "rangeEnd" : "rangeStart"] : mt(t2, i2);
   }
-  function ut(t2, e2, i2, n2, s2) {
-    const r2 = { selectedDate: null, rangeStart: null, rangeEnd: null, selectedDates: [] };
-    if (!t2) return r2;
+  function Et(t2, e2, i2, n2, s2, r2 = null) {
+    const a2 = { selectedDate: null, rangeStart: null, rangeEnd: null, selectedDates: [] };
+    if (!t2) return a2;
+    if (r2) {
+      const e3 = $t(t2, i2);
+      if (!e3) return null;
+      const n3 = { ...e3.time || r2.defaultTime };
+      return "second" !== r2.timeMode && (n3.second = 0), { ...a2, selectedDate: e3.date, time: n3 };
+    }
     if ("range" === e2) {
-      const [e3, n3] = t2.split("/"), s3 = ot(e3, i2);
-      if (!s3) return null;
-      if (void 0 === n3) return { ...r2, rangeStart: s3 };
-      const a3 = ot(n3, i2);
-      return a3 ? s3.compare(a3) <= 0 ? { ...r2, rangeStart: s3, rangeEnd: a3 } : { ...r2, rangeStart: a3, rangeEnd: s3 } : null;
+      const [e3, n3, s3] = t2.split("/");
+      if (void 0 !== s3) return null;
+      const r3 = mt(e3, i2);
+      if (!r3) return null;
+      if (void 0 === n3) return { ...a2, rangeStart: r3 };
+      const o2 = mt(n3, i2);
+      return o2 ? r3.compare(o2) <= 0 ? { ...a2, rangeStart: r3, rangeEnd: o2 } : { ...a2, rangeStart: o2, rangeEnd: r3 } : null;
     }
     if ("multiple" === e2) {
       const e3 = [];
       for (const n3 of t2.split(",")) {
-        const t3 = ot(n3.trim(), i2);
+        const t3 = mt(n3.trim(), i2);
         t3 && !e3.some((e4) => $ad063034c8620db8$export$ea39ec197993aef0(e4, t3)) && e3.push(t3);
       }
-      return e3.length ? { ...r2, selectedDates: e3 } : null;
+      return e3.length ? { ...a2, selectedDates: e3 } : null;
     }
     if ("week" === e2) {
-      const e3 = ht(t2, "week", i2), a3 = e3 ? e3.add({ days: 3 }) : ot(t2, i2);
-      return a3 ? { ...r2, rangeStart: $ad063034c8620db8$export$42c81a444fbfb5d4(a3, n2, s2), rangeEnd: $ad063034c8620db8$export$ef8b6d9133084f4e(a3, n2, s2) } : null;
+      const e3 = St(t2, "week", i2), r3 = e3 ? e3.add({ days: 3 }) : mt(t2, i2);
+      return r3 ? { ...a2, rangeStart: $ad063034c8620db8$export$42c81a444fbfb5d4(r3, n2, s2), rangeEnd: $ad063034c8620db8$export$ef8b6d9133084f4e(r3, n2, s2) } : null;
     }
-    const a2 = ht(t2, e2, i2);
-    return a2 ? { ...r2, selectedDate: a2 } : null;
+    const h2 = St(t2, e2, i2);
+    return h2 ? { ...a2, selectedDate: h2 } : null;
   }
-  function pt(t2, r2) {
+  function Ct(t2, r2) {
     return "year" === r2 ? { start: $ad063034c8620db8$export$f91e89d3d0406102(t2), end: $ad063034c8620db8$export$8b7aa55c66d5569e(t2) } : { start: $ad063034c8620db8$export$a5a3b454ada2268e(t2), end: $ad063034c8620db8$export$a2258d9c4118825c(t2) };
   }
-  function ft(t2, e2) {
-    const n2 = $ad063034c8620db8$export$f91e89d3d0406102(H(t2)), s2 = t2.calendar.getMonthsInYear(n2), r2 = [];
+  function Ot(t2, e2) {
+    const n2 = $ad063034c8620db8$export$f91e89d3d0406102(Q(t2)), s2 = t2.calendar.getMonthsInYear(n2), r2 = [];
     for (let t3 = 0; t3 < s2; t3++) {
       const i2 = n2.add({ months: t3 });
-      r2.push({ value: i2.month, iso: at(i2), label: e2.month.format(Y(i2)), date: i2 });
+      r2.push({ value: i2.month, iso: ft(i2), label: e2.month.format(I(i2)), date: i2 });
     }
     return r2;
   }
-  const bt = (t2) => "japanese" === t2.calendarId;
-  function mt(e2, i2) {
-    return bt(e2) ? $d07e34cce18680fd$export$b4a036af3fc0b032(i2, o$1("gregory")).year : i2.year;
+  const Yt = (t2) => "japanese" === t2.calendarId;
+  function It(e2, i2) {
+    return Yt(e2) ? $d07e34cce18680fd$export$b4a036af3fc0b032(i2, u("gregory")).year : i2.year;
   }
-  function yt(e2, i2) {
-    return bt(e2) ? $d07e34cce18680fd$export$b4a036af3fc0b032(new $2aaf608024c21ca1$export$99faa760c7908e4f(i2, 1, 1), e2.calendar) : new $2aaf608024c21ca1$export$99faa760c7908e4f(e2.calendar, i2, 1, 1);
+  function Lt(e2, i2) {
+    return Yt(e2) ? $d07e34cce18680fd$export$b4a036af3fc0b032(new $2aaf608024c21ca1$export$99faa760c7908e4f(i2, 1, 1), e2.calendar) : new $2aaf608024c21ca1$export$99faa760c7908e4f(e2.calendar, i2, 1, 1);
   }
-  function gt(t2, e2) {
-    return bt(t2) ? t2.h.year.format(Y(e2)) : t2.h.number.format(e2.year);
+  function At(t2, e2) {
+    return Yt(t2) ? t2.p.year.format(I(e2)) : t2.p.number.format(e2.year);
   }
-  function vt(t2, i2) {
-    return bt(t2) ? t2.h.year.formatRange(Y(i2), Y($ad063034c8620db8$export$8b7aa55c66d5569e(i2))) : gt(t2, i2);
+  function Wt(t2, i2) {
+    return Yt(t2) ? t2.p.year.formatRange(I(i2), I($ad063034c8620db8$export$8b7aa55c66d5569e(i2))) : At(t2, i2);
   }
-  function wt(t2, e2, n2) {
+  function zt(t2, e2, n2) {
     const s2 = [];
     for (let r2 = e2; r2 <= n2; r2++) {
-      const e3 = yt(t2, r2), n3 = !!(t2.min && e3.compare($ad063034c8620db8$export$f91e89d3d0406102(t2.min)) < 0 || t2.max && e3.compare(t2.max) > 0);
+      const e3 = Lt(t2, r2), n3 = !!(t2.min && e3.compare($ad063034c8620db8$export$f91e89d3d0406102(t2.min)) < 0 || t2.max && e3.compare(t2.max) > 0);
       s2.push({ year: r2, date: e3, disabled: n3 });
     }
     return s2;
   }
-  function xt(t2, e2) {
-    let i2 = `<select class="idp-dropdown idp-month-dropdown" part="month-dropdown" data-action="dropdown-month" aria-label="${z(t2.labels.selectMonth)}">`;
-    for (const n2 of e2) i2 += `<option value="${n2.iso}"${n2.value === t2.viewMonth ? " selected" : ""}>${z(n2.label)}</option>`;
-    return i2 + "</select>";
+  function Ft(t2, e2) {
+    const { min: i2, max: n2, viewMonth: r2 } = t2;
+    let a2 = `<select class="idp-dropdown idp-month-dropdown" part="month-dropdown" data-action="dropdown-month" aria-label="${N(t2.labels.selectMonth)}">`;
+    for (const t3 of e2) {
+      const e3 = t3.value !== r2 && (i2 && t3.date.compare($ad063034c8620db8$export$a5a3b454ada2268e(i2)) < 0 || n2 && t3.date.compare(n2) > 0);
+      a2 += `<option value="${t3.iso}"${t3.value === r2 ? " selected" : ""}${e3 ? " disabled" : ""}>${N(t3.label)}</option>`;
+    }
+    return a2 + "</select>";
   }
-  function kt(t2) {
-    const e2 = mt(t2, H(t2)), i2 = Math.min(t2.min ? mt(t2, t2.min) : e2 - 100, e2), n2 = Math.max(t2.max ? mt(t2, t2.max) : e2 + 20, e2);
-    let s2 = `<select class="idp-dropdown idp-year-dropdown" part="year-dropdown" data-action="dropdown-year" aria-label="${z(t2.labels.selectYear)}">`;
-    for (const { year: r2, date: a2 } of wt(t2, i2, n2)) s2 += `<option value="${at(a2)}"${r2 === e2 ? " selected" : ""}>${z(vt(t2, a2))}</option>`;
+  function Nt(t2) {
+    const e2 = It(t2, Q(t2)), i2 = Math.min(t2.min ? It(t2, t2.min) : e2 - 100, e2), n2 = Math.max(t2.max ? It(t2, t2.max) : e2 + 20, e2);
+    let s2 = `<select class="idp-dropdown idp-year-dropdown" part="year-dropdown" data-action="dropdown-year" aria-label="${N(t2.labels.selectYear)}">`;
+    for (const { year: r2, date: a2 } of zt(t2, i2, n2)) s2 += `<option value="${ft(a2)}"${r2 === e2 ? " selected" : ""}>${N(Wt(t2, a2))}</option>`;
     return s2 + "</select>";
   }
-  function $t(t2, e2, i2) {
-    const n2 = "prev" === t2, s2 = n2 === !e2.u ? E : C;
-    return `<button class="idp-nav-btn" part="nav-${t2}" data-action="${t2}-month" aria-label="${z(n2 ? e2.labels.previousMonth : e2.labels.nextMonth)}" type="button"${i2 ? ' aria-disabled="true"' : ""}>${s2}</button>`;
+  function Rt(t2, e2, i2) {
+    const n2 = "prev" === t2, s2 = n2 === !e2.m ? C : O;
+    return `<button class="idp-nav-btn" part="nav-${t2}" data-action="${t2}-month" aria-label="${N(n2 ? e2.labels.previousMonth : e2.labels.nextMonth)}" type="button"${i2 ? ' aria-disabled="true"' : ""}>${s2}</button>`;
   }
-  const Dt = [[1632, 1641], [1776, 1785], [1984, 1993], [2406, 2415], [2534, 2543], [2662, 2671], [2790, 2799], [2918, 2927], [3046, 3055], [3174, 3183], [3302, 3311], [3430, 3439], [3664, 3673], [3792, 3801], [3872, 3881], [4160, 4169], [6112, 6121], [6160, 6169]], _t = /* @__PURE__ */ new Map();
-  function Mt(t2, e2) {
-    const i2 = `${t2}::${e2}`, n2 = _t.get(i2);
+  const Pt = [[1632, 1641], [1776, 1785], [1984, 1993], [2406, 2415], [2534, 2543], [2662, 2671], [2790, 2799], [2918, 2927], [3046, 3055], [3174, 3183], [3302, 3311], [3430, 3439], [3664, 3673], [3792, 3801], [3872, 3881], [4160, 4169], [6112, 6121], [6160, 6169]];
+  function Bt(t2) {
+    if (!t2) return t2;
+    let e2 = "";
+    for (let i2 = 0; i2 < t2.length; i2++) {
+      const n2 = t2.charCodeAt(i2);
+      if (n2 >= 48 && n2 <= 57) {
+        e2 += t2[i2];
+        continue;
+      }
+      let s2 = null;
+      for (const [t3, e3] of Pt) if (n2 >= t3 && n2 <= e3) {
+        s2 = String(n2 - t3);
+        break;
+      }
+      e2 += s2 ?? t2[i2];
+    }
+    return e2;
+  }
+  const jt = /* @__PURE__ */ new Map();
+  function Vt(t2, e2) {
+    const i2 = `${t2}::${e2}`, n2 = jt.get(i2);
     if (n2) return n2;
     let s2 = "YMD";
     try {
-      const i3 = A(e2), n3 = new Intl.DateTimeFormat(t2, { year: "numeric", month: "2-digit", day: "2-digit", calendar: i3 }).formatToParts(new Date(2024, 5, 17)).filter((t3) => "year" === t3.type || "month" === t3.type || "day" === t3.type).map((t3) => t3.type[0].toUpperCase()).join("");
+      const i3 = L(e2), n3 = new Intl.DateTimeFormat(t2, { year: "numeric", month: "2-digit", day: "2-digit", calendar: i3 }).formatToParts(new Date(2024, 5, 17)).filter((t3) => "year" === t3.type || "month" === t3.type || "day" === t3.type).map((t3) => t3.type[0].toUpperCase()).join("");
       "YMD" !== n3 && "DMY" !== n3 && "MDY" !== n3 || (s2 = n3);
     } catch {
     }
-    return _t.set(i2, s2), s2;
+    return jt.set(i2, s2), s2;
   }
-  const St = /[/.\-\s]/;
-  function Et(t2, e2, i2, n2) {
-    if (!t2 || "string" != typeof t2) return null;
-    const s2 = t2.trim();
-    if (!s2) return null;
-    const a2 = (function(t3) {
-      if (!t3) return t3;
-      let e3 = "";
-      for (let i3 = 0; i3 < t3.length; i3++) {
-        const n3 = t3.charCodeAt(i3);
-        if (n3 >= 48 && n3 <= 57) {
-          e3 += t3[i3];
-          continue;
-        }
-        let s3 = null;
-        for (const [t4, e4] of Dt) if (n3 >= t4 && n3 <= e4) {
-          s3 = String(n3 - t4);
-          break;
-        }
-        e3 += s3 ?? t3[i3];
-      }
-      return e3;
-    })(s2).replace(/^[^0-9]+/, "");
-    let o2 = n2 && "auto" !== n2 ? n2 : Mt(i2, e2);
-    ["YMD", "DMY", "MDY"].includes(o2) || (o2 = "YMD");
-    let d2 = a2.split(St).filter(Boolean);
-    if (1 === d2.length && /^\d{8}$/.test(d2[0])) {
-      const t3 = d2[0];
-      d2 = "YMD" === o2 ? [t3.slice(0, 4), t3.slice(4, 6), t3.slice(6)] : [t3.slice(0, 2), t3.slice(2, 4), t3.slice(4)];
-    }
-    if (3 !== d2.length) return null;
-    if (!d2.every((t3) => /^\d+$/.test(t3))) return null;
-    const l2 = d2.map((t3) => t3.length);
-    if (l2.every((t3) => t3 <= 2)) return null;
-    const h = d2.map(Number);
-    if (h.some((t3) => t3 < 0)) return null;
-    const c2 = l2.findIndex((t3) => t3 >= 3);
-    let p2, f2, b;
-    return 0 === c2 || -1 === c2 && "YMD" === o2 ? [p2, f2, b] = h : 2 === c2 || -1 === c2 && "DMY" === o2 ? "MDY" === o2 ? [f2, b, p2] = h : [b, f2, p2] = h : -1 === c2 && "MDY" === o2 ? [f2, b, p2] = h : "YMD" === o2 ? [p2, f2, b] = h : "DMY" === o2 ? [b, f2, p2] = h : [f2, b, p2] = h, (function(t3, e3, i3, n3) {
-      if (!Number.isFinite(t3) || !Number.isFinite(e3) || !Number.isFinite(i3)) return null;
-      if (t3 < 1 || e3 < 1 || e3 > 13 || i3 < 1 || i3 > 31) return null;
-      try {
-        const s3 = o$1(n3), a3 = new $2aaf608024c21ca1$export$99faa760c7908e4f(s3, t3, e3, i3);
-        return a3.year !== t3 || a3.month !== e3 || a3.day !== i3 ? null : a3;
-      } catch {
-        return null;
-      }
-    })(p2, f2, b, e2);
+  const Ht = /[/.\-\s]/;
+  const qt = /(\d{1,2})\s*[:：]\s*(\d{2})(?:\s*[:：]\s*(\d{2}))?/, Ut = ["am", "a.m.", "a", "ق.ظ"], Gt = ["pm", "p.m.", "p", "ب.ظ"];
+  function Kt(t2, e2) {
+    return e2.some((e3) => {
+      return e3 && new RegExp(`(?:^|[\\s\\d,،/.-])${i2 = e3, i2.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=$|[\\s\\d,،/.-])`).test(t2);
+      var i2;
+    });
   }
-  const Ct = (t2) => t2 && "object" == typeof t2 && !Array.isArray(t2);
-  let Ot = null;
-  const Yt = ["date", "range", "week", "multiple", "month", "year"], At = /* @__PURE__ */ new Set(["dropdown", "dropdown-months", "dropdown-years"]);
-  function Lt(t2) {
+  const Jt = /* @__PURE__ */ new Map();
+  const Xt = (t2) => t2 && "object" == typeof t2 && !Array.isArray(t2);
+  let Qt = null;
+  const Zt = /* @__PURE__ */ new Set();
+  e$1((t2) => {
+    for (const e2 of Zt) (e2.getAttribute("calendar") || "gregory") === t2 && e2.v?.calendarId !== t2 && e2.k(e2.$ ?? void 0);
+  }), n((t2) => {
+    for (const e2 of Zt) e2.v && e2.v.locale.toLowerCase().split("-")[0] === t2 && e2._();
+  });
+  const te = ["date", "range", "week", "multiple", "month", "year"], ee = /* @__PURE__ */ new Set(["dropdown", "dropdown-months", "dropdown-years"]);
+  function ie(t2) {
     const e2 = parseInt(t2);
     return e2 > 0 ? e2 : null;
   }
-  function Tt(t2) {
+  function ne(t2) {
     return { year: t2.year, month: t2.month, day: t2.day };
   }
-  const It = "undefined" != typeof HTMLElement ? HTMLElement : class {
+  const se = "undefined" != typeof HTMLElement ? HTMLElement : class {
   };
-  class Wt extends It {
+  class re extends se {
     static formAssociated = true;
     static get observedAttributes() {
-      return ["calendar", "locale", "numerals", "value", "type", "min", "max", "for", "inline", "disabled", "readonly", "required", "placeholder", "show-alternate", "name", "disabled-dates", "disable-weekends", "date-separator", "max-dates", "sort-dates", "months", "presets", "no-animation", "show-week-numbers", "hide-outside-days", "allow-input", "labels", "date-format", "caption-layout", "fixed-weeks", "first-day-of-week", "disabled-days-of-week", "disable-past", "disable-future", "min-nights", "max-nights", "exclude-disabled"];
+      return ["calendar", "locale", "numerals", "value", "type", "min", "max", "for", "inline", "disabled", "readonly", "required", "placeholder", "show-alternate", "name", "disabled-dates", "disable-weekends", "date-separator", "max-dates", "sort-dates", "months", "presets", "no-animation", "show-week-numbers", "hide-outside-days", "allow-input", "labels", "date-format", "caption-layout", "fixed-weeks", "first-day-of-week", "disabled-days-of-week", "disable-past", "disable-future", "min-nights", "max-nights", "exclude-disabled", "time", "minute-step", "hour-cycle", "default-time"];
     }
     constructor() {
       super(), this.attachShadow({ mode: "open", delegatesFocus: true });
       const t2 = (function() {
-        if (S) return M;
-        if (S = true, "undefined" == typeof CSSStyleSheet) return null;
+        if (E) return T;
+        if (E = true, "undefined" == typeof CSSStyleSheet) return null;
         try {
           const t3 = new CSSStyleSheet();
-          t3.replaceSync(_), M = t3;
+          t3.replaceSync(S), T = t3;
         } catch {
-          M = null;
+          T = null;
         }
-        return M;
+        return T;
       })();
       if (t2 && "adoptedStyleSheets" in this.shadowRoot) this.shadowRoot.adoptedStyleSheets = [t2];
       else {
         const t3 = document.createElement("style");
-        t3.textContent = _, this.shadowRoot.appendChild(t3);
+        t3.textContent = S, this.shadowRoot.appendChild(t3);
       }
       try {
-        this.p = this.attachInternals();
+        this.S = this.attachInternals();
       } catch {
-        this.p = null;
+        this.S = null;
       }
-      this.m = null, this.v = "days", this.k = null, this.$ = null, this._ = null, this.S = this.C.bind(this), this.O = this.A.bind(this), this.L = this.T.bind(this), this.I = null, this.W = null, this.F = null, this.N = null, this.R = false, this.B = false, this.P = "", this.j = void 0, this.V = null;
+      this.v = null, this.T = "days", this.C = null, this.O = null, this.I = null, this.L = this.A.bind(this), this.W = this.F.bind(this), this.N = this.R.bind(this), this.P = null, this.B = null, this.j = null, this.V = null, this.H = false, this.q = false, this.U = "", this.G = void 0, this.K = null, this.J = 0, this.$ = null;
     }
     connectedCallback() {
-      if (!this.m && (this.H(), void 0 !== this.j)) {
-        const t2 = this.j;
-        this.j = void 0, this.q(t2, false);
+      if (Zt.add(this), !this.v && (this.X(), void 0 !== this.G)) {
+        const t2 = this.G;
+        this.G = void 0, this.Z(t2, false);
       }
-      this.U(), this.G(), this.K(), this.J(), this.X(), this.Z(), requestAnimationFrame(() => this.Z());
+      this.tt(), this.et(), this.it(), this.nt(), this.st(), this.rt(), requestAnimationFrame(() => this.rt());
     }
     disconnectedCallback() {
-      this.tt(), this.et(), document.removeEventListener("click", this.S), document.removeEventListener("keydown", this.O), Ot === this && (Ot = null), this.m?.isOpen && !this.m.inline && (this.m = U(this.m, { isOpen: false }), this.it());
+      Zt.delete(this), clearTimeout(this.J), this.ot(), this.dt(), document.removeEventListener("click", this.L), document.removeEventListener("keydown", this.W), Qt === this && (Qt = null), this.v?.isOpen && !this.v.inline && (this.v = tt(this.v, { isOpen: false }), this.lt());
     }
-    attributeChangedCallback(e2, i2, n2) {
-      if (i2 !== n2 && this.m) switch (e2) {
+    attributeChangedCallback(t2, e2, i2) {
+      if (e2 !== i2 && this.v) switch (t2) {
         case "calendar":
         case "locale":
         case "numerals":
@@ -1630,51 +1688,51 @@
         case "disable-future":
         case "min-nights":
         case "max-nights":
-        case "exclude-disabled": {
-          const e3 = this.m, { type: i3, selectedDate: n3 } = e3, s2 = "month" !== i3 && "year" !== i3 || !n3 ? this.value : at(n3), r2 = this.v;
-          this.H(s2);
-          const a2 = this.m.calendar;
-          this.m = U(this.m, { isOpen: e3.isOpen }), this.m.type === i3 && (this.v = r2, this.m = U(this.m, { focusedDate: $d07e34cce18680fd$export$b4a036af3fc0b032(e3.focusedDate, a2), ...V($d07e34cce18680fd$export$b4a036af3fc0b032(H(e3), a2)) })), this.X(), this.U(), this.J(), this.nt();
+        case "exclude-disabled":
+        case "time":
+        case "minute-step":
+        case "hour-cycle":
+        case "default-time":
+          this.k();
           break;
-        }
         case "value":
-          this.q(n2, false);
+          this.Z(i2, false);
           break;
         case "inline":
-          this.st(this.hasAttribute("inline"));
+          this.ht(this.hasAttribute("inline"));
           break;
         case "disabled":
         case "readonly":
-          (this.rt() || this.hasAttribute("readonly")) && this.close(), this.U();
+          this.ct() && this.close(), this.tt();
           break;
         case "fixed-weeks":
-          this.m = U(this.m, { fixedWeeks: this.hasAttribute("fixed-weeks") }), this.U();
+          this.v = tt(this.v, { fixedWeeks: this.hasAttribute("fixed-weeks") }), this.tt();
           break;
         case "allow-input":
-          this.P = "", this.U(), this.J();
+          this.U = "", this.tt(), this.nt();
           break;
         case "for":
-          this.K(), this.U(), this.J();
+          this.it(), this.tt(), this.nt();
           break;
         case "required":
-          this.U(), this.J();
+          this.tt(), this.nt();
           break;
         case "max-dates":
-          this.m = U(this.m, { maxDates: Lt(n2) }), this.U(), this.J();
+          this.v = tt(this.v, { maxDates: ie(i2) }), this.tt(), this.nt();
           break;
         case "sort-dates": {
-          const t2 = this.hasAttribute("sort-dates"), e3 = { sortDates: t2 };
-          t2 && this.m.selectedDates.length > 1 && (e3.selectedDates = [...this.m.selectedDates].sort((t3, e4) => t3.compare(e4))), this.m = U(this.m, e3), this.U(), this.J();
+          const t3 = this.hasAttribute("sort-dates"), e3 = { sortDates: t3 };
+          t3 && this.v.selectedDates.length > 1 && (e3.selectedDates = [...this.v.selectedDates].sort((t4, e4) => t4.compare(e4))), this.v = tt(this.v, e3), this.tt(), this.nt();
           break;
         }
         case "presets":
-          this.ot = F(n2, Array.isArray), this.U();
+          this.ut = R(i2, Array.isArray), this.tt();
           break;
         case "labels":
-          this.F = F(n2, Ct), this.dt();
+          this.j = R(i2, Xt), this._();
           break;
         case "date-separator":
-          this.U(), this.J(), this.nt();
+          this.tt(), this.nt(), this.ft();
           break;
         case "placeholder":
         case "show-alternate":
@@ -1684,133 +1742,142 @@
         case "no-animation":
         case "caption-layout":
         case "date-format":
-          this.U();
+          this.tt();
       }
     }
-    lt() {
-      const t2 = this.F, e2 = this.N;
+    bt() {
+      const t2 = this.j, e2 = this.V;
       return t2 || e2 ? { ...t2 || {}, ...e2 || {} } : null;
     }
-    dt() {
-      this.m && (this.m = U(this.m, { labels: n(this.m.locale, this.lt()) }), this.U());
+    _() {
+      this.v && (this.v = tt(this.v, { labels: r(this.v.locale, this.bt()) }), this.tt());
     }
     get value() {
-      return this.m ? (function(e2) {
+      return this.v ? (function(e2) {
         if (!e2) return "";
         const { type: i2, selectedDate: n2 } = e2;
         if ("range" === i2) {
-          const t2 = at(e2.rangeStart), i3 = at(e2.rangeEnd);
+          const t2 = ft(e2.rangeStart), i3 = ft(e2.rangeEnd);
           return t2 && i3 ? `${t2}/${i3}` : t2;
         }
-        if ("multiple" === i2) return (e2.selectedDates || []).map(at).join(",");
+        if ("multiple" === i2) return (e2.selectedDates || []).map(ft).join(",");
         if ("week" === i2) {
           if (!e2.rangeStart || !e2.rangeEnd) return "";
           const { year: i3, week: n3 } = (function(e3) {
-            const i4 = $ad063034c8620db8$export$42c81a444fbfb5d4($d07e34cce18680fd$export$b4a036af3fc0b032(e3, o$1("gregory")), "en", "mon").add({ days: 3 });
+            const i4 = $ad063034c8620db8$export$42c81a444fbfb5d4($d07e34cce18680fd$export$b4a036af3fc0b032(e3, u("gregory")), "en", "mon").add({ days: 3 });
             return { year: i4.year, week: Math.floor(i4.compare(new $2aaf608024c21ca1$export$99faa760c7908e4f(i4.year, 1, 1)) / 7) + 1 };
           })(e2.rangeStart.add({ days: 3 }));
-          return `${i3}-W${lt(n3, 2)}`;
+          return `${i3}-W${yt(n3, 2)}`;
         }
         if (("month" === i2 || "year" === i2) && n2) {
-          if ("gregory" === e2.calendarId) return "month" === i2 ? `${lt(n2.year, 4)}-${lt(n2.month, 2)}` : lt(n2.year, 4);
-          const { start: t2 } = pt(n2, i2);
-          return `${at(t2)}[u-ca=${A(e2.calendarId)}]`;
+          if ("gregory" === e2.calendarId) return "month" === i2 ? `${yt(n2.year, 4)}-${yt(n2.month, 2)}` : yt(n2.year, 4);
+          const { start: t2 } = Ct(n2, i2);
+          return `${ft(t2)}[u-ca=${L(e2.calendarId)}]`;
         }
-        return at(n2);
-      })(this.m) : this.j ?? this.getAttribute("value") ?? "";
+        if (e2.timeMode && n2) {
+          const { hour: t2, minute: i3, second: s2 } = e2.time || e2.defaultTime;
+          return `${ft(n2)}T${yt(t2, 2)}:${yt(i3, 2)}${"second" === e2.timeMode ? `:${yt(s2, 2)}` : ""}`;
+        }
+        return ft(n2);
+      })(this.v) : this.G ?? this.getAttribute("value") ?? "";
     }
     set value(t2) {
-      this.q(t2, true);
+      this.Z(t2, true);
     }
     get valueAsDate() {
-      const t2 = this.m;
-      return t2 && this.value ? "multiple" === t2.type || "range" === t2.type ? null : "week" === t2.type ? Y(ht(this.value, "week", t2.calendar)) : Y(t2.selectedDate) : null;
+      const t2 = this.v;
+      if (!t2 || !this.value) return null;
+      if ("multiple" === t2.type || "range" === t2.type) return null;
+      if ("week" === t2.type) return I(St(this.value, "week", t2.calendar));
+      const e2 = I(t2.selectedDate);
+      return t2.timeMode && e2.setHours(t2.time.hour, t2.time.minute, t2.time.second), e2;
     }
     get calendarValue() {
-      return this.m?.selectedDate || null;
+      return this.v?.selectedDate || null;
     }
     get displayValue() {
-      const t2 = this.m;
+      const t2 = this.v;
       if (!t2) return "";
-      const e2 = this.h;
+      const e2 = this.p;
       if ("range" === t2.type || "week" === t2.type) return (function(t3, e3, i2) {
-        return t3 ? e3 ? `${R(t3, i2)} – ${R(e3, i2)}` : R(t3, i2) : "";
+        return t3 ? e3 ? `${q(t3, i2)} – ${q(e3, i2)}` : q(t3, i2) : "";
       })(t2.rangeStart, t2.rangeEnd, e2);
       if ("multiple" === t2.type) {
         const i2 = this.getAttribute("date-separator") || ", ";
-        return (t2.selectedDates || []).map((t3) => R(t3, e2)).join(i2);
+        return (t2.selectedDates || []).map((t3) => q(t3, e2)).join(i2);
       }
-      return t2.selectedDate ? this.ht(t2.selectedDate) : "";
+      return t2.selectedDate ? t2.timeMode ? U(t2.selectedDate, t2.time, e2) : this.yt(t2.selectedDate) : "";
     }
     get rangeStart() {
-      return this.m?.rangeStart ? at(this.m.rangeStart) : null;
+      return this.v?.rangeStart ? ft(this.v.rangeStart) : null;
     }
     get rangeEnd() {
-      return this.m?.rangeEnd ? at(this.m.rangeEnd) : null;
+      return this.v?.rangeEnd ? ft(this.v.rangeEnd) : null;
     }
-    ct() {
-      const t2 = this.m, e2 = t2?.type || "date", i2 = { type: e2, value: this.value, formatted: this.displayValue };
-      if ("multiple" === e2) return { ...i2, dates: (t2?.selectedDates || []).map(Tt) };
+    gt() {
+      const t2 = this.v, e2 = t2?.type || "date", i2 = { type: e2, value: this.value, formatted: this.displayValue };
+      if ("multiple" === e2) return { ...i2, dates: (t2?.selectedDates || []).map(ne) };
       if ("range" === e2 || "week" === e2) {
         const n3 = "range" === e2 || t2?.rangeEnd;
-        return { ...i2, start: n3 && t2?.rangeStart ? Tt(t2.rangeStart) : null, end: n3 && t2?.rangeEnd ? Tt(t2.rangeEnd) : null };
+        return { ...i2, start: n3 && t2?.rangeStart ? ne(t2.rangeStart) : null, end: n3 && t2?.rangeEnd ? ne(t2.rangeEnd) : null };
       }
       const n2 = t2?.selectedDate;
       if ("month" === e2 || "year" === e2) {
         if (!n2) return { ...i2, calendar: null, start: null, end: null };
-        const { start: t3, end: s2 } = pt(n2, e2);
-        return { ...i2, calendar: "month" === e2 ? { year: n2.year, month: n2.month } : { year: n2.year }, start: at(t3), end: at(s2) };
+        const { start: t3, end: s3 } = Ct(n2, e2);
+        return { ...i2, calendar: "month" === e2 ? { year: n2.year, month: n2.month } : { year: n2.year }, start: ft(t3), end: ft(s3) };
       }
-      return { ...i2, calendar: n2 ? Tt(n2) : null };
+      const s2 = { ...i2, calendar: n2 ? ne(n2) : null };
+      return t2?.timeMode && (s2.time = n2 ? { ...t2.time } : null), s2;
     }
     getValue() {
-      const t2 = this.ct();
+      const t2 = this.gt();
       return t2.value ? t2 : null;
     }
     setValue(t2) {
-      this.q(t2, true);
+      this.Z(t2, true);
     }
     clear() {
-      this.q("", true);
+      this.Z("", true);
     }
     open() {
-      !this.m || this.m.inline || this.rt() || this.ut({ focus: true });
+      !this.v || this.v.inline || this.ct() || this.vt({ focus: true });
     }
     close() {
-      this.m && !this.m.inline && this.ft();
+      this.v && !this.v.inline && this.wt();
     }
     goToMonth(t2, e2) {
-      this.m = (function(t3, e3, i2) {
+      this.v = (function(t3, e3, i2) {
         const n2 = t3.focusedDate.set({ year: e3, month: i2, day: 1 });
-        return U(t3, { focusedDate: n2, ...V(n2) });
-      })(this.m, t2, e2), this.v = "days", this.bt();
+        return tt(t3, { focusedDate: n2, ...X(n2) });
+      })(this.v, t2, e2), this.T = "days", this.xt();
     }
     get selectedDates() {
-      return this.m?.selectedDates || [];
+      return this.v?.selectedDates || [];
     }
     get mapDays() {
-      return this.yt || null;
+      return this.kt || null;
     }
     set mapDays(t2) {
-      this.yt = "function" == typeof t2 ? t2 : null, this.m && this.bt();
+      this.kt = "function" == typeof t2 ? t2 : null, this.v && this.xt();
     }
     get presets() {
-      return this.gt || null;
+      return this.$t || null;
     }
     set presets(t2) {
-      this.gt = "string" == typeof t2 ? F(t2, Array.isArray) : Array.isArray(t2) ? t2 : null, this.m && this.U();
+      this.$t = "string" == typeof t2 ? R(t2, Array.isArray) : Array.isArray(t2) ? t2 : null, this.v && this.tt();
     }
     get disabledDatesFilter() {
-      return this.vt || null;
+      return this.Dt || null;
     }
     set disabledDatesFilter(t2) {
-      this.vt = "function" == typeof t2 ? t2 : null, this.m && (this.m = U(this.m, { disabledDatesFilter: this.vt }), this.U(), this.J());
+      this.Dt = "function" == typeof t2 ? t2 : null, this.v && (this.v = tt(this.v, { disabledDatesFilter: this.Dt }), this.tt(), this.nt());
     }
     get labels() {
-      return this.m ? this.m.labels : n("en", null);
+      return this.v ? this.v.labels : r("en", null);
     }
     set labels(t2) {
-      this.N = "string" == typeof t2 ? F(t2, Ct) : Ct(t2) ? t2 : null, this.dt();
+      this.V = "string" == typeof t2 ? R(t2, Xt) : Xt(t2) ? t2 : null, this._();
     }
     get numerals() {
       return this.getAttribute("numerals");
@@ -1819,7 +1886,7 @@
       t2 ? this.setAttribute("numerals", t2) : this.removeAttribute("numerals");
     }
     get captionLayout() {
-      return this.wt();
+      return this._t();
     }
     set captionLayout(t2) {
       t2 && "button" !== t2 ? this.setAttribute("caption-layout", t2) : this.removeAttribute("caption-layout");
@@ -1830,211 +1897,234 @@
     set fixedWeeks(t2) {
       t2 ? this.setAttribute("fixed-weeks", "") : this.removeAttribute("fixed-weeks");
     }
+    get theme() {
+      return this.getAttribute("theme");
+    }
+    set theme(t2) {
+      this.Mt("theme", t2);
+    }
     get form() {
-      return this.p?.form;
+      return this.S?.form;
     }
     get name() {
       return this.getAttribute("name");
     }
     set name(t2) {
-      this.xt("name", t2);
+      this.Mt("name", t2);
     }
     get type() {
       const t2 = this.getAttribute("type");
-      return Yt.includes(t2) ? t2 : "date";
+      return te.includes(t2) ? t2 : "date";
     }
     set type(t2) {
-      this.xt("type", t2);
+      this.Mt("type", t2);
     }
     get validity() {
-      return this.p?.validity;
+      return this.S?.validity;
     }
     get validationMessage() {
-      return this.p?.validationMessage;
+      return this.S?.validationMessage;
     }
     get willValidate() {
-      return this.p?.willValidate;
+      return this.S?.willValidate;
     }
     checkValidity() {
-      return this.p?.checkValidity();
+      return this.S?.checkValidity();
     }
     reportValidity() {
-      return this.p?.reportValidity();
+      return this.S?.reportValidity();
     }
     formResetCallback() {
-      this.P = "", this.q(this.getAttribute("value") || "", false);
+      this.U = "", this.Z(this.getAttribute("value") || "", false);
     }
     formStateRestoreCallback(t2) {
-      t2 && this.q(t2, false);
+      t2 && this.Z(t2, false);
     }
     formDisabledCallback(t2) {
-      this.B = t2, this.m && (t2 && this.close(), this.U());
+      this.q = t2, this.v && (t2 && this.close(), this.tt());
     }
-    xt(t2, e2) {
+    Mt(t2, e2) {
       null == e2 || false === e2 || "" === e2 ? this.removeAttribute(t2) : this.setAttribute(t2, String(e2));
     }
-    rt() {
-      return this.hasAttribute("disabled") || this.B;
+    St() {
+      return this.hasAttribute("disabled") || this.q;
     }
-    H(t2) {
+    ct() {
+      return this.St() || this.hasAttribute("readonly");
+    }
+    k(e2) {
+      const i2 = this.v, { type: n2, selectedDate: s2 } = i2, r2 = "month" === n2 || "year" === n2 || i2.timeMode && !this.Tt(this.type, false), a2 = void 0 !== e2 ? e2 : r2 && s2 ? ft(s2) : this.value, o2 = this.T;
+      this.X(a2);
+      const d2 = this.v.calendar;
+      this.v = tt(this.v, { isOpen: i2.isOpen }), this.v.type === n2 && void 0 === e2 && (this.T = o2, this.v = tt(this.v, { focusedDate: $d07e34cce18680fd$export$b4a036af3fc0b032(i2.focusedDate, d2), ...X($d07e34cce18680fd$export$b4a036af3fc0b032(Q(i2), d2)) })), this.st(), this.tt(), this.nt(), this.ft();
+    }
+    X(t2) {
       let e2 = this.getAttribute("calendar") || "gregory";
-      e$1(e2) || (console.warn(`Calendar "${e2}" not registered. Import 'intl-datepicker/calendars/${e2}' to enable it.`), e2 = "gregory");
-      const i2 = I$1(this.getAttribute("locale")), n$1 = F(this.getAttribute("disabled-dates"), Array.isArray), s$1 = Lt(this.getAttribute("max-dates")), r2 = this.getAttribute("type") || "date", a2 = Yt.includes(r2);
-      a2 || console.warn(`[intl-datepicker] Unknown type="${r2}". Valid types: ${Yt.join(", ")}. Falling back to "date".`);
+      a$1(e2) ? this.$ = null : (console.warn(`Calendar "${e2}" not registered. Import 'intl-datepicker/calendars/${e2}' to enable it.`), this.$ = void 0 === t2 ? this.getAttribute("value") : t2, e2 = "gregory");
+      const i2 = S$1(this.getAttribute("locale")), n2 = R(this.getAttribute("disabled-dates"), Array.isArray), s2 = ie(this.getAttribute("max-dates")), r$12 = this.getAttribute("type") || "date", a2 = te.includes(r$12);
+      a2 || console.warn(`[intl-datepicker] Unknown type="${r$12}". Valid types: ${te.join(", ")}. Falling back to "date".`);
       const o2 = this.getAttribute("numerals") || null;
-      this.F = F(this.getAttribute("labels"), Ct);
-      const d$1 = this.lt();
-      this.kt = y(i2);
-      const l$1 = (t3) => this.hasAttribute(t3), h = t2 ?? this.getAttribute("value");
-      this.m = (function(t3 = {}) {
-        const { calendarId: e3 = "gregory", locale: i3 = "en-US", numerals: n$12 = null, value: s$12 = null, type: r3 = "date", min: a3 = null, max: o3 = null, inline: d$12 = false, disabledDates: l$12 = null, disabledDatesFilter: h2 = null, disableWeekends: c2 = false, disabledDaysOfWeek: p2 = null, disablePast: f2 = false, disableFuture: g = false, minNights: v = null, maxNights: w2 = null, excludeDisabled: x = null, isRTL: $ = false, maxDates: D = null, sortDates: _2 = false, fixedWeeks: M2 = false, labels: S2 = null } = t3, E2 = o$1(e3), C2 = d(t3.firstDayOfWeek, i3);
-        let O2 = null, Y2 = null, A2 = null, L2 = [];
-        if (s$12) {
-          const t4 = ut(s$12, r3, E2, i3, C2);
-          t4 && ({ selectedDate: O2, rangeStart: Y2, rangeEnd: A2, selectedDates: L2 } = t4, "multiple" === r3 && (D && (L2 = L2.slice(0, D)), _2 && L2.sort((t5, e4) => t5.compare(e4))));
+      this.j = R(this.getAttribute("labels"), Xt);
+      const d2 = this.bt();
+      this.Et = w(i2);
+      const l$1 = (t3) => this.hasAttribute(t3), h2 = t2 ?? this.getAttribute("value");
+      this.v = (function(t3 = {}) {
+        const { calendarId: e3 = "gregory", locale: i3 = "en-US", numerals: n3 = null, value: s3 = null, type: r$13 = "date", min: a3 = null, max: o3 = null, inline: d3 = false, disabledDates: l$12 = null, disabledDatesFilter: h3 = null, disableWeekends: c2 = false, disabledDaysOfWeek: p$1 = null, disablePast: f2 = false, disableFuture: g = false, minNights: v = null, maxNights: w2 = null, excludeDisabled: x = null, isRTL: k = false, maxDates: D = null, sortDates: _ = false, fixedWeeks: M = false, labels: S2 = null, timeMode: T2 = null, minuteStep: E2 = null, hourCycle: C2 = null, defaultTime: O2 = null } = t3, Y2 = u(e3), I2 = p(t3.firstDayOfWeek, i3), L2 = "date" === r$13 && T2 ? { timeMode: T2, minuteStep: Math.min(K(E2) || 1, 59) || 1, hourCycle: Dt(i3, C2), defaultTime: kt(O2) || gt } : null;
+        let A2 = null, z2 = null, F2 = null, N2 = [], R2 = null;
+        if (s3) {
+          const t4 = Et(s3, r$13, Y2, i3, I2, L2);
+          t4 && ({ selectedDate: A2, rangeStart: z2, rangeEnd: F2, selectedDates: N2, time: R2 = null } = t4, "multiple" === r$13 && (D && (N2 = N2.slice(0, D)), _ && N2.sort((t5, e4) => t5.compare(e4))));
         }
-        const I2 = new Set(c2 ? (function(t4) {
-          const e4 = s(t4, "weekend");
+        const P2 = new Set(c2 ? (function(t4) {
+          const e4 = l(t4, "weekend");
           if (e4 && e4.length) return e4.map((t5) => t5 % 7);
           const i4 = t4.split("-")[0];
           return "fa" === i4 || "ps" === i4 || "ar" === i4 ? [5, 6] : [0, 6];
         })(i3) : []);
-        for (const t4 of String(p2 ?? "").split(",")) {
-          const e4 = l(t4);
-          e4 >= 0 && I2.add(e4);
+        for (const t4 of String(p$1 ?? "").split(",")) {
+          const e4 = y(t4);
+          e4 >= 0 && P2.add(e4);
         }
-        const W2 = j({ calendarId: e3, calendar: E2, locale: i3, numerals: n$12, type: r3, firstDayOfWeek: C2, selectedDate: O2, selectedDates: L2, rangeStart: Y2, rangeEnd: A2, isOpen: d$12, inline: d$12, t: ct(a3, r3, E2, i3, C2, false), i: ct(o3, r3, E2, i3, C2, true), disablePast: f2, disableFuture: g, hoveredDate: null, o: q(l$12), disabledDatesFilter: h2 || null, l: I2.size ? [...I2] : null, minNights: P(v) || 0, maxNights: P(w2), excludeDisabled: "nights" === x ? "nights" : null != x && false !== x ? "days" : null, u: $, maxDates: D || null, sortDates: _2, fixedWeeks: M2, labels: S2 || n(i3, null), h: N(i3, e3, n$12, C2) }, T(E2)), z2 = O2 || Y2 || L2[0] || W2.today;
-        return Object.assign(W2, { focusedDate: z2, ...V(z2) });
-      })({ calendarId: e2, locale: i2, numerals: o2, value: h || null, type: a2 ? r2 : "date", min: this.getAttribute("min") || null, max: this.getAttribute("max") || null, inline: this.hasAttribute("inline"), disabledDates: n$1, disabledDatesFilter: this.vt || null, disableWeekends: l$1("disable-weekends"), disabledDaysOfWeek: this.getAttribute("disabled-days-of-week"), disablePast: l$1("disable-past"), disableFuture: l$1("disable-future"), firstDayOfWeek: this.getAttribute("first-day-of-week"), minNights: this.getAttribute("min-nights"), maxNights: this.getAttribute("max-nights"), excludeDisabled: this.getAttribute("exclude-disabled"), isRTL: u(i2), maxDates: s$1, sortDates: l$1("sort-dates"), fixedWeeks: l$1("fixed-weeks"), labels: n(i2, d$1) }), this.h = this.m.h, this.v = this.$t(), h && !this.value && void 0 === t2 && this.Dt(h), this.ot = F(this.getAttribute("presets"), Array.isArray);
+        const B2 = L2 && $t(a3, Y2), j2 = L2 && $t(o3, Y2), H2 = J({ ...L2, time: R2, o: B2 ? B2.time : null, l: j2 ? j2.time : null, calendarId: e3, calendar: Y2, locale: i3, numerals: n3, type: r$13, firstDayOfWeek: I2, selectedDate: A2, selectedDates: N2, rangeStart: z2, rangeEnd: F2, isOpen: d3, inline: d3, t: B2 ? B2.date : Tt(a3, r$13, Y2, i3, I2, false), i: j2 ? j2.date : Tt(o3, r$13, Y2, i3, I2, true), disablePast: f2, disableFuture: g, hoveredDate: null, h: Z(l$12), disabledDatesFilter: h3 || null, u: P2.size ? [...P2] : null, minNights: K(v) || 0, maxNights: K(w2), excludeDisabled: "nights" === x ? "nights" : null != x && false !== x ? "days" : null, m: k, maxDates: D || null, sortDates: _, fixedWeeks: M, labels: S2 || r(i3, null), p: V(i3, e3, n3, I2, L2) }, W(Y2)), q2 = A2 || z2 || N2[0] || H2.today;
+        return Object.assign(H2, { focusedDate: q2, ...X(q2) });
+      })({ calendarId: e2, locale: i2, numerals: o2, value: h2 || null, type: a2 ? r$12 : "date", min: this.getAttribute("min") || null, max: this.getAttribute("max") || null, inline: this.hasAttribute("inline"), disabledDates: n2, disabledDatesFilter: this.Dt || null, disableWeekends: l$1("disable-weekends"), disabledDaysOfWeek: this.getAttribute("disabled-days-of-week"), disablePast: l$1("disable-past"), disableFuture: l$1("disable-future"), firstDayOfWeek: this.getAttribute("first-day-of-week"), minNights: this.getAttribute("min-nights"), maxNights: this.getAttribute("max-nights"), excludeDisabled: this.getAttribute("exclude-disabled"), isRTL: s$1(i2), maxDates: s2, sortDates: l$1("sort-dates"), fixedWeeks: l$1("fixed-weeks"), labels: r(i2, d2), timeMode: this.Tt(a2 ? r$12 : "date", true), minuteStep: this.getAttribute("minute-step"), hourCycle: this.getAttribute("hour-cycle"), defaultTime: this.getAttribute("default-time") }), this.p = this.v.p, this.T = this.Ct(), h2 && !this.value && void 0 === t2 && this.Ot(h2), this.ut = R(this.getAttribute("presets"), Array.isArray);
     }
-    Dt(t2) {
-      const { type: e2, calendarId: i2 } = this.m, n2 = "month" !== e2 && "year" !== e2 || "gregory" === i2 ? "" : ` For calendar="${i2}", use an ISO date such as "2024-07-22[u-ca=${i2}]".`;
+    Tt(t2, e2) {
+      const i2 = this.getAttribute("time");
+      return null == i2 ? null : "date" !== t2 ? (e2 && console.warn(`[intl-datepicker] The time attribute only works with type="date"; ignoring it for type="${t2}".`), null) : "second" === i2 ? "second" : "minute";
+    }
+    Ot(t2) {
+      const { type: e2, calendarId: i2 } = this.v, n2 = "month" !== e2 && "year" !== e2 || "gregory" === i2 ? "" : ` For calendar="${i2}", use an ISO date such as "2024-07-22[u-ca=${i2}]".`;
       console.warn(`[intl-datepicker] Ignoring value "${t2}" for type="${e2}".${n2}`);
     }
-    q(t2, e2) {
-      if (!this.m) return void (this.j = t2 ?? "");
-      const i2 = this.m, n2 = this.value, s2 = ut(t2 || "", i2.type, i2.calendar, i2.locale, i2.firstDayOfWeek);
-      if (!s2) return void this.Dt(t2);
+    Z(t2, e2) {
+      if (!this.v) return void (this.G = t2 ?? "");
+      const i2 = this.v, n2 = this.value, s2 = Et(t2 || "", i2.type, i2.calendar, i2.locale, i2.firstDayOfWeek, i2.timeMode && i2);
+      if (!s2) return void this.Ot(t2);
       let { selectedDate: r2, rangeStart: a2, rangeEnd: o2, selectedDates: d2 } = s2;
       "multiple" === i2.type && (i2.maxDates && (d2 = d2.slice(0, i2.maxDates)), i2.sortDates && d2.sort((t3, e3) => t3.compare(e3)));
-      const l2 = { selectedDate: r2, rangeStart: a2, rangeEnd: o2, selectedDates: d2, hoveredDate: null }, h = r2 || a2 || d2[0];
-      h && Object.assign(l2, { focusedDate: h, ...V(h) }), this.m = U(i2, l2), this.P = "", this.U(), this.J(), this.nt(), e2 && this.value !== n2 && this._t("intl-change", this.ct());
+      const l2 = { selectedDate: r2, rangeStart: a2, rangeEnd: o2, selectedDates: d2, time: s2.time || null, hoveredDate: null }, h2 = r2 || a2 || d2[0];
+      h2 && Object.assign(l2, { focusedDate: h2, ...X(h2) }), this.v = tt(i2, l2), this.U = "", this.$ = null, this.tt(), this.nt(), this.ft(), e2 && this.value !== n2 && this.Yt("intl-change", this.gt());
     }
-    J() {
-      if (!this.p || !this.m) return;
+    nt() {
+      if (!this.S || !this.v) return;
       const t2 = this.value;
-      this.p.setFormValue(t2 || null);
-      const e2 = this.$ || (this.k || this.hasAttribute("for") ? void 0 : this.Mt), i2 = this.m, { labels: n2, min: s2, max: r$12, type: a2 } = i2, o2 = (t3, i3) => this.p.setValidity({ [t3]: true }, i3, e2);
-      if (this.P) return o2("badInput", this.P);
+      this.S.setFormValue(t2 || null);
+      const e2 = this.O || (this.C || this.hasAttribute("for") ? void 0 : this.It), i2 = this.v, { labels: n2, min: s$12, max: r2, type: a2 } = i2, o2 = (t3, i3) => this.S.setValidity({ [t3]: true }, i3, e2);
+      if (this.U) return o2("badInput", this.U);
       if (this.hasAttribute("required")) {
         if (!t2) return o2("valueMissing", n2.pleaseSelectDate);
         if ("range" === a2 && !i2.rangeEnd) return o2("valueMissing", n2.rangeIncomplete);
       }
-      const d2 = this.St();
-      if (s2 && d2.some((t3) => t3.compare(s2) < 0)) return o2("rangeUnderflow", r(n2.dateTooEarly, { date: this.ht(s2) }));
-      if (r$12 && d2.some((t3) => t3.compare(r$12) > 0)) return o2("rangeOverflow", r(n2.dateTooLate, { date: this.ht(r$12) }));
-      const l2 = "range" === a2 && i2.rangeEnd ? J(i2, i2.rangeStart, i2.rangeEnd) : ("date" === a2 || "multiple" === a2 || "range" === a2) && d2.some((t3) => tt(i2, t3)) && "unavailable";
-      if (l2) return o2("short" === l2 ? "tooShort" : "long" === l2 ? "tooLong" : "customError", this.Et(l2));
-      this.p.setValidity({});
+      const d2 = this.Lt(), l2 = i2.timeMode && i2.selectedDate ? wt(i2.time) : null, [h2, c2] = _t(i2, i2.selectedDate);
+      if (s$12 && (d2.some((t3) => t3.compare(s$12) < 0) || null != l2 && l2 < h2)) return o2("rangeUnderflow", s(n2.dateTooEarly, { date: this.At(s$12, _t(i2, s$12)[0]) }));
+      if (r2 && (d2.some((t3) => t3.compare(r2) > 0) || null != l2 && l2 > c2)) return o2("rangeOverflow", s(n2.dateTooLate, { date: this.At(r2, _t(i2, r2)[1], 86399) }));
+      const u2 = "range" === a2 && i2.rangeEnd ? nt(i2, i2.rangeStart, i2.rangeEnd) : ("date" === a2 || "multiple" === a2 || "range" === a2) && d2.some((t3) => ot(i2, t3)) && "unavailable";
+      if (u2) return o2("short" === u2 ? "tooShort" : "long" === u2 ? "tooLong" : "customError", this.Wt(u2));
+      this.S.setValidity({});
     }
-    Et(t2) {
-      const { labels: e2, minNights: i2, maxNights: n2, type: s2 } = this.m;
-      return "short" === t2 || "long" === t2 ? r("short" === t2 ? e2.rangeTooShort : e2.rangeTooLong, { nights: this.Ct("short" === t2 ? i2 : n2) }) : "range" === s2 ? e2.rangeUnavailable : e2.dateUnavailable;
+    Wt(t2) {
+      const { labels: e2, minNights: i2, maxNights: n2, type: s$12 } = this.v;
+      return "short" === t2 || "long" === t2 ? s("short" === t2 ? e2.rangeTooShort : e2.rangeTooLong, { nights: this.zt("short" === t2 ? i2 : n2) }) : "range" === s$12 ? e2.rangeUnavailable : e2.dateUnavailable;
     }
-    Ot(t2) {
-      const e2 = this.m;
-      if (Q(e2)) {
-        const i2 = J(e2, e2.rangeStart, t2);
-        return i2 && !$ad063034c8620db8$export$ea39ec197993aef0(t2, e2.rangeStart) ? this.Et(i2) : "";
+    Ft(t2) {
+      const e2 = this.v;
+      if (st(e2)) {
+        const i2 = nt(e2, e2.rangeStart, t2);
+        return i2 && !$ad063034c8620db8$export$ea39ec197993aef0(t2, e2.rangeStart) ? this.Wt(i2) : "";
       }
-      return this.Yt(t2) ? "" : this.m.labels.dateUnavailable;
+      return this.Nt(t2) ? "" : this.v.labels.dateUnavailable;
     }
-    Ct(t2) {
-      return o(this.m.labels.nights, t2, this.h);
+    zt(t2) {
+      return i(this.v.labels.nights, t2, this.p);
     }
-    At() {
-      const { minNights: t2, maxNights: e2, labels: i2 } = this.m;
-      if (!Q(this.m)) return "";
+    Rt() {
+      const { minNights: t2, maxNights: e2, labels: i2 } = this.v;
+      if (!st(this.v)) return "";
       const n2 = [];
-      return t2 && n2.push(r(i2.minNightsHint, { nights: this.Ct(t2) })), null != e2 && n2.push(r(i2.maxNightsHint, { nights: this.Ct(e2) })), n2.join(" · ");
-    }
-    St() {
-      const t2 = this.m;
-      return "multiple" === t2.type ? t2.selectedDates || [] : "range" === t2.type || "week" === t2.type ? [t2.rangeStart, t2.rangeEnd].filter(Boolean) : t2.selectedDate ? [t2.selectedDate] : [];
+      return t2 && n2.push(s(i2.minNightsHint, { nights: this.zt(t2) })), null != e2 && n2.push(s(i2.maxNightsHint, { nights: this.zt(e2) })), n2.join(" · ");
     }
     Lt() {
-      if (this.Tt) return;
+      const t2 = this.v;
+      return "multiple" === t2.type ? t2.selectedDates || [] : "range" === t2.type || "week" === t2.type ? [t2.rangeStart, t2.rangeEnd].filter(Boolean) : t2.selectedDate ? [t2.selectedDate] : [];
+    }
+    Pt() {
+      if (this.Bt) return;
       const t2 = document.createElement("template");
       t2.innerHTML = '\n      <div class="idp-input-wrapper" part="input-wrapper">\n        <slot name="input"><input class="idp-input" part="input" type="text"\n          role="combobox" aria-haspopup="dialog" aria-expanded="false" aria-controls="idp-calendar"\n          autocomplete="off" /></slot>\n        <button class="idp-clear-btn" data-action="clear" type="button" hidden><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3L11 11M11 3L3 11"/></svg></button>\n        <svg aria-hidden="true" focusable="false" class="idp-calendar-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">\n  <rect x="2" y="3" width="16" height="15" rx="2"/>\n  <path d="M2 7h16M6 1v4M14 1v4"/>\n</svg>\n      </div>\n      <div class="idp-hint" part="hint" id="idp-hint" hidden></div>\n      <div class="idp-error" part="error" id="idp-error" hidden></div>\n      <div class="idp-calendar" part="calendar" id="idp-calendar" role="dialog" hidden></div>\n      <div class="idp-sr-only" id="idp-live" aria-live="polite" aria-atomic="true"></div>\n    ', this.shadowRoot.appendChild(t2.content);
       const e2 = (t3) => this.shadowRoot.querySelector(t3);
-      this.It = e2(".idp-input-wrapper"), this.Mt = e2(".idp-input"), this.Wt = e2(".idp-clear-btn"), this.zt = e2("#idp-hint"), this.Ft = e2("#idp-error"), this.Tt = e2("#idp-calendar"), this.Nt = e2("#idp-live");
+      this.jt = e2(".idp-input-wrapper"), this.It = e2(".idp-input"), this.Vt = e2(".idp-clear-btn"), this.Ht = e2("#idp-hint"), this.qt = e2("#idp-error"), this.Bt = e2("#idp-calendar"), this.Ut = e2("#idp-live");
     }
-    U() {
-      this.m && (this.Rt(), this.Lt(), this.Bt(), this.Pt());
+    tt() {
+      this.v && (this.Gt(), this.Pt(), this.Kt(), this.Jt());
     }
-    Bt() {
-      const t2 = this.m, e2 = this.Mt, i2 = this.hasAttribute("for"), n2 = this.hasAttribute("allow-input"), s2 = this.rt(), r2 = this.hasAttribute("readonly"), a2 = this.displayValue;
-      this.It.hidden = i2, this.P || e2.value === a2 || (e2.value = a2), e2.placeholder = this.getAttribute("placeholder") || "", e2.readOnly = !n2 || r2, e2.disabled = s2, e2.setAttribute("aria-expanded", String(!!t2.isOpen && !t2.inline)), this.jt(e2, "aria-required", this.hasAttribute("required") ? "true" : null), this.jt(e2, "aria-invalid", this.P ? "true" : null), this.jt(e2, "inputmode", n2 ? "numeric" : null), this.Wt.hidden = !a2 || s2 || r2, this.Wt.setAttribute("aria-label", t2.labels.clearDate);
-      const o2 = n2 && !i2;
-      this.zt.hidden = !o2, o2 && (this.zt.textContent = this.Vt()), this.Ft.hidden = !this.P, this.Ft.textContent = this.P;
-      const d2 = [o2 && "idp-hint", this.P && "idp-error"].filter(Boolean).join(" ");
-      this.jt(e2, "aria-describedby", d2 || null);
+    Kt(t2 = false) {
+      const e2 = this.v, i2 = this.It, n2 = this.hasAttribute("for"), s2 = this.hasAttribute("allow-input"), r2 = this.St(), a2 = this.hasAttribute("readonly"), o2 = this.displayValue;
+      this.jt.hidden = n2, t2 || this.U || i2.value === o2 || (i2.value = o2), i2.placeholder = this.getAttribute("placeholder") || "", i2.readOnly = !s2 || a2, i2.disabled = r2, i2.setAttribute("aria-expanded", String(!!e2.isOpen && !e2.inline)), this.Xt(i2, "aria-required", this.hasAttribute("required") ? "true" : null), this.Xt(i2, "aria-invalid", this.U ? "true" : null), this.Xt(i2, "inputmode", s2 && !e2.timeMode ? "numeric" : null), this.Vt.hidden = !o2 || r2 || a2, this.Vt.setAttribute("aria-label", e2.labels.clearDate);
+      const d2 = s2 && !n2;
+      this.Ht.hidden = !d2, d2 && (this.Ht.textContent = this.Qt()), this.qt.hidden = !this.U, this.qt.textContent = this.U;
+      const l2 = [d2 && "idp-hint", this.U && "idp-error"].filter(Boolean).join(" ");
+      this.Xt(i2, "aria-describedby", l2 || null);
     }
-    Rt() {
-      const t2 = this.m;
-      return this.m = (function(t3) {
-        const e2 = T(t3.calendar);
-        return t3.today && !e2.compare(t3.today) ? t3 : j(t3, e2);
-      })(t2), this.m !== t2 && (this.J(), true);
+    Gt() {
+      const t2 = this.v;
+      return this.v = (function(t3) {
+        const e2 = W(t3.calendar);
+        return t3.today && !e2.compare(t3.today) ? t3 : J(t3, e2);
+      })(t2), this.v !== t2 && (this.nt(), true);
     }
-    jt(t2, e2, i2) {
+    Xt(t2, e2, i2) {
       null == i2 ? t2.removeAttribute(e2) : t2.getAttribute(e2) !== i2 && t2.setAttribute(e2, i2);
     }
-    Z() {
-      const t2 = this.Mt;
+    rt() {
+      const t2 = this.It;
       if (!t2) return;
       let e2 = this.getAttribute("aria-label") || "";
       if (!e2) try {
-        const t3 = this.p?.labels;
+        const t3 = this.S?.labels;
         t3 && (e2 = Array.from(t3, (t4) => t4.textContent.trim()).filter(Boolean).join(" "));
       } catch {
       }
-      this.jt(t2, "aria-label", e2 || null);
+      this.Xt(t2, "aria-label", e2 || null);
     }
-    Vt() {
-      const { labels: t2 } = this.m, { format: e2, example: i2 } = this.Ht();
-      return r(t2.formatHint, { format: e2, example: i2 });
+    Qt() {
+      const { labels: t2 } = this.v, { format: e2, example: i2 } = this.Zt();
+      return s(t2.formatHint, { format: e2, example: i2 });
     }
-    Ht() {
-      const t2 = this.m, e2 = t2.today.set({ day: Math.min(25, t2.calendar.getDaysInMonth(t2.today)) }), i2 = { year: "YYYY", month: "MM", day: "DD" };
+    Zt() {
+      const t2 = this.v, e2 = t2.today.set({ day: Math.min(25, t2.calendar.getDaysInMonth(t2.today)) }), i2 = { year: "YYYY", month: "MM", day: "DD" };
       let n2 = "";
       const s2 = this.getAttribute("date-format");
       try {
-        const r2 = this.h.short.formatToParts(Y(e2)), a2 = r2.filter((t3) => t3.type in i2), o2 = r2.find((t3) => "literal" === t3.type)?.value.trim() || "/", d2 = s2 && "auto" !== s2 ? s2 : Mt(t2.locale, t2.calendarId);
+        const r2 = this.p.short.formatToParts(I(e2)), a2 = r2.filter((t3) => t3.type in i2), o2 = r2.find((t3) => "literal" === t3.type)?.value.trim() || "/", d2 = s2 && "auto" !== s2 ? s2 : Vt(t2.locale, t2.calendarId);
         n2 = 3 === a2.length ? d2.split("").map((t3) => i2[{ Y: "year", M: "month", D: "day" }[t3]]).join(o2) : "YYYY/MM/DD";
       } catch {
         n2 = "YYYY/MM/DD";
       }
-      return { format: n2, example: R(e2, this.h) };
-    }
-    Pt() {
-      const t2 = this.m, e2 = this.Tt, i2 = t2.inline, n2 = this.qt();
-      this.Ut(), e2.classList.toggle("idp-has-presets", "" !== n2), e2.setAttribute("role", i2 ? "group" : "dialog"), this.jt(e2, "aria-modal", i2 ? null : "true"), e2.setAttribute("aria-label", t2.labels.datePicker), i2 || t2.isOpen ? e2.hidden = false : this.Gt || (e2.hidden = true), e2.innerHTML = `${n2}<div class="idp-calendar-main">${this.Kt()}</div>`;
-    }
-    Ut() {
-      if ("undefined" == typeof HTMLElement || !Object.prototype.hasOwnProperty.call(HTMLElement.prototype, "popover")) return;
-      const t2 = this.Tt, e2 = !this.m.inline;
-      e2 && "manual" !== t2.getAttribute("popover") ? t2.setAttribute("popover", "manual") : !e2 && t2.hasAttribute("popover") && t2.removeAttribute("popover");
+      if (t2.timeMode) {
+        const { periodFirst: i3, pm: s3 } = this.p.timeLayout, r2 = `${12 === t2.hourCycle ? "hh" : "HH"}:mm${"second" === t2.timeMode ? ":ss" : ""}`;
+        return { format: `${n2} ${12 !== t2.hourCycle ? r2 : i3 ? `${s3} ${r2}` : `${r2} ${s3}`}`, example: U(e2, { hour: 14, minute: 30, second: 0 }, this.p) };
+      }
+      return { format: n2, example: q(e2, this.p) };
     }
     Jt() {
-      const t2 = this.Tt;
+      const t2 = this.v, e2 = this.Bt, i2 = t2.inline, n2 = this.te();
+      this.ee(), e2.classList.toggle("idp-has-presets", "" !== n2), e2.setAttribute("role", i2 ? "group" : "dialog"), this.Xt(e2, "aria-modal", i2 ? null : "true"), e2.setAttribute("aria-label", t2.labels.datePicker), i2 || t2.isOpen ? e2.hidden = false : this.ie || (e2.hidden = true), e2.innerHTML = `${n2}<div class="idp-calendar-main">${this.ne()}</div>`;
+    }
+    ee() {
+      if ("undefined" == typeof HTMLElement || !Object.prototype.hasOwnProperty.call(HTMLElement.prototype, "popover")) return;
+      const t2 = this.Bt, e2 = !this.v.inline;
+      e2 && "manual" !== t2.getAttribute("popover") ? t2.setAttribute("popover", "manual") : !e2 && t2.hasAttribute("popover") && t2.removeAttribute("popover");
+    }
+    se() {
+      const t2 = this.Bt;
       if (t2.hidden = false, t2.hasAttribute("popover")) try {
         t2.matches(":popover-open") || t2.showPopover();
       } catch {
       }
     }
-    it() {
-      const t2 = this.Tt;
+    lt() {
+      const t2 = this.Bt;
       if (t2) {
         if (t2.hasAttribute("popover")) try {
           t2.matches(":popover-open") && t2.hidePopover();
@@ -2043,20 +2133,20 @@
         t2.hidden = true;
       }
     }
-    wt() {
+    _t() {
       const t2 = this.getAttribute("caption-layout");
-      return At.has(t2) ? t2 : "button";
+      return ee.has(t2) ? t2 : "button";
     }
-    Kt() {
-      const t2 = this.Qt(), e2 = this.wt(), i2 = this.Xt();
-      if ("years" === this.v || "months" === this.v || t2 <= 1) {
+    ne() {
+      const t2 = this.re(), e2 = this._t(), i2 = this.ae();
+      if ("years" === this.T || "months" === this.T || t2 <= 1) {
         let t3 = (function(t4, e3, i3 = "button", n3 = "idp-title-0") {
-          const { viewMonth: s2, labels: r3 } = t4, a2 = t4.u;
+          const { viewMonth: s2, labels: r3 } = t4, a2 = t4.m;
           if ("years" === e3) return (function(t5, e4, i4) {
-            const { labels: n4 } = t5, s3 = 20 * Math.floor(mt(t5, H(t5)) / 20), r4 = t5.h.number;
+            const { labels: n4 } = t5, s3 = 20 * Math.floor(It(t5, Q(t5)) / 20), r4 = t5.p.number, a3 = !!t5.min && It(t5, t5.min) >= s3, o3 = !!t5.max && It(t5, t5.max) <= s3 + 19;
             return `
-    <div class="idp-header" part="header" role="group" aria-label="${z(n4.yearSelection)}">
-      <button class="idp-nav-btn" part="nav-prev" data-action="prev-decade" aria-label="${z(n4.previousDecade)}" type="button">
+    <div class="idp-header" part="header" role="group" aria-label="${N(n4.yearSelection)}">
+      <button class="idp-nav-btn" part="nav-prev" data-action="prev-decade" aria-label="${N(n4.previousDecade)}" type="button"${a3 ? ' aria-disabled="true"' : ""}>
         ${e4}
       </button>
       <div class="idp-header-title" part="header-title">
@@ -2064,402 +2154,516 @@
           ${r4.format(s3)} – ${r4.format(s3 + 19)}
         </button>
       </div>
-      <button class="idp-nav-btn" part="nav-next" data-action="next-decade" aria-label="${z(n4.nextDecade)}" type="button">
+      <button class="idp-nav-btn" part="nav-next" data-action="next-decade" aria-label="${N(n4.nextDecade)}" type="button"${o3 ? ' aria-disabled="true"' : ""}>
         ${i4}
       </button>
     </div>
   `;
-          })(t4, a2 ? C : E, a2 ? E : C);
+          })(t4, a2 ? O : C, a2 ? C : O);
           if ("months" === e3) return (function(t5) {
             const { labels: e4 } = t5;
             return `
-    <div class="idp-header" part="header" role="group" aria-label="${z(e4.monthSelection)}">
+    <div class="idp-header" part="header" role="group" aria-label="${N(e4.monthSelection)}">
       <div class="idp-header-title" part="header-title">
-        <button class="idp-header-btn" data-action="show-years" type="button" aria-label="${z(e4.selectYear)}">
-          ${gt(t5, H(t5))} ${O}
+        <button class="idp-header-btn" data-action="show-years" type="button" aria-label="${N(e4.selectYear)}">
+          ${At(t5, Q(t5))} ${Y}
         </button>
       </div>
     </div>
   `;
           })(t4);
           if ("button" !== i3) {
-            const e4 = ft(t4, t4.h), a3 = rt(t4);
-            let o3 = `<span class="idp-sr-only" id="${n3}">${B(H(t4), t4.h)}</span>`;
-            if ("dropdown" === i3) o3 += xt(t4, e4) + kt(t4);
-            else if ("dropdown-months" === i3) o3 += xt(t4, e4) + `<button class="idp-header-btn" data-action="show-years" type="button" aria-label="${z(r3.selectYear)}">${gt(t4, H(t4))} ${O}</button>`;
+            const e4 = Ot(t4, t4.p), a3 = ut(t4);
+            let o3 = `<span class="idp-sr-only" id="${n3}">${G(Q(t4), t4.p)}</span>`;
+            if ("dropdown" === i3) o3 += Ft(t4, e4) + Nt(t4);
+            else if ("dropdown-months" === i3) o3 += Ft(t4, e4) + `<button class="idp-header-btn" data-action="show-years" type="button" aria-label="${N(r3.selectYear)}">${At(t4, Q(t4))} ${Y}</button>`;
             else if ("dropdown-years" === i3) {
               const i4 = e4.find((t5) => t5.value === s2)?.label || "";
-              o3 += `<button class="idp-header-btn" data-action="show-months" type="button" aria-label="${z(r3.selectMonth)}">${z(i4)}</button>` + kt(t4);
+              o3 += `<button class="idp-header-btn" data-action="show-months" type="button" aria-label="${N(r3.selectMonth)}">${N(i4)}</button>` + Nt(t4);
             }
             return `
-      <div class="idp-header" part="header" role="group" aria-label="${z(r3.calendarNavigation)}">
-        ${$t("prev", t4, a3.prev)}
+      <div class="idp-header" part="header" role="group" aria-label="${N(r3.calendarNavigation)}">
+        ${Rt("prev", t4, a3.prev)}
         <div class="idp-header-title idp-header-dropdowns" part="header-title">
           ${o3}
         </div>
-        ${$t("next", t4, a3.next)}
+        ${Rt("next", t4, a3.next)}
       </div>
     `;
           }
-          const o2 = B(H(t4), t4.h), d2 = rt(t4);
+          const o2 = G(Q(t4), t4.p), d2 = ut(t4);
           return `
-    <div class="idp-header" part="header" role="group" aria-label="${z(r3.calendarNavigation)}">
-      ${$t("prev", t4, d2.prev)}
+    <div class="idp-header" part="header" role="group" aria-label="${N(r3.calendarNavigation)}">
+      ${Rt("prev", t4, d2.prev)}
       <div class="idp-header-title" part="header-title">
-        <button class="idp-header-btn" data-action="show-months" type="button" aria-label="${z(`${o2}, ${r3.selectMonth}`)}">
-          <span id="${n3}">${o2}</span> ${O}
+        <button class="idp-header-btn" data-action="show-months" type="button" aria-label="${N(`${o2}, ${r3.selectMonth}`)}">
+          <span id="${n3}">${o2}</span> ${Y}
         </button>
       </div>
-      ${$t("next", t4, d2.next)}
+      ${Rt("next", t4, d2.next)}
     </div>
   `;
-        })(this.m, this.v, e2);
-        return "years" === this.v ? t3 += (function(t4) {
-          const e3 = mt(t4, H(t4)), i3 = 20 * Math.floor(e3 / 20);
-          let n3 = `<div class="idp-year-grid" role="group" aria-label="${z(t4.labels.yearSelection)}">`;
-          for (const { year: s2, date: r3, disabled: a2 } of wt(t4, i3, i3 + 19)) {
+        })(this.v, this.T, e2);
+        return "years" === this.T ? t3 += (function(t4) {
+          const e3 = It(t4, Q(t4)), i3 = 20 * Math.floor(e3 / 20);
+          let n3 = `<div class="idp-year-grid" role="group" aria-label="${N(t4.labels.yearSelection)}">`;
+          for (const { year: s2, date: r3, disabled: a2 } of zt(t4, i3, i3 + 19)) {
             const i4 = s2 === e3;
-            n3 += `<button class="idp-year-cell${i4 ? " selected" : ""}" part="year-cell" data-action="select-year" data-year="${s2}" data-iso="${at(r3)}" type="button"
+            n3 += `<button class="idp-year-cell${i4 ? " selected" : ""}" part="year-cell" data-action="select-year" data-year="${s2}" data-iso="${ft(r3)}" type="button"
       ${i4 ? 'aria-current="true"' : ""}
-      ${a2 ? 'aria-disabled="true" disabled' : ""}>${z(vt(t4, r3))}</button>`;
+      ${a2 ? 'aria-disabled="true" disabled' : ""}>${N(Wt(t4, r3))}</button>`;
           }
           return n3 + "</div>";
-        })(this.m) : "months" === this.v ? t3 += (function(t4) {
+        })(this.v) : "months" === this.T ? t3 += (function(t4) {
           const { min: e3, max: i3 } = t4;
-          let n3 = `<div class="idp-month-grid" role="group" aria-label="${z(t4.labels.monthSelection)}">`;
-          for (const r3 of ft(t4, t4.h)) {
+          let n3 = `<div class="idp-month-grid" role="group" aria-label="${N(t4.labels.monthSelection)}">`;
+          for (const r3 of Ot(t4, t4.p)) {
             const a2 = r3.value === t4.viewMonth, o2 = e3 && r3.date.compare($ad063034c8620db8$export$a5a3b454ada2268e(e3)) < 0 || i3 && r3.date.compare(i3) > 0;
             n3 += `<button class="idp-month-cell${a2 ? " selected" : ""}" part="month-cell" data-action="select-month" data-month="${r3.value}" data-iso="${r3.iso}" type="button"
       ${a2 ? 'aria-current="true"' : ""}
-      ${o2 ? 'aria-disabled="true" disabled' : ""}>${z(r3.label)}</button>`;
+      ${o2 ? 'aria-disabled="true" disabled' : ""}>${N(r3.label)}</button>`;
           }
           return n3 + "</div>";
-        })(this.m) : t3 += this.Zt(this.m, "idp-title-0"), t3 + i2;
+        })(this.v) : t3 += this.oe(this.v, "idp-title-0"), t3 + i2;
       }
-      const n2 = rt(this.m, t2);
+      const n2 = ut(this.v, t2);
       let r2 = '<div class="idp-months-container">';
       for (let e3 = 0; e3 < t2; e3++) {
-        const i3 = this.te(e3), s2 = B(H(i3), this.h), a2 = '<span class="idp-nav-btn" style="visibility:hidden"></span>';
+        const i3 = this.de(e3), s2 = G(Q(i3), this.p), a2 = '<span class="idp-nav-btn" style="visibility:hidden"></span>';
         r2 += `<div class="idp-month-panel">
         <div class="idp-header" part="header" role="group">
-          ${0 === e3 ? $t("prev", this.m, n2.prev) : a2}
+          ${0 === e3 ? Rt("prev", this.v, n2.prev) : a2}
           <div class="idp-header-title" part="header-title">
             <span class="idp-header-btn" id="idp-title-${e3}">${s2}</span>
           </div>
-          ${e3 === t2 - 1 ? $t("next", this.m, n2.next) : a2}
+          ${e3 === t2 - 1 ? Rt("next", this.v, n2.next) : a2}
         </div>
-        ${this.Zt(i3, `idp-title-${e3}`)}
+        ${this.oe(i3, `idp-title-${e3}`)}
       </div>`;
       }
       return r2 + "</div>" + i2;
     }
-    Xt() {
-      const { labels: t2, selectedDate: e2 } = this.m, i2 = this.At();
-      let n2 = `${i2 ? `<div class="idp-range-hint" part="range-hint">${z(i2)}</div>` : ""}
+    ae() {
+      const { labels: t2, selectedDate: e2, timeMode: i2, inline: n2, type: s2, today: r2 } = this.v, a2 = this.Rt(), o2 = this.ct(), d2 = "month" === s2 || "year" === s2 ? Ct(r2, s2).start : r2, l2 = o2 || !this.Nt(d2), h2 = i2 && !n2 ? `<button class="idp-footer-btn idp-done-btn" part="done-button" data-action="done" type="button">${N(t2.done)}</button>` : "";
+      let c2 = `${a2 ? `<div class="idp-range-hint" part="range-hint">${N(a2)}</div>` : ""}${i2 ? this.le() : ""}
       <div class="idp-footer" part="footer">
-        <button class="idp-footer-btn" part="today-btn" data-action="today" type="button">${z(t2.today)}</button>
-        <button class="idp-footer-btn" part="clear-btn" data-action="clear" type="button">${z(t2.clear)}</button>
+        <button class="idp-footer-btn" part="today-btn" data-action="today" type="button"${l2 ? ' aria-disabled="true"' : ""}>${N(i2 ? t2.now : t2.today)}</button>
+        <button class="idp-footer-btn" part="clear-btn" data-action="clear" type="button"${o2 ? ' aria-disabled="true"' : ""}>${N(t2.clear)}</button>${h2}
       </div>
     `;
-      var s2, r2;
-      return this.hasAttribute("show-alternate") && e2 && (n2 += `<div class="idp-alternate" part="alternate">${s2 = e2, r2 = this.h, s2 ? r2.gregorian.format(Y(s2)) : ""}</div>`), n2;
+      var u2, p2;
+      return this.hasAttribute("show-alternate") && e2 && (c2 += `<div class="idp-alternate" part="alternate">${u2 = e2, p2 = this.p, u2 ? p2.gregorian.format(I(u2)) : ""}</div>`), c2;
     }
-    qt() {
-      if ("range" !== this.m.type) return "";
-      const t2 = this.gt || this.ot;
+    le() {
+      const { labels: t2, hourCycle: e2, timeMode: i2 } = this.v, { periodFirst: n2, sep: s2 } = this.p.timeLayout, r2 = this.ct() ? " disabled" : "", a2 = (t3, e3) => `<select class="idp-dropdown idp-time-select" part="time-select" data-action="time-${t3}" aria-label="${N(e3)}"${r2}>${this.he(t3)}</select>`, o2 = `<span class="idp-time-sep" aria-hidden="true">${N(s2)}</span>`, d2 = 12 === e2 ? a2("period", t2.dayPeriod) : "";
+      return `<div class="idp-time" part="time" role="group" aria-label="${N(t2.time)}">${n2 ? d2 : ""}<span class="idp-time-fields" dir="ltr">${a2("hour", t2.hour)}${o2}${a2("minute", t2.minute)}${"second" === i2 ? o2 + a2("second", t2.second) : ""}</span>${n2 ? "" : d2}</div>`;
+    }
+    he(t2) {
+      const e2 = this.v, i2 = e2.time || e2.defaultTime, [n2, s2] = e2.selectedDate ? _t(e2, e2.selectedDate) : [0, 86399], r2 = (t3) => this.p.pad2.format(t3), a2 = (t3, e3, i3, r3, a3) => `<option value="${t3}"${a3 ? " selected" : ""}${r3 < n2 || i3 > s2 ? " disabled" : ""}>${N(e3)}</option>`, o2 = 3600 * i2.hour, d2 = o2 + 60 * i2.minute;
+      let l2 = "";
+      if ("period" === t2) {
+        const { am: t3, pm: e3 } = this.p.timeLayout;
+        return a2("am", t3, 0, 43199, i2.hour < 12) + a2("pm", e3, 43200, 86399, i2.hour >= 12);
+      }
+      if ("hour" === t2) {
+        const t3 = 12 === e2.hourCycle, n3 = t3 && i2.hour >= 12 ? 12 : 0;
+        for (let e3 = n3; e3 < n3 + (t3 ? 12 : 24); e3++) l2 += a2(e3, r2(t3 ? e3 % 12 || 12 : e3), 3600 * e3, 3600 * e3 + 3599, e3 === i2.hour);
+      } else if ("minute" === t2) for (let t3 = 0; t3 < 60; t3++) t3 % e2.minuteStep && t3 !== i2.minute || (l2 += a2(t3, r2(t3), o2 + 60 * t3, o2 + 60 * t3 + 59, t3 === i2.minute));
+      else for (let t3 = 0; t3 < 60; t3++) l2 += a2(t3, r2(t3), d2 + t3, d2 + t3, t3 === i2.second);
+      return l2;
+    }
+    ce(t2, e2) {
+      if (this.ct()) return;
+      const i2 = this.v, n2 = this.value, s2 = { ...i2.time || i2.defaultTime };
+      "period" === t2 ? s2.hour = s2.hour % 12 + ("pm" === e2 ? 12 : 0) : s2[t2] = +e2, this.v = tt(i2, { time: i2.selectedDate ? Mt(i2, i2.selectedDate, s2) : s2 });
+      for (const t3 of this.Bt.querySelectorAll(".idp-time-select")) t3.innerHTML = this.he(t3.dataset.action.slice(5));
+      i2.selectedDate && (this.U = "", this.Kt(), this.nt(), this.ft(), this.ue(n2));
+    }
+    te() {
+      if ("range" !== this.v.type) return "";
+      const t2 = this.$t || this.ut;
       if (!t2 || 0 === t2.length) return "";
-      const e2 = at(this.m.rangeStart), i2 = at(this.m.rangeEnd);
-      let n2 = `<div class="idp-presets" part="presets" role="group" aria-label="${z(this.m.labels.rangePresets)}">`;
+      const e2 = ft(this.v.rangeStart), i2 = ft(this.v.rangeEnd);
+      let n2 = `<div class="idp-presets" part="presets" role="group" aria-label="${N(this.v.labels.rangePresets)}">`;
       for (const s2 of t2) {
         if (!s2.label || !s2.value) continue;
-        const t3 = this.ee(s2.value), r2 = !!t3 && at(t3.start) === e2 && at(t3.end) === i2;
+        const t3 = this.pe(s2.value), r2 = !!t3 && ft(t3.start) === e2 && ft(t3.end) === i2;
         n2 += `<button class="idp-preset-btn${r2 ? " active" : ""}"
         data-action="apply-preset"
-        data-preset-value="${z(s2.value)}"
+        data-preset-value="${N(s2.value)}"
         aria-pressed="${r2}"${t3 ? "" : ' aria-disabled="true"'}
-        type="button">${z(s2.label)}</button>`;
+        type="button">${N(s2.label)}</button>`;
       }
       return n2 += "</div>", n2;
     }
-    ee(t2) {
+    pe(t2) {
       try {
-        const [e2, i2] = t2.split("/"), n2 = this.m, s2 = W(e2, n2.calendar, n2.min, n2.max), r2 = W(i2, n2.calendar, n2.min, n2.max);
+        const [e2, i2] = t2.split("/"), n2 = this.v, s2 = F(e2, n2.calendar, n2.min, n2.max), r2 = F(i2, n2.calendar, n2.min, n2.max);
         if (!s2 || !r2) return null;
         const [a2, o2] = s2.compare(r2) <= 0 ? [s2, r2] : [r2, s2];
-        return J(n2, a2, o2) ? null : { start: a2, end: o2 };
+        return nt(n2, a2, o2) ? null : { start: a2, end: o2 };
       } catch {
         return null;
       }
     }
-    ie(t2) {
-      const e2 = this.ee(t2);
+    fe(t2) {
+      if (this.ct()) return;
+      const e2 = this.pe(t2);
       if (!e2) return;
-      const { start: i2, end: n2 } = e2;
-      this.m = U(this.m, { rangeStart: i2, rangeEnd: n2, hoveredDate: null, focusedDate: i2, ...V(i2) }), this.U(), this.J(), this.nt(), this.ne();
-      const s2 = this.ct();
-      this._t("intl-select", s2), this._t("intl-change", s2);
+      const { start: i2, end: n2 } = e2, s2 = this.value;
+      this.v = tt(this.v, { rangeStart: i2, rangeEnd: n2, hoveredDate: null, focusedDate: i2, ...X(i2) }), this.$ = null, this.tt(), this.nt(), this.ft(), this.me(), this.ue(s2);
     }
-    Qt() {
+    re() {
       const t2 = this.getAttribute("months");
       if (!t2) return 1;
       const e2 = parseInt(t2);
       return isNaN(e2) ? 1 : Math.max(1, Math.min(3, e2));
     }
-    te(t2) {
-      return 0 === t2 ? this.m : U(this.m, V(H(this.m, t2)));
+    de(t2) {
+      return 0 === t2 ? this.v : tt(this.v, X(Q(this.v, t2)));
     }
-    Zt(t2, e2) {
-      const { labels: i2, type: n2 } = this.m, s2 = this.h, r2 = (function(t3) {
-        const { locale: e3, firstDayOfWeek: i3, selectedDate: n3, selectedDates: s3, focusedDate: r3 } = t3, a3 = H(t3), d3 = $ad063034c8620db8$export$42c81a444fbfb5d4(a3, e3, i3), u3 = t3.fixedWeeks ? 6 : $ad063034c8620db8$export$ccc1b2479e7dd654(a3, e3, i3), p3 = et(t3), f3 = (function(t4, e4, i4) {
-          const { rangeStart: n4, minNights: s4, maxNights: r4, excludeDisabled: a4 } = t4;
-          if (!s4 && null == r4 && !a4 || !Q(t4)) return null;
+    oe(e2, i2) {
+      const { labels: n2, type: s2 } = this.v, r2 = this.p, a2 = (function(e3) {
+        const { locale: i3, firstDayOfWeek: n3, selectedDate: s3, selectedDates: r3, focusedDate: a3 } = e3, d3 = Q(e3), p3 = $ad063034c8620db8$export$42c81a444fbfb5d4(d3, i3, n3), f3 = e3.fixedWeeks ? 6 : $ad063034c8620db8$export$ccc1b2479e7dd654(d3, i3, n3), m2 = dt(e3), b2 = (function(t2, e4, i4) {
+          const { rangeStart: n4, minNights: s4, maxNights: r4, excludeDisabled: a4 } = t2;
+          if (!s4 && null == r4 && !a4 || !st(t2)) return null;
           const o2 = { lo: null, hi: null, checkout: null };
           for (const s5 of [1, -1]) {
             const d4 = s5 > 0 ? i4 : e4;
             let l2 = null != r4 ? n4.add({ days: s5 * r4 }) : null;
             if (a4) {
-              for (let e5 = n4.add({ days: s5 }); e5.compare(d4) * s5 <= 0 && !(l2 && e5.compare(l2) * s5 > 0); e5 = e5.add({ days: s5 })) if (tt(t4, e5)) {
-                s5 > 0 && "nights" === a4 && !Z(t4, e5) ? o2.checkout = l2 = e5 : l2 = e5.add({ days: -s5 });
+              for (let e5 = n4.add({ days: s5 }); e5.compare(d4) * s5 <= 0 && !(l2 && e5.compare(l2) * s5 > 0); e5 = e5.add({ days: s5 })) if (ot(t2, e5)) {
+                s5 > 0 && "nights" === a4 && !at(t2, e5) ? o2.checkout = l2 = e5 : l2 = e5.add({ days: -s5 });
                 break;
               }
             }
             o2[s5 > 0 ? "hi" : "lo"] = l2;
           }
           return o2;
-        })(t3, d3, d3.add({ days: 7 * u3 - 1 })), b2 = [];
-        let m2 = d3;
-        for (let e4 = 0; e4 < u3; e4++) {
-          const e5 = [];
+        })(e3, p3, p3.add({ days: 7 * f3 - 1 })), y3 = [];
+        let g2 = p3, v = $d07e34cce18680fd$export$b4a036af3fc0b032(p3, u("gregory"));
+        for (let t2 = 0; t2 < f3; t2++) {
+          const t3 = [];
           for (let i4 = 0; i4 < 7; i4++) {
-            const i5 = n3 ? $ad063034c8620db8$export$ea39ec197993aef0(m2, n3) : !!(s3 && s3.length > 0) && s3.some((t4) => $ad063034c8620db8$export$ea39ec197993aef0(m2, t4)), { isStart: d4, isEnd: l2 } = nt(t3, m2, p3), h = X(t3, m2, f3);
-            e5.push({ date: m2, day: m2.day, isCurrentMonth: $ad063034c8620db8$export$a18c89cbd24170ff(m2, a3), isToday: $ad063034c8620db8$export$ea39ec197993aef0(m2, t3.today), isSelected: i5, isFocused: $ad063034c8620db8$export$ea39ec197993aef0(m2, r3), disabled: tt(t3, m2), inRange: it(t3, m2, p3), isRangeStart: d4, isRangeEnd: l2, isRangeBlocked: h, isCheckoutOnly: !h && !!f3?.checkout && $ad063034c8620db8$export$ea39ec197993aef0(m2, f3.checkout) }), m2 = m2.add({ days: 1 });
+            const i5 = pt(v), n4 = new Date(v.year, v.month - 1, v.day), l2 = n4.getDay(), h2 = s3 ? $ad063034c8620db8$export$ea39ec197993aef0(g2, s3) : !!(r3 && r3.length > 0) && r3.some((t4) => $ad063034c8620db8$export$ea39ec197993aef0(g2, t4)), { isStart: u2, isEnd: p4 } = ht(e3, g2, m2), f4 = rt(e3, g2, b2);
+            t3.push({ date: g2, day: g2.day, iso: i5, dayOfWeek: l2, native: n4, isCurrentMonth: $ad063034c8620db8$export$a18c89cbd24170ff(g2, d3), isToday: $ad063034c8620db8$export$ea39ec197993aef0(g2, e3.today), isSelected: h2, isFocused: $ad063034c8620db8$export$ea39ec197993aef0(g2, a3), disabled: ot(e3, g2, i5, l2), inRange: lt(e3, g2, m2), isRangeStart: u2, isRangeEnd: p4, isRangeBlocked: f4, isCheckoutOnly: !f4 && !!b2?.checkout && $ad063034c8620db8$export$ea39ec197993aef0(g2, b2.checkout) }), g2 = g2.add({ days: 1 }), v = v.add({ days: 1 });
           }
-          b2.push(e5);
+          y3.push(t3);
         }
-        return b2;
-      })(t2), a2 = this.hasAttribute("show-week-numbers"), d2 = this.hasAttribute("hide-outside-days"), u2 = this.yt, { rangeStart: p2, rangeEnd: f2 } = t2, b = "range" === n2 || "week" === n2;
-      let m = `<table class="idp-grid" role="grid" aria-labelledby="${e2}"><thead><tr class="idp-weekdays">`;
-      a2 && (m += `<th scope="col" class="idp-weekday idp-week-number-header" abbr="${z(i2.weekNumber)}">#</th>`), s2.weekdaysNarrow.forEach((t3, e3) => {
-        const i3 = z(s2.weekdaysLong[e3]);
-        m += `<th scope="col" class="idp-weekday" part="weekday" abbr="${i3}"><span aria-hidden="true">${z(t3)}</span><span class="idp-sr-only">${i3}</span></th>`;
-      }), m += '</tr></thead><tbody class="idp-days">';
-      for (const t3 of r2) {
-        m += "<tr>", a2 && (m += `<th scope="row" class="idp-week-number">${this.se(this.re(t3[0].date))}</th>`);
-        for (const e3 of t3) {
-          let t4 = null;
-          if (u2) try {
-            t4 = u2({ date: { year: e3.date.year, month: e3.date.month, day: e3.date.day, dayOfWeek: Y(e3.date).getDay(), iso: at(e3.date) }, isToday: e3.isToday, isSelected: e3.isSelected, isDisabled: e3.disabled, isInRange: e3.inRange, isRangeStart: e3.isRangeStart, isRangeEnd: e3.isRangeEnd, isRangeBlocked: e3.isRangeBlocked, isCheckoutOnly: e3.isCheckoutOnly, isCurrentMonth: e3.isCurrentMonth });
+        return y3;
+      })(e2), d2 = this.hasAttribute("show-week-numbers"), p2 = this.hasAttribute("hide-outside-days"), f2 = this.kt, { rangeStart: m, rangeEnd: b } = e2, y2 = "range" === s2 || "week" === s2;
+      let g = `<table class="idp-grid" role="grid" aria-labelledby="${i2}"><thead><tr class="idp-weekdays">`;
+      d2 && (g += `<th scope="col" class="idp-weekday idp-week-number-header" abbr="${N(n2.weekNumber)}">#</th>`), r2.weekdaysNarrow.forEach((t2, e3) => {
+        const i3 = N(r2.weekdaysLong[e3]);
+        g += `<th scope="col" class="idp-weekday" part="weekday" abbr="${i3}"><span aria-hidden="true">${N(t2)}</span><span class="idp-sr-only">${i3}</span></th>`;
+      }), g += '</tr></thead><tbody class="idp-days">';
+      for (const t2 of a2) {
+        g += "<tr>", d2 && (g += `<th scope="row" class="idp-week-number">${this.be(this.ye(t2[0].date))}</th>`);
+        for (const e3 of t2) {
+          let t3 = null;
+          if (f2) try {
+            t3 = f2({ date: { year: e3.date.year, month: e3.date.month, day: e3.date.day, dayOfWeek: e3.dayOfWeek, iso: e3.iso }, isToday: e3.isToday, isSelected: e3.isSelected, isDisabled: e3.disabled, isInRange: e3.inRange, isRangeStart: e3.isRangeStart, isRangeEnd: e3.isRangeEnd, isRangeBlocked: e3.isRangeBlocked, isCheckoutOnly: e3.isCheckoutOnly, isCurrentMonth: e3.isCurrentMonth });
           } catch {
-            t4 = null;
+            t3 = null;
           }
-          if (t4 = t4 || {}, true === t4.hidden || d2 && !e3.isCurrentMonth) {
-            m += "<td></td>";
+          if (t3 = t3 || {}, true === t3.hidden || p2 && !e3.isCurrentMonth) {
+            g += "<td></td>";
             continue;
           }
-          const s3 = e3.isCheckoutOnly || "multiple" === n2 && e3.isSelected, r3 = e3.disabled && !s3 || e3.isRangeBlocked || true === t4.disabled, a3 = b && p2 && $ad063034c8620db8$export$ea39ec197993aef0(e3.date, p2), l2 = b && f2 && $ad063034c8620db8$export$ea39ec197993aef0(e3.date, f2), h = b && p2 && f2 && e3.date.compare(p2) >= 0 && e3.date.compare(f2) <= 0, c2 = !!(e3.isSelected || a3 || l2 || h), y2 = ["idp-day"];
-          e3.isCurrentMonth || y2.push("outside"), e3.isToday && y2.push("today"), e3.isSelected && y2.push("selected"), r3 && y2.push("disabled"), e3.isRangeBlocked && y2.push("range-blocked"), e3.isCheckoutOnly && y2.push("checkout-only"), e3.inRange && y2.push("in-range"), e3.isRangeStart && y2.push("range-start"), e3.isRangeEnd && y2.push("range-end"), t4.className && y2.push(t4.className);
-          let g = this.ae(e3.date);
-          a3 && (g += `, ${i2.rangeStart}`), l2 && (g += `, ${i2.rangeEnd}`), !c2 || a3 || l2 || (g += `, ${i2.selected}`), m += `<td aria-selected="${c2}"><button class="${z(y2.join(" "))}" part="day"
+          const i3 = e3.isCheckoutOnly || "multiple" === s2 && e3.isSelected, r3 = e3.disabled && !i3 || e3.isRangeBlocked || true === t3.disabled, a3 = y2 && m && $ad063034c8620db8$export$ea39ec197993aef0(e3.date, m), d3 = y2 && b && $ad063034c8620db8$export$ea39ec197993aef0(e3.date, b), l2 = y2 && m && b && e3.date.compare(m) >= 0 && e3.date.compare(b) <= 0, h2 = !!(e3.isSelected || a3 || d3 || l2), c2 = ["idp-day"];
+          e3.isCurrentMonth || c2.push("outside"), e3.isToday && c2.push("today"), e3.isSelected && c2.push("selected"), r3 && c2.push("disabled"), e3.isRangeBlocked && c2.push("range-blocked"), e3.isCheckoutOnly && c2.push("checkout-only"), e3.inRange && c2.push("in-range"), e3.isRangeStart && c2.push("range-start"), e3.isRangeEnd && c2.push("range-end"), t3.className && c2.push(t3.className);
+          let u2 = this.ge(e3.date, e3.native);
+          a3 && (u2 += `, ${n2.rangeStart}`), d3 && (u2 += `, ${n2.rangeEnd}`), !h2 || a3 || d3 || (u2 += `, ${n2.selected}`), g += `<td aria-selected="${h2}"><button class="${N(c2.join(" "))}" part="day"
           tabindex="${e3.isFocused ? "0" : "-1"}"
           ${r3 ? 'aria-disabled="true"' : ""}
           ${e3.isToday ? 'aria-current="date"' : ""}
-          aria-label="${z(g)}"
+          aria-label="${N(u2)}"
           data-action="select-day"
           data-month="${e3.date.month}"
           data-day="${e3.date.day}"
-          data-iso="${at(e3.date)}"
-          type="button"${t4.style ? ` style="${z(t4.style)}"` : ""}${t4.title ? ` title="${z(t4.title)}"` : ""}
-        >${this.se(e3.day)}${t4.content || ""}</button></td>`;
+          data-iso="${e3.iso}"
+          type="button"${t3.style ? ` style="${N(t3.style)}"` : ""}${t3.title ? ` title="${N(t3.title)}"` : ""}
+        >${this.be(e3.day)}${t3.content || ""}</button></td>`;
         }
-        m += "</tr>";
+        g += "</tr>";
       }
-      return m + "</tbody></table>";
+      return g + "</tbody></table>";
     }
-    bt() {
-      const t2 = this.Tt?.querySelector(".idp-calendar-main");
-      t2 ? t2.innerHTML = this.Kt() : this.U();
+    xt() {
+      const t2 = this.Bt?.querySelector(".idp-calendar-main");
+      t2 ? t2.innerHTML = this.ne() : this.tt();
     }
-    oe() {
-      const t2 = this.m, e2 = et(t2);
-      for (const i2 of this.Tt.querySelectorAll(".idp-day[data-day]")) {
-        const n2 = this.de(i2);
-        if (!n2) continue;
-        const { isStart: s2, isEnd: r2 } = nt(t2, n2, e2);
-        i2.classList.toggle("in-range", it(t2, n2, e2)), i2.classList.toggle("range-start", !!s2), i2.classList.toggle("range-end", !!r2);
+    ve() {
+      const t2 = this.v, e2 = dt(t2), i2 = ft(e2 ? e2.start : t2.rangeStart), n2 = ft(e2 ? e2.end : t2.rangeEnd || t2.hoveredDate), s2 = !(!i2 || !n2), r2 = s2 ? i2 <= n2 ? i2 : n2 : "", a2 = s2 ? i2 <= n2 ? n2 : i2 : "";
+      for (const t3 of this.Bt.querySelectorAll(".idp-day[data-iso]")) {
+        const e3 = t3.dataset.iso;
+        t3.classList.toggle("in-range", s2 && e3 >= r2 && e3 <= a2), t3.classList.toggle("range-start", s2 ? e3 === r2 : e3 === i2), t3.classList.toggle("range-end", s2 && e3 === a2);
       }
     }
-    G() {
-      if (this.R) return;
-      this.R = true;
+    et() {
+      if (this.H) return;
+      this.H = true;
       const t2 = this.shadowRoot;
       t2.addEventListener("click", (t3) => {
-        this.Rt() && this.bt();
+        this.Gt() && this.xt();
         const e2 = t3.target.closest("[data-action]");
-        e2 ? this.le(e2.dataset.action, e2) : t3.target.closest(".idp-input-wrapper") && this.he();
+        e2 ? this.we(e2.dataset.action, e2) : t3.target.closest(".idp-input-wrapper") && this.xe();
       }), t2.addEventListener("change", (t3) => {
         const e2 = t3.target.closest("select.idp-dropdown[data-action]");
         if (!e2) return;
-        const { calendar: i2, viewMonth: n2 } = this.m, s2 = H(this.m);
-        let r2 = ot(e2.value, i2);
-        r2 && ("dropdown-year" === e2.dataset.action && (r2 = r2.add({ months: Math.min(n2, i2.getMonthsInYear(r2)) - 1 })), this.ce(r2), this.bt(), this.ue(), this.pe(s2));
+        const i2 = e2.dataset.action;
+        if (i2.startsWith("time-")) return void this.ce(i2.slice(5), e2.value);
+        const { calendar: n2, viewMonth: s2 } = this.v, r2 = Q(this.v);
+        let a2 = mt(e2.value, n2);
+        a2 && ("dropdown-year" === i2 && (a2 = a2.add({ months: Math.min(s2, n2.getMonthsInYear(a2)) - 1 })), this.ke(a2), this.xt(), this.$e(), this.De(r2));
+      }), t2.addEventListener("input", (t3) => {
+        this.U && this._e(t3.target) && (this.U = "", this.Kt(true), this.nt());
       }), t2.addEventListener("focusout", (e2) => {
-        this.fe(e2.target) && (e2.relatedTarget && t2.contains(e2.relatedTarget) || this.be(e2.target));
+        this._e(e2.target) && (e2.relatedTarget && t2.contains(e2.relatedTarget) || this.Me(e2.target));
       }), t2.addEventListener("focusin", (t3) => {
-        t3.target === this.Mt && this.Z();
+        t3.target === this.It && this.rt();
       }), t2.addEventListener("keydown", (t3) => {
-        this.Rt(), "Tab" !== t3.key || !this.m.isOpen || this.m.inline ? t3.target !== this.Mt && t3.target !== this.$ ? "months" !== this.v ? "years" !== this.v ? t3.target.closest(".idp-day") && this.me(t3) : t3.target.closest(".idp-year-cell") && this.ye(t3, ".idp-year-cell", "select-year") : t3.target.closest(".idp-month-cell") && this.ye(t3, ".idp-month-cell", "select-month") : this.ge(t3) : this.ve(t3);
+        this.Gt(), "Tab" !== t3.key || !this.v.isOpen || this.v.inline ? t3.target !== this.It && t3.target !== this.O ? "months" !== this.T ? "years" !== this.T ? t3.target.closest(".idp-day") && this.Se(t3) : t3.target.closest(".idp-year-cell") && this.Te(t3, ".idp-year-cell", "select-year") : t3.target.closest(".idp-month-cell") && this.Te(t3, ".idp-month-cell", "select-month") : this.Ee(t3) : this.Ce(t3);
       }), t2.addEventListener("mouseover", (t3) => {
-        const e2 = this.m.type;
-        if ("week" !== e2 && ("range" !== e2 || !this.m.rangeStart || this.m.rangeEnd)) return;
+        const e2 = this.v.type;
+        if ("week" !== e2 && ("range" !== e2 || !this.v.rangeStart || this.v.rangeEnd)) return;
         const i2 = t3.target.closest(".idp-day");
         if (i2 && "true" !== i2.getAttribute("aria-disabled")) {
-          const t4 = this.de(i2);
+          const t4 = this.Oe(i2);
           if (!t4) return;
-          const n2 = this.m.hoveredDate, { locale: s2, firstDayOfWeek: r2 } = this.m;
+          const n2 = this.v.hoveredDate, { locale: s2, firstDayOfWeek: r2 } = this.v;
           if ("week" === e2 && n2 && $ad063034c8620db8$export$ea39ec197993aef0($ad063034c8620db8$export$42c81a444fbfb5d4(t4, s2, r2), $ad063034c8620db8$export$42c81a444fbfb5d4(n2, s2, r2))) return;
           if ("range" === e2 && n2 && $ad063034c8620db8$export$ea39ec197993aef0(t4, n2)) return;
-          this.m = U(this.m, { hoveredDate: t4 }), this.oe();
-        } else this.m.hoveredDate && (this.m = U(this.m, { hoveredDate: null }), this.oe());
+          this.v = tt(this.v, { hoveredDate: t4 }), this.ve();
+        } else this.v.hoveredDate && (this.v = tt(this.v, { hoveredDate: null }), this.ve());
       }), t2.addEventListener("slotchange", (t3) => {
         if ("input" !== t3.target.name) return;
         const e2 = t3.target.assignedElements()[0] || null;
-        e2 !== this.$ && (this.$?.removeEventListener("click", this.L), this.$ = e2, e2?.addEventListener("click", this.L), this.nt(), this.J());
+        e2 !== this.O && (this.O?.removeEventListener("click", this.N), this.O = e2, e2?.addEventListener("click", this.N), this.ft(), this.nt());
       });
     }
-    T() {
-      this.he();
+    R() {
+      this.xe();
     }
-    he() {
-      this.rt() || this.hasAttribute("readonly") || (this.m.isOpen ? this.ft() : this.ut({ focus: !this.hasAttribute("allow-input") }));
+    xe() {
+      this.ct() || (this.v.isOpen ? this.wt() : this.vt({ focus: !this.hasAttribute("allow-input") }));
     }
-    fe(t2) {
-      return this.hasAttribute("allow-input") && (t2 === this.Mt || t2 === this.$);
+    _e(t2) {
+      return this.hasAttribute("allow-input") && (t2 === this.It || t2 === this.O);
     }
-    ge(t2) {
-      if ("ArrowDown" === t2.key && !this.m.inline) {
-        if (this.rt() || this.hasAttribute("readonly")) return;
-        return t2.preventDefault(), void (this.m.isOpen ? this.we() : this.ut({ focus: true }));
+    Ee(t2) {
+      if ("ArrowDown" === t2.key && !this.v.inline) {
+        if (this.ct()) return;
+        return t2.preventDefault(), void (this.v.isOpen ? this.Ye() : this.vt({ focus: true }));
       }
-      "Enter" === t2.key && this.fe(t2.target) && (t2.preventDefault(), this.be(t2.target));
+      "Enter" === t2.key && this._e(t2.target) && (t2.preventDefault(), this.Me(t2.target));
     }
-    be(t2) {
+    Me(t2) {
       const e2 = t2.value.trim();
-      if (e2 === this.displayValue && !this.P) return;
-      if (!e2) return this.P = "", this.value ? this.clear() : this.U(), void this.J();
-      const i2 = this.m, n2 = Et(e2, i2.calendarId, i2.locale, this.getAttribute("date-format")), s2 = n2 && this.Ot(n2);
-      n2 && !s2 ? (this.P = "", this.xe(n2)) : (this.P = s2 || r(i2.labels.invalidDate, this.Ht()), this.Bt(), this.J());
+      if (e2 === this.displayValue && !this.U) return;
+      if (!e2) return this.U = "", this.value ? this.clear() : this.tt(), void this.nt();
+      const i2 = this.v, n2 = this.Ie(e2), s$12 = n2 && this.Ft(n2.date);
+      n2 && !s$12 ? (this.U = "", this.Le(n2.date, n2.time)) : (this.U = s$12 || s(i2.labels.invalidDate, this.Zt()), this.Kt(), this.nt());
     }
-    le(t2, e2) {
+    Ie(t2) {
+      const e2 = this.v;
+      let i2 = null;
+      if (e2.timeMode) {
+        const n3 = (function(t3, e3) {
+          const i3 = Bt(String(t3 || "")), n4 = i3.match(qt);
+          if (!n4) return { text: i3, time: null };
+          const s2 = i3.slice(0, n4.index), r2 = i3.slice(n4.index + n4[0].length), a2 = `${s2} ${r2}`.toLowerCase();
+          let o2 = +n4[1];
+          const d2 = +n4[2], l2 = +(n4[3] || 0), [h2, c2] = (function(t4) {
+            const e4 = Jt.get(t4);
+            if (e4) return e4;
+            let i4 = ["", ""];
+            try {
+              const e5 = new Intl.DateTimeFormat(t4, { hour: "numeric", hourCycle: "h12" }), n5 = (t5) => e5.formatToParts(new Date(2e3, 0, 1, t5)).find((t6) => "dayPeriod" === t6.type)?.value.toLowerCase() || "";
+              i4 = [n5(9), n5(21)];
+            } catch {
+            }
+            return Jt.set(t4, i4), i4;
+          })(e3), u2 = Kt(a2, [...Gt, c2]);
+          if (u2 || Kt(a2, [...Ut, h2])) {
+            if (o2 < 1 || o2 > 12) return null;
+            o2 = o2 % 12 + (u2 ? 12 : 0);
+          }
+          return o2 > 23 || d2 > 59 || l2 > 59 ? null : { text: (/\d/.test(s2) ? s2 : r2).replace(/^[^0-9]+|[^0-9]+$/g, ""), time: { hour: o2, minute: d2, second: l2 } };
+        })(t2, e2.locale);
+        if (!n3) return null;
+        ({ text: t2, time: i2 } = n3), i2 && "second" !== e2.timeMode && (i2.second = 0);
+      }
+      const n2 = (function(t3, e3, i3, n3) {
+        if (!t3 || "string" != typeof t3) return null;
+        const s2 = t3.trim();
+        if (!s2) return null;
+        const a2 = Bt(s2).replace(/^[^0-9]+/, "");
+        let o2 = n3 && "auto" !== n3 ? n3 : Vt(i3, e3);
+        ["YMD", "DMY", "MDY"].includes(o2) || (o2 = "YMD");
+        let d2 = a2.split(Ht).filter(Boolean);
+        if (1 === d2.length && /^\d{8}$/.test(d2[0])) {
+          const t4 = d2[0];
+          d2 = "YMD" === o2 ? [t4.slice(0, 4), t4.slice(4, 6), t4.slice(6)] : [t4.slice(0, 2), t4.slice(2, 4), t4.slice(4)];
+        }
+        if (3 !== d2.length) return null;
+        if (!d2.every((t4) => /^\d+$/.test(t4))) return null;
+        const l2 = d2.map((t4) => t4.length);
+        if (l2.every((t4) => t4 <= 2)) return null;
+        const h2 = d2.map(Number);
+        if (h2.some((t4) => t4 < 0)) return null;
+        const c2 = l2.findIndex((t4) => t4 >= 3);
+        let p2, f2, m;
+        return 0 === c2 || -1 === c2 && "YMD" === o2 ? [p2, f2, m] = h2 : 2 === c2 || -1 === c2 && "DMY" === o2 ? "MDY" === o2 ? [f2, m, p2] = h2 : [m, f2, p2] = h2 : -1 === c2 && "MDY" === o2 ? [f2, m, p2] = h2 : "YMD" === o2 ? [p2, f2, m] = h2 : "DMY" === o2 ? [m, f2, p2] = h2 : [f2, m, p2] = h2, (function(t4, e4, i4, n4) {
+          if (!Number.isFinite(t4) || !Number.isFinite(e4) || !Number.isFinite(i4)) return null;
+          if (t4 < 1 || e4 < 1 || e4 > 13 || i4 < 1 || i4 > 31) return null;
+          try {
+            const s3 = u(n4), a3 = new $2aaf608024c21ca1$export$99faa760c7908e4f(s3, t4, e4, i4);
+            return a3.year !== t4 || a3.month !== e4 || a3.day !== i4 ? null : a3;
+          } catch {
+            return null;
+          }
+        })(p2, f2, m, e3);
+      })(t2, e2.calendarId, e2.locale, this.getAttribute("date-format"));
+      return n2 && { date: n2, time: i2 };
+    }
+    we(t2, e2) {
       if ("true" !== e2.getAttribute("aria-disabled")) switch (t2) {
         case "prev-month":
-          this.ke(-1);
+          this.Ae(-1);
           break;
         case "next-month":
-          this.ke(1);
+          this.Ae(1);
           break;
         case "prev-decade":
         case "next-decade":
-          this.m = U(this.m, V(H(this.m).add({ years: "prev-decade" === t2 ? -20 : 20 }))), this.bt();
+          this.v = tt(this.v, X(Q(this.v).add({ years: "prev-decade" === t2 ? -20 : 20 }))), this.xt();
           break;
         case "show-months":
         case "show-years":
-          "days" === this.v && (this.V = H(this.m)), this.v = "show-months" === t2 ? "months" : "years", this.bt(), this.we();
+          "days" === this.T && (this.K = Q(this.v)), this.T = "show-months" === t2 ? "months" : "years", this.xt(), this.Ye();
           break;
         case "show-days":
-          this.$e();
+          this.We();
           break;
         case "select-year":
         case "select-month": {
-          const i2 = "select-year" === t2, n2 = ot(e2.dataset.iso, this.m.calendar);
+          const i2 = "select-year" === t2, n2 = mt(e2.dataset.iso, this.v.calendar);
           if (!n2) break;
-          if (this.m.type === (i2 ? "year" : "month")) {
-            this.xe(n2);
+          if (this.v.type === (i2 ? "year" : "month")) {
+            this.Le(n2);
             break;
           }
           if (i2) {
-            const t3 = Math.min(this.m.viewMonth, this.m.calendar.getMonthsInYear(n2));
-            this.m = U(this.m, V(n2.add({ months: t3 - 1 }))), this.v = "months", this.bt();
-          } else this.ce(n2), this.$e();
-          this.we();
+            const t3 = Math.min(this.v.viewMonth, this.v.calendar.getMonthsInYear(n2));
+            this.v = tt(this.v, X(n2.add({ months: t3 - 1 }))), this.T = "months", this.xt();
+          } else this.ke(n2), this.We();
+          this.Ye();
           break;
         }
         case "select-day":
-          this.xe(this.de(e2));
+          this.Le(this.Oe(e2));
           break;
         case "today":
-          this.De();
+          this.ct() || this.ze();
+          break;
+        case "done":
+          this.wt();
           break;
         case "apply-preset":
-          this.ie(e2.dataset.presetValue);
+          this.fe(e2.dataset.presetValue);
           break;
         case "clear":
-          this.clear(), this.m.inline || this.ft();
+          if (this.ct()) break;
+          this.clear(), this.v.inline || this.wt();
       }
-    }
-    ce(t2) {
-      this.m = U(this.m, { focusedDate: t2, ...V(t2) });
     }
     ke(t2) {
-      const e2 = H(this.m);
-      this.m = U(this.m, V(H(this.m, t2))), this.v = "days", this.bt(), this.ue(), this.pe(e2);
+      this.v = tt(this.v, { focusedDate: t2, ...X(t2) });
     }
-    $e() {
-      this.v = "days", this.bt(), this.V && this.pe(this.V), this.V = null;
+    Ae(t2) {
+      const e2 = Q(this.v);
+      this.v = tt(this.v, X(Q(this.v, t2))), this.T = "days", this.xt(), this.$e(), this.De(e2);
     }
-    pe(t2) {
-      const e2 = H(this.m), i2 = e2.compare(t2);
-      i2 && this._t("intl-navigate", { year: e2.year, month: e2.month, direction: i2 > 0 ? "forward" : "backward", start: at(e2), end: at($ad063034c8620db8$export$a2258d9c4118825c(H(this.m, this.Qt() - 1))) });
+    We() {
+      this.T = "days", this.xt(), this.K && this.De(this.K), this.K = null;
     }
-    Yt(t2) {
-      const { type: e2, min: i2, max: n2 } = this.m;
-      return "month" === e2 || "year" === e2 ? !(i2 && t2.compare(i2) < 0 || n2 && t2.compare(n2) > 0) : !tt(this.m, t2);
+    De(t2) {
+      const e2 = Q(this.v), i2 = e2.compare(t2);
+      i2 && this.Yt("intl-navigate", { year: e2.year, month: e2.month, direction: i2 > 0 ? "forward" : "backward", start: ft(e2), end: ft($ad063034c8620db8$export$a2258d9c4118825c(Q(this.v, this.re() - 1))) });
     }
-    xe(t2) {
-      if (!t2) return;
-      const e2 = this.m, i2 = e2.type, n2 = "month" === i2 || "year" === i2;
-      n2 && (t2 = pt(t2, i2).start);
-      const s2 = n2 ? this.Yt(t2) ? U(e2, { selectedDate: t2, focusedDate: t2, ...V(t2) }) : e2 : K(e2, t2);
-      if (s2 === e2) return void this._e(this.Ot(t2));
-      const r2 = e2.selectedDates?.length || 0;
-      this.m = s2, this.P = "", this.U(), this.J(), this.nt(), this.ne(t2, "multiple" === i2 && this.m.selectedDates.length < r2);
-      const a2 = this.ct();
-      this._t("intl-select", a2), this._t("intl-change", a2), "multiple" !== i2 && ("range" !== i2 || this.m.rangeEnd) && !this.m.inline && setTimeout(() => this.ft(), 150);
+    Nt(t2) {
+      const { type: e2, min: i2, max: n2 } = this.v;
+      return "month" === e2 || "year" === e2 ? !(i2 && t2.compare(i2) < 0 || n2 && t2.compare(n2) > 0) : !ot(this.v, t2);
     }
-    De() {
-      const { type: t2, today: e2 } = this.m, i2 = "month" === t2 || "year" === t2 ? pt(e2, t2).start : e2;
-      if (!this.Yt(i2)) return;
-      const n2 = this.m, s2 = U(n2, V(i2));
-      this.m = s2, this.xe(i2), this.m === s2 ? this.m = n2 : "days" === this.v && this.pe(H(n2));
+    Le(t2, e2 = null) {
+      if (!t2 || this.ct()) return;
+      const i2 = this.v, n2 = this.value, s2 = i2.type, r2 = "month" === s2 || "year" === s2;
+      r2 && (t2 = Ct(t2, s2).start);
+      let a2 = r2 ? this.Nt(t2) ? tt(i2, { selectedDate: t2, focusedDate: t2, ...X(t2) }) : i2 : it(i2, t2);
+      if (a2 === i2) return void this.Fe(this.Ft(t2));
+      const o2 = { hoveredDate: null };
+      i2.timeMode && (o2.time = e2 || Mt(a2, t2, i2.time || i2.defaultTime)), a2 = tt(a2, o2);
+      const d2 = i2.selectedDates?.length || 0, l2 = this.Bt?.contains(this.shadowRoot.activeElement);
+      this.v = a2, this.U = "", this.$ = null, this.tt(), i2.timeMode && l2 && this.Ye(), this.nt(), this.ft(), this.me(t2, "multiple" === s2 && this.v.selectedDates.length < d2), this.ue(n2);
+      const h2 = !i2.timeMode && "multiple" !== s2 && ("range" !== s2 || this.v.rangeEnd);
+      clearTimeout(this.J), h2 && !this.v.inline && (this.J = setTimeout(() => this.wt(), 150));
     }
-    de(t2) {
-      return ot(t2.dataset.iso, this.m.calendar);
+    ze() {
+      const { type: t2, today: e2, timeMode: i2, minuteStep: n2 } = this.v, s2 = "month" === t2 || "year" === t2 ? Ct(e2, t2).start : e2;
+      if (!this.Nt(s2)) return;
+      const r2 = this.v;
+      let a2 = null;
+      if (i2) {
+        const t3 = /* @__PURE__ */ new Date(), e3 = t3.getMinutes();
+        a2 = Mt(r2, s2, { hour: t3.getHours(), minute: e3 - e3 % n2, second: "second" === i2 && 1 === n2 ? t3.getSeconds() : 0 });
+      }
+      const o2 = tt(r2, X(s2));
+      this.v = o2, this.Le(s2, a2), this.v === o2 ? this.v = r2 : "days" === this.T && this.De(Q(r2));
     }
-    me(t2) {
-      const e2 = { ArrowLeft: { days: this.m.u ? 1 : -1 }, ArrowRight: { days: this.m.u ? -1 : 1 }, ArrowUp: { days: -7 }, ArrowDown: { days: 7 }, PageUp: t2.shiftKey ? { years: -1 } : { months: -1 }, PageDown: t2.shiftKey ? { years: 1 } : { months: 1 }, Home: "startOfWeek", End: "endOfWeek", Enter: "select", " ": "select", Escape: "close" }[t2.key];
+    Oe(t2) {
+      return mt(t2.dataset.iso, this.v.calendar);
+    }
+    Se(t2) {
+      const e2 = { ArrowLeft: { days: this.v.m ? 1 : -1 }, ArrowRight: { days: this.v.m ? -1 : 1 }, ArrowUp: { days: -7 }, ArrowDown: { days: 7 }, PageUp: t2.shiftKey ? { years: -1 } : { months: -1 }, PageDown: t2.shiftKey ? { years: 1 } : { months: 1 }, Home: "startOfWeek", End: "endOfWeek", Enter: "select", " ": "select", Escape: "close" }[t2.key];
       if (!e2) return;
       if (t2.preventDefault(), "select" === e2) {
-        const e3 = this.m.focusedDate;
-        return void ("true" === t2.target.closest(".idp-day")?.getAttribute("aria-disabled") ? this._e(this.Ot(e3) || this.m.labels.dateUnavailable) : this.xe(e3));
+        const e3 = this.v.focusedDate;
+        return void ("true" === t2.target.closest(".idp-day")?.getAttribute("aria-disabled") ? this.Fe(this.Ft(e3) || this.v.labels.dateUnavailable) : this.Le(e3));
       }
-      if ("close" === e2) return void this.ft();
-      const i2 = H(this.m);
+      if ("close" === e2) return t2.stopPropagation(), void this.wt();
+      const i2 = Q(this.v);
       if ("startOfWeek" === e2 || "endOfWeek" === e2) {
-        const { focusedDate: t3, locale: i3, firstDayOfWeek: n2 } = this.m, s2 = ("startOfWeek" === e2 ? $ad063034c8620db8$export$42c81a444fbfb5d4 : $ad063034c8620db8$export$ef8b6d9133084f4e)(t3, i3, n2);
-        this.m = st(this.m, { days: s2.compare(t3) });
-      } else this.m = st(this.m, e2);
-      "PageUp" !== t2.key && "PageDown" !== t2.key && this.Me(i2), this.bt(), this.we(), this.pe(i2);
+        const { focusedDate: t3, locale: i3, firstDayOfWeek: n3 } = this.v, s3 = ("startOfWeek" === e2 ? $ad063034c8620db8$export$42c81a444fbfb5d4 : $ad063034c8620db8$export$ef8b6d9133084f4e)(t3, i3, n3);
+        this.v = ct(this.v, { days: s3.compare(t3) });
+      } else this.v = ct(this.v, e2);
+      "PageUp" !== t2.key && "PageDown" !== t2.key && this.Ne(i2);
+      const n2 = this.v, s2 = 0 === Q(n2).compare(i2), r2 = ft(n2.focusedDate), a2 = s2 && (this.Bt.querySelector(`.idp-day:not(.outside)[data-iso="${r2}"]`) || this.Bt.querySelector(`.idp-day[data-iso="${r2}"]`)), o2 = "week" === n2.type && !n2.rangeStart || st(n2);
+      if (a2) {
+        const t3 = this.Bt.querySelector('.idp-day[tabindex="0"]');
+        if (t3 && t3 !== a2 && (t3.tabIndex = -1), a2.tabIndex = 0, a2.focus(), o2) {
+          const t4 = "true" === a2.getAttribute("aria-disabled") ? null : n2.focusedDate;
+          this.v = tt(n2, { hoveredDate: t4 }), this.ve();
+        }
+        return;
+      }
+      if (o2) {
+        const t3 = st(n2) ? !!nt(n2, n2.rangeStart, n2.focusedDate) : ot(n2, n2.focusedDate);
+        this.v = tt(n2, { hoveredDate: t3 ? null : n2.focusedDate });
+      }
+      this.xt(), this.Ye(), this.De(i2);
     }
-    ye(t2, e2, i2) {
+    Te(t2, e2, i2) {
       const n2 = Array.from(this.shadowRoot.querySelectorAll(e2)), s2 = t2.target.closest(e2), r2 = n2.indexOf(s2);
       if (-1 === r2) return;
-      const a2 = "months" === this.v ? 3 : 4;
+      const a2 = "months" === this.T ? 3 : 4;
       let o2 = -1;
       switch (t2.key) {
         case "ArrowRight":
-          o2 = this.m.u ? r2 - 1 : r2 + 1;
+          o2 = this.v.m ? r2 - 1 : r2 + 1;
           break;
         case "ArrowLeft":
-          o2 = this.m.u ? r2 + 1 : r2 - 1;
+          o2 = this.v.m ? r2 + 1 : r2 - 1;
           break;
         case "ArrowDown":
           o2 = r2 + a2;
@@ -2469,59 +2673,59 @@
           break;
         case "Enter":
         case " ":
-          return t2.preventDefault(), void this.le(i2, s2);
+          return t2.preventDefault(), void this.we(i2, s2);
         case "Escape":
-          return t2.preventDefault(), void ("month" === this.m.type || "year" === this.m.type ? this.ft() : (this.$e(), this.we()));
+          return t2.preventDefault(), t2.stopPropagation(), void ("month" === this.v.type || "year" === this.v.type ? this.wt() : (this.We(), this.Ye()));
         default:
           return;
       }
       t2.preventDefault(), o2 >= 0 && o2 < n2.length && n2[o2].focus();
     }
-    ve(t2) {
-      const e2 = Array.from(this.Tt.querySelectorAll('button:not([disabled]):not([hidden]), select:not([disabled]), [tabindex="0"]')).filter((t3) => -1 !== t3.tabIndex);
+    Ce(t2) {
+      const e2 = Array.from(this.Bt.querySelectorAll('button:not([disabled]):not([hidden]), select:not([disabled]), [tabindex="0"]')).filter((t3) => -1 !== t3.tabIndex);
       if (0 === e2.length) return;
-      const i2 = e2[0], n2 = e2[e2.length - 1], s2 = this.Tt.contains(t2.target);
+      const i2 = e2[0], n2 = e2[e2.length - 1], s2 = this.Bt.contains(t2.target);
       (t2.shiftKey ? t2.target !== i2 && s2 : t2.target !== n2 && s2) || (t2.preventDefault(), (t2.shiftKey ? n2 : i2).focus());
     }
-    we() {
-      this.Tt?.querySelector('.idp-day[tabindex="0"], .idp-month-cell.selected, .idp-year-cell.selected, .idp-month-cell:not([disabled]), .idp-year-cell:not([disabled])')?.focus();
+    Ye() {
+      this.Bt?.querySelector('.idp-day[tabindex="0"], .idp-month-cell.selected, .idp-year-cell.selected, .idp-month-cell:not([disabled]), .idp-year-cell:not([disabled])')?.focus();
     }
-    Me(t2) {
-      const e2 = this.Qt();
+    Ne(t2) {
+      const e2 = this.re();
       if (e2 <= 1) return;
-      const i2 = this.m.focusedDate;
-      i2.compare(t2) >= 0 && i2.compare(t2.add({ months: e2 })) < 0 && (this.m = U(this.m, V(t2)));
+      const i2 = this.v.focusedDate;
+      i2.compare(t2) >= 0 && i2.compare(t2.add({ months: e2 })) < 0 && (this.v = tt(this.v, X(t2)));
     }
-    Se() {
-      return !this.hasAttribute("no-animation") && !this.m.inline;
+    Re() {
+      return !this.hasAttribute("no-animation") && !this.v.inline;
     }
-    st(t2) {
-      t2 && this.Tt && this.Tt.removeAttribute("style"), t2 && this.m.isOpen && (this.tt(), this.it(), document.removeEventListener("click", this.S), document.removeEventListener("keydown", this.O), Ot === this && (Ot = null)), this.m = U(this.m, { inline: t2, isOpen: t2 }), this.v = this.$t(), this.U();
+    ht(t2) {
+      t2 && this.Bt && this.Bt.removeAttribute("style"), t2 && this.v.isOpen && (this.ot(), this.lt(), document.removeEventListener("click", this.L), document.removeEventListener("keydown", this.W), Qt === this && (Qt = null)), this.v = tt(this.v, { inline: t2, isOpen: t2 }), this.T = this.Ct(), this.tt();
     }
-    $t() {
-      const t2 = this.m.type;
+    Ct() {
+      const t2 = this.v.type;
       return "month" === t2 ? "months" : "year" === t2 ? "years" : "days";
     }
-    Ee() {
-      return this.hasAttribute("for") && this.k || this;
+    Pe() {
+      return this.hasAttribute("for") && this.C || this;
     }
-    ut({ focus: t2 = true } = {}) {
-      if (this.m.isOpen) return;
+    vt({ focus: t2 = true } = {}) {
+      if (this.v.isOpen) return;
       const e2 = new CustomEvent("intl-open", { bubbles: true, composed: true, cancelable: true });
       if (!this.dispatchEvent(e2)) return;
-      this.Gt && this.Ce(), Ot && Ot !== this && Ot.close(), Ot = this;
+      clearTimeout(this.J), this.ie && this.Be(), Qt && Qt !== this && Qt.close(), Qt = this;
       const i2 = document.activeElement;
-      this.Oe = this.k || this.$ || (i2 && i2 !== this && i2 !== document.body ? i2 : this.Mt), this.m = U(this.m, { isOpen: true, hoveredDate: null }), this.v = this.$t(), this.V = null, this.U(), this.Jt();
-      const n2 = this.Tt;
-      if (this.tt(), this._ = (function(t3, e3, { isRTL: i3 = false } = {}) {
+      this.je = this.C || this.O || (i2 && i2 !== this && i2 !== document.body ? i2 : this.It), this.v = tt(this.v, { isOpen: true, hoveredDate: null }), this.T = this.Ct(), this.K = null, this.tt(), this.se();
+      const n2 = this.Bt;
+      if (this.ot(), this.I = (function(t3, e3, { isRTL: i3 = false } = {}) {
         e3.style.position = "fixed", e3.style.margin = "0";
         const n3 = () => {
           const n4 = t3.getBoundingClientRect(), s3 = "undefined" != typeof window ? window.visualViewport : null, r3 = s3?.width ?? window.innerWidth, a3 = s3?.height ?? window.innerHeight, o2 = s3?.offsetLeft ?? 0, d2 = s3?.offsetTop ?? 0;
           e3.style.maxWidth = "", e3.style.maxHeight = "";
-          const l2 = e3.offsetHeight, h = e3.offsetWidth, c2 = a3 - (n4.bottom - d2) - 8, u2 = n4.top - d2 - 8, p2 = l2 + 4 <= c2 || c2 >= u2, f2 = p2 ? n4.bottom + 4 : Math.max(8 + d2, n4.top - l2 - 4);
+          const l2 = e3.offsetHeight, h2 = e3.offsetWidth, c2 = a3 - (n4.bottom - d2) - 8, u2 = n4.top - d2 - 8, p2 = l2 + 4 <= c2 || c2 >= u2, f2 = p2 ? n4.bottom + 4 : Math.max(8 + d2, n4.top - l2 - 4);
           e3.style.maxHeight = `${Math.max(0, p2 ? c2 : u2)}px`, e3.dataset.placement = p2 ? "bottom" : "top";
-          const b = i3 ? n4.right - h : n4.left, m = o2 + 8, y2 = o2 + r3 - Math.max(300, Math.min(h, r3 - 16)) - 8;
-          e3.style.maxWidth = r3 - 16 + "px", e3.style.left = `${Math.max(m, Math.min(b, y2))}px`, e3.style.top = `${f2}px`;
+          const m = i3 ? n4.right - h2 : n4.left, b = o2 + 8, y2 = o2 + r3 - Math.max(300, Math.min(h2, r3 - 16)) - 8;
+          e3.style.maxWidth = r3 - 16 + "px", e3.style.left = `${Math.max(b, Math.min(m, y2))}px`, e3.style.top = `${f2}px`;
         };
         let s2 = 0;
         const r2 = () => {
@@ -2532,133 +2736,143 @@
         return a2?.observe(t3), a2?.observe(e3), window.addEventListener("scroll", r2, { capture: true, passive: true }), window.addEventListener("resize", r2, { passive: true }), window.visualViewport?.addEventListener("resize", r2), window.visualViewport?.addEventListener("scroll", r2), () => {
           cancelAnimationFrame(s2), a2?.disconnect(), window.removeEventListener("scroll", r2, { capture: true }), window.removeEventListener("resize", r2), window.visualViewport?.removeEventListener("resize", r2), window.visualViewport?.removeEventListener("scroll", r2);
         };
-      })(this.Ee(), n2, { isRTL: !!this.m.u }), this.Se()) {
+      })(this.Pe(), n2, { isRTL: !!this.v.m }), this.Re()) {
         n2.classList.add("idp-animating-in");
         const t3 = () => {
           n2.classList.remove("idp-animating-in"), n2.removeEventListener("animationend", t3);
         };
         n2.addEventListener("animationend", t3);
       }
-      document.addEventListener("keydown", this.O), requestAnimationFrame(() => {
-        this.m.isOpen && document.addEventListener("click", this.S);
-      }), t2 && this.we();
+      document.addEventListener("keydown", this.W), requestAnimationFrame(() => {
+        this.v.isOpen && document.addEventListener("click", this.L);
+      }), t2 && this.Ye();
     }
-    ft() {
-      if (!this.m.isOpen || this.m.inline) return;
+    wt() {
+      if (clearTimeout(this.J), !this.v.isOpen || this.v.inline) return;
       const t2 = new CustomEvent("intl-close", { bubbles: true, composed: true, cancelable: true });
       if (!this.dispatchEvent(t2)) return;
-      this.m = U(this.m, { isOpen: false, hoveredDate: null });
-      const e2 = this.Tt;
-      if (this.Se() && e2 && !e2.hidden) {
-        this.Gt = true, e2.classList.add("idp-animating-out");
-        const t3 = () => this.Ce();
-        e2.addEventListener("animationend", t3, { once: true }), this.Ye = setTimeout(t3, 400);
-      } else this.Ce();
-      if (this.Mt?.setAttribute("aria-expanded", "false"), document.removeEventListener("click", this.S), document.removeEventListener("keydown", this.O), Ot === this && (Ot = null), this.shadowRoot.activeElement || "undefined" != typeof document && document.activeElement === this) {
-        this.Ae = true;
-        const t3 = this.Oe || this.Mt || this.k;
-        t3 && "function" == typeof t3.focus && t3.focus(), this.Ae = false;
+      this.v = tt(this.v, { isOpen: false, hoveredDate: null });
+      const e2 = this.Bt;
+      if (this.Re() && e2 && !e2.hidden) {
+        this.ie = true, e2.classList.add("idp-animating-out");
+        const t3 = () => this.Be();
+        e2.addEventListener("animationend", t3, { once: true }), this.Ve = setTimeout(t3, 400);
+      } else this.Be();
+      if (this.It?.setAttribute("aria-expanded", "false"), document.removeEventListener("click", this.L), document.removeEventListener("keydown", this.W), Qt === this && (Qt = null), this.shadowRoot.activeElement || "undefined" != typeof document && document.activeElement === this) {
+        this.He = true;
+        const t3 = this.je || this.It || this.C;
+        t3 && "function" == typeof t3.focus && t3.focus(), this.He = false;
       }
-      this.Oe = null;
+      this.je = null;
     }
-    Ce() {
-      clearTimeout(this.Ye), this.Gt = false;
-      const t2 = this.Tt;
-      t2 && (t2.classList.remove("idp-animating-out", "idp-animating-in"), this.m.isOpen || (this.it(), this.tt()));
-    }
-    C(t2) {
-      if (!this.m.isOpen) return;
-      const e2 = t2.composedPath();
-      e2.includes(this) || e2.includes(this.shadowRoot) || this.k && e2.includes(this.k) || this.ft();
+    Be() {
+      clearTimeout(this.Ve), this.ie = false;
+      const t2 = this.Bt;
+      t2 && (t2.classList.remove("idp-animating-out", "idp-animating-in"), this.v.isOpen || (this.lt(), this.ot()));
     }
     A(t2) {
-      "Escape" === t2.key && this.m.isOpen && this.ft();
+      if (!this.v.isOpen) return;
+      const e2 = t2.composedPath();
+      e2.includes(this) || e2.includes(this.shadowRoot) || this.C && e2.includes(this.C) || this.wt();
     }
-    et() {
-      this.k && (this.I && this.k.removeEventListener("click", this.I), this.W && this.k.removeEventListener("focus", this.W), this.Le && this.k.removeEventListener("mousedown", this.Le)), this.I = null, this.W = null, this.Le = null;
+    F(t2) {
+      "Escape" === t2.key && this.v.isOpen && this.wt();
     }
-    K() {
-      this.et();
+    dt() {
+      this.C && (this.P && this.C.removeEventListener("click", this.P), this.B && this.C.removeEventListener("focus", this.B), this.qe && this.C.removeEventListener("mousedown", this.qe)), this.P = null, this.B = null, this.qe = null;
+    }
+    it() {
+      this.dt();
       const t2 = this.getAttribute("for"), e2 = t2 ? document.getElementById(t2) : null;
-      if (this.k = e2, e2 && (this.Le = () => {
-        this.Te = true;
-      }, this.W = () => {
-        const t3 = this.Te;
-        this.Te = false, t3 || this.rt() || this.m.isOpen || this.Ae || this.ut();
-      }, this.I = () => {
-        this.Te = false, this.rt() || (this.m.isOpen ? this.ft() : this.ut());
-      }, e2.addEventListener("mousedown", this.Le), e2.addEventListener("click", this.I), e2.addEventListener("focus", this.W), e2.value && !this.value)) {
-        const t3 = Et(e2.value, this.m.calendarId, this.m.locale, this.getAttribute("date-format"));
-        t3 && (this.m = U(K(this.m, t3), V(t3)), this.U(), this.J(), this.nt());
-      }
+      if (this.C = e2, e2) if (this.qe = () => {
+        this.Ue = true;
+      }, this.B = () => {
+        const t3 = this.Ue;
+        this.Ue = false, t3 || this.ct() || this.v.isOpen || this.He || this.vt();
+      }, this.P = () => {
+        this.Ue = false, this.ct() || (this.v.isOpen ? this.wt() : this.vt());
+      }, e2.addEventListener("mousedown", this.qe), e2.addEventListener("click", this.P), e2.addEventListener("focus", this.B), e2.value && !this.value) {
+        const t3 = this.Ie(e2.value);
+        if (t3) {
+          const { date: e3, time: i2 } = t3, n2 = it(this.v, e3);
+          this.v = tt(n2, { ...X(e3), ...n2.timeMode && { time: i2 || n2.time || n2.defaultTime } }), this.tt(), this.nt(), this.ft();
+        }
+      } else this.value && this.ft();
     }
-    nt() {
+    ft() {
       const t2 = this.displayValue;
-      this.k && (this.k.value = t2), this.$ && (this.$.value = t2);
+      this.C && (this.C.value = t2), this.O && (this.O.value = t2);
     }
-    _e(t2) {
-      const e2 = this.Nt;
+    Fe(t2) {
+      const e2 = this.Ut;
       e2 && t2 && (e2.textContent = e2.textContent === t2 ? `${t2} ` : t2);
     }
-    ue() {
-      const t2 = "days" === this.v ? this.Qt() : 1, e2 = [];
-      for (let i2 = 0; i2 < t2; i2++) e2.push(B(H(this.m, i2), this.h));
-      this._e(e2.join(" – "));
+    $e() {
+      const t2 = "days" === this.T ? this.re() : 1, e2 = [];
+      for (let i2 = 0; i2 < t2; i2++) e2.push(G(Q(this.v, i2), this.p));
+      this.Fe(e2.join(" – "));
     }
-    ne(t2, e2 = false) {
-      const i2 = this.m, { labels: n2 } = i2;
+    me(t2, e2 = false) {
+      const i2 = this.v, { labels: n2 } = i2;
       if ("range" === i2.type || "week" === i2.type) {
-        if (i2.rangeStart && i2.rangeEnd) this._e(r(n2.rangeSelected, { start: this.ae(i2.rangeStart), end: this.ae(i2.rangeEnd) }));
+        if (i2.rangeStart && i2.rangeEnd) this.Fe(s(n2.rangeSelected, { start: this.ge(i2.rangeStart), end: this.ge(i2.rangeEnd) }));
         else if (i2.rangeStart) {
-          const t3 = this.At();
-          this._e(`${this.ae(i2.rangeStart)}, ${n2.rangeStart}${t3 ? `. ${t3}` : ""}`);
+          const t3 = this.Rt();
+          this.Fe(`${this.ge(i2.rangeStart)}, ${n2.rangeStart}${t3 ? `. ${t3}` : ""}`);
         }
         return;
       }
       if (e2 || !t2) return;
-      const s2 = "month" === i2.type || "year" === i2.type ? this.displayValue : this.ae(t2);
-      this._e(`${s2}, ${n2.selected}`);
+      const s$12 = "month" === i2.type || "year" === i2.type ? this.displayValue : i2.timeMode ? U(t2, i2.time, this.p, this.p.dateTimeLong) : this.ge(t2);
+      this.Fe(`${s$12}, ${n2.selected}`);
     }
-    ae(t2) {
+    ge(t2, e2) {
       try {
-        return this.h.dayLabel.format(Y(t2));
+        return this.p.dayLabel.format(e2 || I(t2));
       } catch {
         return `${t2.day}`;
       }
     }
-    ht(t2) {
-      const { type: e2 } = this.m;
-      return "month" === e2 ? B(t2, this.h) : "year" === e2 ? this.h.year.format(Y(pt(t2, "year").start)) : R(t2, this.h);
+    yt(t2) {
+      const { type: e2 } = this.v;
+      return "month" === e2 ? G(t2, this.p) : "year" === e2 ? this.p.year.format(I(Ct(t2, "year").start)) : q(t2, this.p);
     }
-    se(t2) {
-      return this.h.number.format(t2);
+    At(t2, e2, i2 = 0) {
+      return this.v.timeMode && e2 !== i2 ? U(t2, xt(e2), this.p) : this.yt(t2);
     }
-    X() {
-      this.m?.u ? this.setAttribute("dir", "rtl") : this.removeAttribute("dir");
+    be(t2) {
+      return this.p.number.format(t2);
     }
-    re(t2) {
+    st() {
+      this.v?.m ? this.setAttribute("dir", "rtl") : this.removeAttribute("dir");
+    }
+    ye(t2) {
       try {
-        const { locale: e2, firstDayOfWeek: i2 } = this.m, n2 = 7 - this.kt, s2 = $ad063034c8620db8$export$42c81a444fbfb5d4(t2, e2, i2), r2 = s2.add({ days: n2 }).set({ month: 1, day: 1 });
+        const { locale: e2, firstDayOfWeek: i2 } = this.v, n2 = 7 - this.Et, s2 = $ad063034c8620db8$export$42c81a444fbfb5d4(t2, e2, i2), r2 = s2.add({ days: n2 }).set({ month: 1, day: 1 });
         let a2 = $ad063034c8620db8$export$42c81a444fbfb5d4(r2, e2, i2);
         return a2.add({ days: n2 }).compare(r2) < 0 && (a2 = a2.add({ days: 7 })), Math.floor(s2.compare(a2) / 7) + 1;
       } catch {
         return 0;
       }
     }
-    tt() {
-      this._ && (this._(), this._ = null);
+    ot() {
+      this.I && (this.I(), this.I = null);
     }
-    _t(t2, e2) {
+    ue(t2) {
+      const e2 = this.gt();
+      this.Yt("intl-select", e2), e2.value !== t2 && this.Yt("intl-change", e2);
+    }
+    Yt(t2, e2) {
       this.dispatchEvent(new CustomEvent(t2, { detail: e2, bubbles: true, composed: true }));
     }
   }
-  function zt() {
-    "undefined" != typeof customElements && (customElements.get("intl-datepicker") || customElements.define("intl-datepicker", Wt));
+  function ae() {
+    "undefined" != typeof customElements && (customElements.get("intl-datepicker") || customElements.define("intl-datepicker", re));
   }
-  zt();
-  r$1("persian", () => new $a0cc0739a536c3b1$export$37fccdbfd14c5939());
-  const a = Object.freeze({ today: "امروز", clear: "پاک کردن", clearDate: "پاک کردن تاریخ", datePicker: "انتخاب تاریخ", rangePresets: "پیش‌فرض‌های بازه تاریخ", calendarNavigation: "پیمایش تقویم", monthSelection: "انتخاب ماه", yearSelection: "انتخاب سال", previousMonth: "ماه قبل", nextMonth: "ماه بعد", previousDecade: "بیست سال قبل", nextDecade: "بیست سال بعد", selectMonth: "انتخاب ماه", selectYear: "انتخاب سال", weekNumber: "شماره هفته", selected: "انتخاب‌شده", rangeStart: "شروع بازه", rangeEnd: "پایان بازه", rangeSelected: "{start} تا {end}", formatHint: "مثال: {example}", invalidDate: "تاریخ را مانند {example} وارد کنید", dateUnavailable: "این تاریخ قابل انتخاب نیست", pleaseSelectDate: "لطفاً یک تاریخ انتخاب کنید", dateTooEarly: "تاریخ باید {date} یا بعد از آن باشد", dateTooLate: "تاریخ باید {date} یا قبل از آن باشد", rangeTooShort: "حداقل {nights} انتخاب کنید", rangeTooLong: "حداکثر {nights} انتخاب کنید", rangeUnavailable: "این بازه شامل تاریخ‌های غیرقابل‌انتخاب است", rangeIncomplete: "تاریخ پایان را انتخاب کنید", minNightsHint: "حداقل اقامت: {nights}", maxNightsHint: "حداکثر: {nights}", nights: "{n} شب" });
-  a$1("fa", a);
+  ae();
+  o$1("persian", () => new $a0cc0739a536c3b1$export$37fccdbfd14c5939());
+  const t = Object.freeze({ today: "امروز", clear: "پاک کردن", clearDate: "پاک کردن تاریخ", now: "اکنون", done: "تأیید", time: "زمان", hour: "ساعت", minute: "دقیقه", second: "ثانیه", dayPeriod: "ق.ظ/ب.ظ", datePicker: "انتخاب تاریخ", rangePresets: "پیش‌فرض‌های بازه تاریخ", calendarNavigation: "پیمایش تقویم", monthSelection: "انتخاب ماه", yearSelection: "انتخاب سال", previousMonth: "ماه قبل", nextMonth: "ماه بعد", previousDecade: "بیست سال قبل", nextDecade: "بیست سال بعد", selectMonth: "انتخاب ماه", selectYear: "انتخاب سال", weekNumber: "شماره هفته", selected: "انتخاب‌شده", rangeStart: "شروع بازه", rangeEnd: "پایان بازه", rangeSelected: "{start} تا {end}", formatHint: "مثال: {example}", invalidDate: "تاریخ را مانند {example} وارد کنید", dateUnavailable: "این تاریخ قابل انتخاب نیست", pleaseSelectDate: "لطفاً یک تاریخ انتخاب کنید", dateTooEarly: "تاریخ باید {date} یا بعد از آن باشد", dateTooLate: "تاریخ باید {date} یا قبل از آن باشد", rangeTooShort: "حداقل {nights} انتخاب کنید", rangeTooLong: "حداکثر {nights} انتخاب کنید", rangeUnavailable: "این بازه شامل تاریخ‌های غیرقابل‌انتخاب است", rangeIncomplete: "تاریخ پایان را انتخاب کنید", minNightsHint: "حداقل اقامت: {nights}", maxNightsHint: "حداکثر: {nights}", nights: "{n} شب" });
+  o("fa", t);
   const persian = new $a0cc0739a536c3b1$export$37fccdbfd14c5939();
   const gregorian = new $93635573935797de$export$80ee6245ec4f29ec();
   const PERSIAN_LABELS = ["ps", "ckb"];
@@ -2717,7 +2931,7 @@
      * its own (Persian for fa, English for most others).
      */
     labelsFor(locale) {
-      return PERSIAN_LABELS.includes(language(locale)) ? JSON.stringify(a) : null;
+      return PERSIAN_LABELS.includes(language(locale)) ? JSON.stringify(t) : null;
     }
   };
 })();

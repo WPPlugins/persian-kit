@@ -6,8 +6,6 @@ declare(strict_types=1);
 
 namespace PersianKit\Dependencies\Eram\Abzar\Validation;
 
-use PersianKit\Dependencies\Eram\Abzar\Text\CharNormalizer;
-
 enum Province: string
 {
     use PersianLookup;
@@ -92,13 +90,5 @@ enum Province: string
             // Misspelling (ک for گ) carried by the bundled tables before 0.7.
             'کهکیلویه و بویراحمد' => self::KOHGILUYEH,
         ];
-    }
-
-    protected static function normalizeInput(string $name): string
-    {
-        static $normalizer = null;
-        $normalizer ??= new CharNormalizer();
-
-        return $normalizer->normalize($name);
     }
 }

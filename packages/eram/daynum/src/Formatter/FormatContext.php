@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace PersianKit\Dependencies\Eram\Daynum\Formatter;
 
+use PersianKit\Dependencies\Eram\Daynum\DigitScript;
 use PersianKit\Dependencies\Eram\Daynum\Locale\LocaleData;
 
 /**
@@ -35,7 +36,7 @@ final class FormatContext
         public readonly int $weekBasedYear,
         public readonly bool $isLeapYear,
         public readonly ?string $tzLabel,
-        public readonly string $digitScript,
+        public readonly DigitScript|string $digitScript,
         public readonly ?\DateTimeImmutable $dateTimeImmutable = null,
     ) {}
 }

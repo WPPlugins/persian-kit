@@ -8,6 +8,7 @@ namespace PersianKit\Dependencies\Eram\Abzar\Validation;
 
 use PersianKit\Dependencies\Eram\Abzar\Exception\ValidationException;
 use PersianKit\Dependencies\Eram\Abzar\Internal\ErrorInput;
+use PersianKit\Dependencies\Eram\Abzar\Internal\Extractor;
 use PersianKit\Dependencies\Eram\Abzar\Validation\Details\LegalIdDetails;
 
 final class LegalId implements \JsonSerializable, \Stringable
@@ -104,9 +105,25 @@ final class LegalId implements \JsonSerializable, \Stringable
         return $check === 10 ? 0 : $check;
     }
 
+    /**
+     * Scan free text for 11-digit runs and return each that parses as a valid
+     * legal-entity ID, left to right.
+     *
+     * @return list<self>
+     */
+    public static function extractAll(string $text): array
+    {
+        return Extractor::all($text, '/(?<!\d)\d{11}(?!\d)/u', self::tryFrom(...));
+    }
+
     public function value(): string
     {
         return $this->detail->value;
+    }
+
+    public function equals(self $other): bool
+    {
+        return $this->detail->value === $other->detail->value;
     }
 
     public function detail(): LegalIdDetails

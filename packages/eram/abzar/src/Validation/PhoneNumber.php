@@ -137,8 +137,8 @@ final class PhoneNumber implements \JsonSerializable, \Stringable
             $prefixes       = array_keys(DataSources::phoneOperators());
             $operatorPrefix = (string) $prefixes[array_rand($prefixes)];
         }
-        if (!preg_match('/^\d{3}$/', $operatorPrefix)) {
-            throw ValidationException::forFakeArgument('operatorPrefix must be exactly 3 digits');
+        if (!preg_match('/^9\d{2}$/', $operatorPrefix)) {
+            throw ValidationException::forFakeArgument('operatorPrefix must be 3 digits starting with 9');
         }
 
         return '0' . $operatorPrefix . self::randomDigits(7);
@@ -164,6 +164,11 @@ final class PhoneNumber implements \JsonSerializable, \Stringable
     public function value(): string
     {
         return $this->detail->normalizedLocal;
+    }
+
+    public function equals(self $other): bool
+    {
+        return $this->detail->normalizedLocal === $other->detail->normalizedLocal;
     }
 
     public function e164(): string

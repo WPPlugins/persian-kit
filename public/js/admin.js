@@ -720,7 +720,7 @@ ${expression ? 'Expression: "' + expression + '"\n\n' : ""}`, el);
         if (staticAttributes.find((attr) => attr.name === attribute.name)) {
           return {
             name: `x-bind:${attribute.name}`,
-            value: `"${attribute.value}"`
+            value: JSON.stringify(String(attribute.value))
           };
         }
         return attribute;
@@ -1821,7 +1821,7 @@ ${expression ? 'Expression: "' + expression + '"\n\n' : ""}`, el);
       if (staticAttributes.find((attr) => attr.name === attribute.name)) {
         return {
           name: `x-bind:${attribute.name}`,
-          value: `"${attribute.value}"`
+          value: JSON.stringify(String(attribute.value))
         };
       }
       return attribute;
@@ -1868,7 +1868,7 @@ ${expression ? 'Expression: "' + expression + '"\n\n' : ""}`, el);
     get transaction() {
       return transaction;
     },
-    version: "3.17.4",
+    version: "3.17.6",
     flushAndStopDeferringMutations,
     dontAutoEvaluateFunctions,
     disableEffectScheduling,
@@ -3769,7 +3769,11 @@ ${expression ? 'Expression: "' + expression + '"\n\n' : ""}`, el);
   function isGetterSetter(value) {
     return value !== null && typeof value === "object" && typeof value.get === "function" && typeof value.set === "function";
   }
-  directive("cloak", (el) => queueMicrotask(() => mutateDom(() => el.removeAttribute(prefix("cloak")))));
+  directive("cloak", (el) => {
+    if (isCloning)
+      return el.removeAttribute(prefix("cloak"));
+    queueMicrotask(() => mutateDom(() => el.removeAttribute(prefix("cloak"))));
+  });
   addInitSelector(() => `[${prefix("init")}]`);
   directive("init", skipDuringClone((el, { expression }, { evaluate: evaluate2 }) => {
     if (typeof expression === "string") {
@@ -4332,6 +4336,7 @@ ${expression ? 'Expression: "' + expression + '"\n\n' : ""}`, el);
       reportOutcome: "",
       reportPage: 1,
       confirmingUndo: false,
+      confirmingForget: false,
       undoResult: null,
       nextBatchTimer: null,
       tab: tabId(),
@@ -4471,8 +4476,10 @@ ${expression ? 'Expression: "' + expression + '"\n\n' : ""}`, el);
       },
       get reportFilters() {
         const counts = this.report && this.report.counts || {};
+        const total = Object.values(counts).reduce((sum, n) => sum + (Number(n) || 0), 0);
         const filter = (outcome, chip, text) => ({ outcome, chip, text: `${text} (${formatNumber(counts[outcome] || 0)})` });
         return [
+          { outcome: "", chip: "auto", text: `${__("All", "persian-kit")} (${formatNumber(total)})` },
           filter("changed", "same", __("Done", "persian-kit")),
           filter("not_imported", "not_yet", __("Not imported", "persian-kit")),
           filter("attention", "close", __("Needs attention", "persian-kit"))
@@ -4656,7 +4663,18 @@ ${expression ? 'Expression: "' + expression + '"\n\n' : ""}`, el);
       },
       async copy(text) {
         try {
-          await navigator.clipboard.writeText(text);
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const area = document.createElement("textarea");
+            area.value = text;
+            area.style.position = "fixed";
+            area.style.opacity = "0";
+            document.body.appendChild(area);
+            area.select();
+            document.execCommand("copy");
+            document.body.removeChild(area);
+          }
           this.copied = true;
           setTimeout(() => {
             this.copied = false;
@@ -4664,6 +4682,20 @@ ${expression ? 'Expression: "' + expression + '"\n\n' : ""}`, el);
         } catch (e) {
           this.copied = false;
         }
+      },
+      async deactivateSource() {
+        if (!this.current || !this.current.deactivate || !this.current.deactivate.url || this.busy) {
+          return;
+        }
+        this.busy = true;
+        try {
+          await this.saveChoices();
+        } catch (e) {
+          this.fail(e, this.current.key);
+          this.busy = false;
+          return;
+        }
+        window.location.href = this.current.deactivate.url;
       },
       choices() {
         return {
@@ -4821,8 +4853,10 @@ ${expression ? 'Expression: "' + expression + '"\n\n' : ""}`, el);
         this.busy = true;
         try {
           await restFetch(`import/${this.current.key}/forget`, "POST");
+          this.confirmingForget = false;
           await this.refresh();
           this.report = null;
+          this.close();
         } catch (e) {
           this.fail(e, this.current.key);
         } finally {
@@ -5006,6 +5040,12 @@ ${expression ? 'Expression: "' + expression + '"\n\n' : ""}`, el);
         this.confirming = false;
         this.backupConfirmed = false;
       },
+      pause() {
+        this.clearNextBatch();
+        this.running = false;
+        this.paused = true;
+        this.isResuming = true;
+      },
       async runNormalization() {
         this.clearNextBatch();
         this.done = false;
@@ -5016,7 +5056,7 @@ ${expression ? 'Expression: "' + expression + '"\n\n' : ""}`, el);
             post_types: this.postTypes
           });
           this.applyStatus(data2);
-          if (data2.has_more) {
+          if (data2.has_more && this.running) {
             this.queueNextBatch();
             return;
           }
@@ -5090,6 +5130,15 @@ ${expression ? 'Expression: "' + expression + '"\n\n' : ""}`, el);
           };
           form.addEventListener("change", markDirty);
           form.addEventListener("input", markDirty);
+          form.addEventListener("submit", () => {
+            this.dirty = false;
+          });
+          window.addEventListener("beforeunload", (event) => {
+            if (this.dirty) {
+              event.preventDefault();
+              event.returnValue = "";
+            }
+          });
         }
       },
       tabs() {

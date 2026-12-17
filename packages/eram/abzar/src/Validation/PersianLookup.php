@@ -6,6 +6,8 @@ declare(strict_types=1);
 
 namespace PersianKit\Dependencies\Eram\Abzar\Validation;
 
+use PersianKit\Dependencies\Eram\Abzar\Text\CharNormalizer;
+
 /**
  * Shared {@code fromPersian()} implementation for the domain enums. Implementers
  * provide {@see persianName()} (canonical display form) and may override
@@ -46,7 +48,8 @@ trait PersianLookup
         }
 
         foreach (static::persianAliases() as $alias => $case) {
-            $index[$alias] = $case;
+            $index[$alias]                         = $case;
+            $index[static::normalizeInput($alias)] = $case;
         }
 
         return $index;
@@ -62,7 +65,10 @@ trait PersianLookup
 
     protected static function normalizeInput(string $name): string
     {
-        return $name;
+        static $normalizer = null;
+        $normalizer ??= new CharNormalizer();
+
+        return $normalizer->normalize($name);
     }
 
     abstract public function persianName(): string;

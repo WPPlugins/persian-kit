@@ -6,6 +6,9 @@ declare(strict_types=1);
 
 namespace PersianKit\Dependencies\Eram\Daynum;
 
+use PersianKit\Dependencies\Eram\Daynum\Locale\LocaleData;
+use Stringable;
+
 /**
  * A view pairs an {@see CivilDateTime} with a specific calendar and locale, exposing
  * reading, formatting, and arithmetic in that calendar's terms.
@@ -13,11 +16,15 @@ namespace PersianKit\Dependencies\Eram\Daynum;
  * Views are immutable. Methods that appear to mutate (withLocale, addDays)
  * return a fresh view or CivilDateTime.
  */
-interface CalendarView
+interface CalendarView extends Stringable
 {
     public function dateTime(): CivilDateTime;
 
     public function calendar(): Calendar;
+
+    public function locale(): LocaleData;
+
+    public function digitScript(): DigitScript;
 
     public function year(): int;
 
@@ -75,9 +82,15 @@ interface CalendarView
 
     public function format(string $pattern): string;
 
-    public function withLocale(string $locale): static;
+    public function withLocale(LocaleData|string $locale): static;
 
-    public function withDigits(string $script): static;
+    public function withDigits(DigitScript|string $script): static;
+
+    /**
+     * Return a new view of the same calendar, locale, and digit script backed
+     * by a different {@see CivilDateTime}.
+     */
+    public function withDateTime(CivilDateTime $dateTime): static;
 
     public function addDays(int $days): CivilDateTime;
 
@@ -187,9 +200,22 @@ interface CalendarView
     public function isInSupportedRange(): bool;
 
     /**
+     * Parse a date/time string in the given format for this calendar.
+     *
+     * @throws \PersianKit\Dependencies\Eram\Daynum\Exception\ParseException on format mismatch, unsupported tokens, or invalid date
+     * @throws \PersianKit\Dependencies\Eram\Daynum\Exception\InvalidArgumentException on an unknown locale tag
+     */
+    public static function parseExact(
+        string $text,
+        string $format,
+        ?string $tzLabel = null,
+        ?string $locale = null,
+    ): CivilDateTime;
+
+    /**
      * Try to parse the given text; return null instead of throwing.
      *
-     * @see \PersianKit\Dependencies\Eram\Daynum\Calendar\AbstractCalendarView::parseExact()
+     * @see parseExact()
      */
     public static function tryParseExact(
         string $text,

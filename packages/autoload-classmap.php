@@ -68,6 +68,7 @@ return [
     'PersianKit\\Dependencies\\Eram\\Daynum\\Calendar\\Jalali\\JalaliCalendar' => 'eram/daynum/src/Calendar/Jalali/JalaliCalendar.php',
     'PersianKit\\Dependencies\\Eram\\Daynum\\Calendar\\Jalali\\JalaliView' => 'eram/daynum/src/Calendar/Jalali/JalaliView.php',
     'PersianKit\\Dependencies\\Eram\\Daynum\\CivilDateTime' => 'eram/daynum/src/CivilDateTime.php',
+    'PersianKit\\Dependencies\\Eram\\Daynum\\DigitScript' => 'eram/daynum/src/DigitScript.php',
     'PersianKit\\Dependencies\\Eram\\Daynum\\Exception\\DaynumException' => 'eram/daynum/src/Exception/DaynumException.php',
     'PersianKit\\Dependencies\\Eram\\Daynum\\Exception\\InvalidArgumentException' => 'eram/daynum/src/Exception/InvalidArgumentException.php',
     'PersianKit\\Dependencies\\Eram\\Daynum\\Exception\\InvalidDateException' => 'eram/daynum/src/Exception/InvalidDateException.php',
@@ -92,6 +93,7 @@ return [
     'PersianKit\\Dependencies\\Eram\\Daynum\\Locale\\PersianLocale' => 'eram/daynum/src/Locale/PersianLocale.php',
     'PersianKit\\Dependencies\\Eram\\Daynum\\Locale\\TurkishLocale' => 'eram/daynum/src/Locale/TurkishLocale.php',
     'PersianKit\\Dependencies\\Eram\\Daynum\\Locale\\UrduLocale' => 'eram/daynum/src/Locale/UrduLocale.php',
+    'PersianKit\\Dependencies\\Eram\\Daynum\\Parser\\DateTokenParser' => 'eram/daynum/src/Parser/DateTokenParser.php',
     'PersianKit\\Dependencies\\Eram\\Daynum\\Season' => 'eram/daynum/src/Season.php',
     'PersianKit\\Dependencies\\Eram\\Daynum\\WeekDay' => 'eram/daynum/src/WeekDay.php',
 ];
